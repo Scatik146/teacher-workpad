@@ -1,6 +1,7 @@
 /* ===== Экран 1 «Провода по цвету»: соединить клеммы одного цвета =====
    Открытие (сверка, строка 3): тычок провода не даёт, Говорун подсказывает по лестнице (П-2);
-   правило формулируют дети, потом его говорит Говорун и оно появляется в шапке. Код по-фортовски. */
+   правило формулируют дети (пауза, чтобы успели сказать), потом его говорит Говорун; на экран не выводим
+   (учитель 29.11 18:48). Код по-фортовски. */
 window.Provoda = (function () {
 'use strict';
 var L = window.Linii;
@@ -134,15 +135,15 @@ function provodChuzhoj() {
   return P.vedu.ot;
 }
 
-// otkrytPravilo: первый провод — дети говорят, как сделали; Говорун подтверждает, правило в шапке; vse — уровень решён
+// otkrytPravilo: первый провод — дети говорят, как сделали (пауза pauzaSkazat); потом Говорун подтверждает; vse — уровень решён
 function otkrytPravilo(vse) {
   var T = window.TEKST.provoda;
   P.otkryto = true;
-  window.Igra.skazat(T.pervyj, () => praviloVsluh(vse));
+  window.Igra.skazat(T.pervyj, () => setTimeout(() => praviloVsluh(vse), T.pauzaSkazat));
   return P;
 }
 
-// praviloVsluh: Говорун говорит правило, оно встаёт в шапку; после — уровень пройден
+// praviloVsluh: Говорун говорит правило вслух; после — уровень пройден
 function praviloVsluh(vse) {
   window.Igra.pokazatPravilo();
   window.Igra.skazat(window.TEKST.provoda.otkrytie, () => vse && window.Igra.urovenProjden(false));

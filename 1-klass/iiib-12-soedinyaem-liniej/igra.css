@@ -29,7 +29,6 @@ body::after {
 .shkala { display: flex; gap: 10px; }
 .shag { width: 18px; height: 18px; border-radius: 50%; border: 3px solid var(--spit); }
 .shag--est { background: var(--verno); border-color: var(--verno); box-shadow: 0 0 10px var(--verno); }
-.pravilo { margin: 0 0 0 auto; font-size: var(--tekst-melko); padding: 6px 14px; border: 2px solid var(--verno); border-radius: 14px; color: var(--chernila); max-width: 52%; }
 
 /* --- экраны --- */
 .ekran { height: calc(100vh - var(--vysota-shapki) - var(--vysota-govoruna) - 30px); display: flex; align-items: center; justify-content: center; gap: 18px; padding: 0 16px; }
@@ -103,6 +102,8 @@ body::after {
 .stolb--sloman { fill: #4a4f60; }
 .krest { fill: var(--neverno); font-size: 22px; font-weight: 900; text-anchor: middle; }
 .dom, .robotik { font-size: 50px; text-anchor: middle; }
+.ostrov { fill: #1f4a2c; stroke: #3c7a4b; stroke-width: 4; }
+.na-ostrove { font-size: 38px; }
 
 /* экран 5 — буквы */
 .tochka { fill: #e8f0ff; stroke: #0a0e1a; stroke-width: 3; }

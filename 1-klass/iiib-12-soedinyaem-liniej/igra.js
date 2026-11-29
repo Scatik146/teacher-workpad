@@ -170,10 +170,9 @@ function otkrytOzhil() {
   return S;
 }
 
-// pokazatPravilo: правило урока — в шапке до конца урока
+// pokazatPravilo: правило урока открыто на этой смене (на экран не выводим — учитель 29.11 18:48)
 function pokazatPravilo() {
   S.pravilo = true; sohranit();
-  E('pravilo').hidden = false;
   return S.pravilo;
 }
 
@@ -194,7 +193,6 @@ function poehali() {
 function novayaSmena() {
   S = window.Slova.zanovo(T.klyuch, novoeSostoyanie);
   window.Provoda.zadatPovtor(false);
-  E('pravilo').hidden = true;
   pokazatEkran('zastavka');
   return S;
 }
@@ -237,11 +235,9 @@ function nastrojkiMenu() {
   };
 }
 
-// postroit: состояние загружено — правило в шапке, если уже открыто
+// postroit: состояние загружено — Говорун здоровается текстом
 function postroit(s) {
   S = s;
-  E('pravilo-tekst').textContent = T.pravilo + ' ' + T.pravilo2;
-  E('pravilo').hidden = !S.pravilo;
   E('govorun-tekst').textContent = T.privet;
   return S;
 }

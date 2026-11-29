@@ -23,10 +23,57 @@ function sluchajno(a, b) {
   return c;
 }
 
-// putPuchka: путь провода, стянутого в тугой пучок; svdig — место провода в пучке
-function putPuchka(yL, yP, sdvig) {
-  var d = 'M' + X_LEVO + ',' + yL + ' C330,' + yL + ' 300,' + (280 + sdvig) + ' 500,' + (280 + sdvig) +
-    ' C700,' + (280 - sdvig) + ' 670,' + yP + ' ' + X_PRAVO + ',' + yP;
+/* Плетение (тугой пучок и мастер, учитель 29.11 18:48): провода не сливаются в кучу — в каждом столбце у провода
+   своё место (места разные), между столбцами провода перекрещиваются зигзагом; на некоторых местах — петля. */
+var R_PETLI = 26;
+
+// mestoY: высота места k из n в столбце
+function mestoY(k, n) {
+  var y = 70 + k * 420 / Math.max(1, n - 1);
+  return y;
+}
+
+// stolbecX: x столбца c из vsego (1…vsego)
+function stolbecX(c, vsego) {
+  var x = X_LEVO + 70 + c * (X_PRAVO - X_LEVO - 140) / (vsego + 1);
+  return x;
+}
+
+// raskladka: для каждого столбца — места проводов вперемешку; petli — где петля («провод:столбец»)
+function raskladka(u) {
+  var r = { mesta: [], petli: {} };
+  var c, k;
+  for (c = 1; c <= u.stolbcov; c++) { r.mesta[c] = L.peremeshat(Array.from({ length: u.n }, (x, i) => i)); }
+  for (k = 0; k < u.petel; k++) { r.petli[Math.floor(Math.random() * u.n) + ':' + (2 + Math.floor(Math.random() * (u.stolbcov - 2)))] = true; }
+  return r;
+}
+
+// petlya: точки петли на месте t (вверх или вниз — куда есть место)
+function petlya(t) {
+  var z = t.y > 150 ? -1 : 1;
+  var p = [t, { x: t.x + R_PETLI, y: t.y + z * R_PETLI }, { x: t.x, y: t.y + z * 2 * R_PETLI }, { x: t.x - R_PETLI, y: t.y + z * R_PETLI }, { x: t.x + 8, y: t.y }];
+  return p;
+}
+
+// tochkiPleteniya: опорные точки провода i: вилка → места по столбцам (с петлями) → лампа
+function tochkiPleteniya(i, yL, yP, u, r) {
+  var t = [{ x: X_LEVO, y: yL }, { x: X_LEVO + 50, y: yL }];
+  var c, m;
+  for (c = 1; c <= u.stolbcov; c++) {
+    m = { x: stolbecX(c, u.stolbcov), y: mestoY(r.mesta[c][i], u.n) };
+    t = t.concat(r.petli[i + ':' + c] ? petlya(m) : [m]);
+  }
+  return t.concat([{ x: X_PRAVO - 50, y: yP }, { x: X_PRAVO, y: yP }]);
+}
+
+// gladkijPut: плавный путь через точки (кривая Катмулла — Рома, отрезки Безье)
+function gladkijPut(t) {
+  var d = 'M' + t[0].x + ',' + t[0].y;
+  var i, a, b;
+  for (i = 0; i < t.length - 1; i++) {
+    a = t[Math.max(0, i - 1)]; b = t[Math.min(t.length - 1, i + 2)];
+    d += ' C' + (t[i].x + (t[i + 1].x - a.x) / 6) + ',' + (t[i].y + (t[i + 1].y - a.y) / 6) + ' ' + (t[i + 1].x - (b.x - t[i].x) / 6) + ',' + (t[i + 1].y - (b.y - t[i].y) / 6) + ' ' + t[i + 1].x + ',' + t[i + 1].y;
+  }
   return d;
 }
 
@@ -52,7 +99,7 @@ function tochkiPuti(put) {
 function sdelatProvod(sloj, u, i, pravyj) {
   var yL = ryadY(i, u.n);
   var yP = ryadY(pravyj, u.n);
-  var d = u.puchok ? putPuchka(yL, yP, (i - (u.n - 1) / 2) * 7) : putZaputannyj(yL, yP, u.zaputat);
+  var d = u.pletenie ? gladkijPut(tochkiPleteniya(i, yL, yP, u, H.raskladka)) : putZaputannyj(yL, yP, u.zaputat);
   var put = L.svg('path', { d: d, 'class': 'provod' }, sloj);
   return { tochki: tochkiPuti(put), levyj: i, pravyj: pravyj, uzel: put, gotov: false };
 }
@@ -83,6 +130,7 @@ function nachat(ekran, nomer) {
   var s = window.Igra.sloi();
   var pravye = vperemeshku(u.n);
   H.dopusk = u.dopusk; H.vedu = null; H.spyat = {}; H.cel = Math.floor(Math.random() * u.n);
+  H.raskladka = u.pletenie ? raskladka(u) : null;
   H.provoda = pravye.map((p, i) => sdelatProvod(s.fon, u, i, p));
   narisovatKoncy(s.tochki, u.n);
   window.Igra.skazat(frazaNachala(ekran, nomer, u));
@@ -95,7 +143,7 @@ function frazaNachala(ekran, nomer, u) {
   var f = T.puchok.dalee;
   if (ekran === 'master') { f = T.master.nachalo; }
   else if (nomer === 0) { f = T.puchok.nachalo; }
-  else if (u.puchok) { f = T.puchok.tugoj; }
+  else if (u.pletenie) { f = T.puchok.tugoj; }
   return f;
 }
 
