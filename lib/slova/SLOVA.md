@@ -30,6 +30,18 @@
 | `narisovatKonspekt(id, tekst, klass, shirina)` | 9178 | конспект ДРАКОН-ГРАФ, если библиотека загружена |
 | `zapustitPrilozhenie(n)` | 9179 | шаблон запуска: загрузить → построить → кнопки → меню → показать |
 
+**Скелет 29.11** — пять групп; сверка тел копий в уроках 22–29.11 (омонимы отделены) — ii-komanda `komanda/chernoviki/teacher-workpad/razbor-29-11/sverka-skeleta.md`.
+
+| группа | слово | атом | что делает |
+|---|---|---|---|
+| элемент | `knopka(tekst, dejstvie, klass)` | 9522 | кнопка с надписью и классом; щелчок — действие |
+| прогресс | `zanovo(klyuch, nachalnoe)` | 9523 | начать с начала: новое состояние записать в память и отдать уроку |
+| экраны | `idEkranov(ekrany)` | 9524 | id экранов из списка `[{id, nazvanie}]` |
+| экраны | `knopkaDalshe(tekst, mozhno, perejti)` | 9525 | блок `div.dalshe` с кнопкой `.glav`; нельзя — кнопка выключена |
+| меню и клавиши | `napravlenieKlavishi(e)` | 9526 | куда листать: →, PageDown, пробел — 1; ←, PageUp — −1; иначе 0 |
+| меню и клавиши | `spisokSlajdov(slajdy)` | 9527 | слайды `[{zagolovok}]` → пункты меню `{id: '0', nazvanie: '1. …'}` |
+| голос | `napisat(id, tekst)` | 9528 | реплика текстом в элемент по id; элемента нет — ничего (говорящая птица — `Govorun`) |
+
 Шаблон: урок заполняет только свои места.
 
 ```js
@@ -53,7 +65,7 @@ var S = Slova.zapustitPrilozhenie({
 
 - **Задания:** `zadanieNabor` + `proveritNabor` + `normalizovat` (ввод ответа: без пробелов, заглавными, ё как е); `zadanieVybor` + `proveritVybor` (выбор варианта); `cepochka` (следующее задание открывается, когда решено предыдущее). Всё во «Вратах», 7 кл.
 - **Подсказки:** `podskazkaSCenoj`, `knopkaPodskazki` (подсказка за искру) — «Врата»; второй урок — 8 кл. «Экспертное многоборье» (`pokazatPodskazku`, `podskazkaObratnoj`: лестница подсказок за −1 очко, 25.11). Условие ОЧ-09 выполнено — выносить в `lib/` отдельной задачей с тестом, сначала сверить поведение (искра ↔ очко).
-- **Колода слайдов:** `pokazatSlajd`/`perejti`, `listat`, `klavisha(i)`, `perejtiPoId`, `spisokDlyaMenu` — в «Цвете» и «Вратах» (два урока, но разное устройство; сверить поведение перед выносом).
+- **Колода слайдов:** `pokazatSlajd`/`perejti`, `listat`, `perejtiPoId` — в «Цвете», «Вратах», РПЗ-13 (разное устройство; сверить поведение перед выносом). Клавиши и список для меню вынесены 29.11 (`napravlenieKlavishi`, `spisokSlajdov`).
 - **Мелочи:** `kopiya` (независимая копия), `formatDaty`, `soobshchit` (надпись на 3 секунды), `skopirovat` + `kopirovatZapasnoj` (буфер обмена и при file://) — «Шапка урока»; `sluchajnoe`, `migat` — «Цвет»; `pokazatBlok` (докрутить до блока) — «Врата».
 - **Древнее письмо:** `perevesti`, `shifr`, `znakNadpisi` — «Врата»; знаки анбура — ещё и в календаре (ОЧ-10: одно место — после банка фактов, задание 044).
 - **Поля формы:** `spisokVyborov`, `stroka`, `abzac`, `nomerSpisok`, `galochki`, шаблоны формы — «Шапка урока».

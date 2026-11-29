@@ -41,14 +41,44 @@ s = начальное()
 вывод: s
 ```
 
+## Действия: куда листать по клавише (скелет 29.11)
+
+```дракон
+название: Направление клавиши
+ввод: e — нажатая клавиша
+куда = 0
+вопрос: клавиша вперёд (→, PageDown, пробел)?
+  да:
+    куда = 1
+  нет:
+вопрос: клавиша назад (←, PageUp)?
+  да:
+    куда = −1
+  нет:
+вывод: куда
+```
+
+## Действия: кнопка «Дальше» (скелет 29.11)
+
+```дракон
+название: Кнопка Дальше
+ввод: текст, можно, перейти
+d = блок div.dalshe
+b = кнопка(текст, перейти, glav)
+b выключена, если нельзя
+положить b в d
+вывод: d
+```
+
 ## Данные
 
 ```конспект
 тема: Слои слов приложения
-- нижний: el, sozdat, sohranit, prochitat, tekushchijEkran, podklyuchitMenu
-- средний: zagruzit, narisovatKonspekt
-- верхний: pokazatOdin, knopkaPechati, zapustitPrilozhenie
+- нижний: el, sozdat, sohranit, prochitat, tekushchijEkran, podklyuchitMenu, idEkranov, napravlenieKlavishi, spisokSlajdov
+- средний: zagruzit, narisovatKonspekt, knopka, zanovo, napisat
+- верхний: pokazatOdin, knopkaPechati, knopkaDalshe, zapustitPrilozhenie
 zapustitPrilozhenie -> zagruzit → postroit → knopki → menu → pokazat
+knopkaDalshe -> sozdat → knopka
 ```
 
 ## Тест
@@ -58,3 +88,8 @@ zapustitPrilozhenie -> zagruzit → postroit → knopki → menu → pokazat
 - пример: zapustitPrilozhenie вызывает места в порядке postroit → knopki → menu → pokazat
 - контрпример: модуля меню нет → podklyuchitMenu сообщает «подключено»
 - контрпример: sozdat('b', 'k', 0) → пустой текст
+- пример: было final → zanovo даёт start, в памяти тоже start
+- пример: knopkaDalshe(нельзя) → div.dalshe, в нём button.glav выключена
+- пример: ArrowRight, пробел, PageDown → +1 каждая
+- контрпример: буква a → листает
+- контрпример: napisat в несуществующий id → записано
