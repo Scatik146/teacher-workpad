@@ -115,7 +115,8 @@ const SHAPKA_DANNYE = {
           { id: 'p21', podpis: 'П-21 клавиатурный тренажёр по главам', gde: 'teacher-workpad 4-klass/iiib-07-podmasterje-alhimika; 2-klass/iiib-11-sozdat-tekstovyj-dokument' },
           { id: 'p22', podpis: 'П-22 сохранить ответы файлом', gde: 'teacher-workpad 9-klass/sleduyushchaya-nota; 6-klass/delo-6-ii' },
           { id: 'p23', podpis: 'П-23 генератор ДРАКОН-ГРАФ: ученик сам рисует схему по шаблону', gde: 'teacher-workpad 6-klass/iiib-13-zashchita-akkauntov/dosye.html (впервые, 26.11); ссылка — 8-klass/iiib-09-restavraciya' },
-          { id: 'p24', podpis: 'П-24 полиграфия «детская книга»: бумажная заготовка — продукт урока', gde: 'teacher-workpad 2-klass/iiib-12-oformlenie-teksta/otkrytka.html (урок 30.11, до проведения — 0)' }
+          { id: 'p24', podpis: 'П-24 полиграфия «детская книга»: бумажная заготовка — продукт урока', gde: 'teacher-workpad 2-klass/iiib-12-oformlenie-teksta/otkrytka.html (урок 30.11, до проведения — 0)' },
+          { id: 'p25', podpis: 'П-25 тёмная тема: экран как ночная панель, яркие линии, цвет — состояние', gde: 'teacher-workpad 1-klass/iiib-12-soedinyaem-liniej/igra.css (урок 30.11, до проведения — 0)' }
         ] }
     ] },
     { nomer: 8, nazvanie: 'Артефакты (предварительно)', polya: [

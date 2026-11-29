@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Почини робота — урок «Соединяем линией»</title>
+<link rel="stylesheet" href="../../lib/slova/govorun.css">
+<link rel="stylesheet" href="igra.css">
+</head>
+<body>
+
+<header class="shapka">
+  <h1 id="zagolovok">Почини робота</h1>
+  <div class="shkala" id="shkala" aria-label="Уровни экрана"></div>
+  <p class="pravilo" id="pravilo" hidden><b>Правило:</b> <span id="pravilo-tekst"></span></p>
+</header>
+
+<main id="ekran-zastavka" class="ekran ekran--zastavka">
+  <div class="zastavka-robot" id="mesto-robota-zastavka">
+    <svg id="robot" class="robot" viewBox="0 0 200 300" aria-label="Робот">
+      <g id="chast-antenna" class="chast chast--antenna">
+        <line class="detal-liniya" x1="100" y1="14" x2="100" y2="46"/>
+        <circle class="detal" cx="100" cy="14" r="10"/>
+      </g>
+      <g id="chast-golova" class="chast chast--golova">
+        <rect class="detal" x="50" y="46" width="100" height="70" rx="14"/>
+        <circle class="glaz" cx="78" cy="78" r="11"/><circle class="glaz" cx="122" cy="78" r="11"/>
+        <rect class="rot" x="78" y="98" width="44" height="7" rx="3"/>
+      </g>
+      <g id="chast-ruki" class="chast chast--ruki">
+        <rect class="detal" x="10" y="126" width="26" height="82" rx="11"/>
+        <rect class="detal" x="164" y="126" width="26" height="82" rx="11"/>
+      </g>
+      <g id="chast-grud" class="chast chast--grud">
+        <rect class="detal" x="40" y="120" width="120" height="96" rx="12"/>
+        <rect class="okno" x="76" y="138" width="48" height="60" rx="8"/>
+        <path class="molniya" d="M104 144 L88 170 L100 170 L94 192 L114 164 L102 164 Z"/>
+      </g>
+      <g id="chast-nogi" class="chast chast--nogi">
+        <rect class="detal" x="58" y="218" width="30" height="60" rx="8"/>
+        <rect class="detal" x="112" y="218" width="30" height="60" rx="8"/>
+        <rect class="detal" x="48" y="276" width="46" height="16" rx="6"/>
+        <rect class="detal" x="106" y="276" width="46" height="16" rx="6"/>
+      </g>
+    </svg>
+  </div>
+  <div class="zastavka-tekst">
+    <p class="zastavka-nazvanie">Почини робота</p>
+    <button class="knopka knopka--bolshaya" id="knopka-poehali" type="button">Поехали!</button>
+    <button class="knopka knopka--tihaya" id="knopka-zanovo" type="button">Начать заново</button>
+  </div>
+</main>
+
+<main id="ekran-igra" class="ekran ekran--igra" hidden>
+  <svg id="pole" class="pole" viewBox="0 0 1000 560" aria-label="Поле: веди линию мышью">
+    <g id="sloj-fon"></g><g id="sloj-linii"></g><g id="sloj-tochki"></g><g id="sloj-verh"></g>
+  </svg>
+  <aside class="panel">
+    <div class="mesto-robota" id="mesto-robota"></div>
+    <button class="knopka" id="knopka-dalshe" type="button" hidden>Дальше</button>
+    <button class="knopka knopka--tihaya" id="knopka-povtor" type="button" hidden>Ещё раз — другие цвета</button>
+    <button class="knopka" id="knopka-master" type="button" hidden>★★ Мастер пучков</button>
+  </aside>
+</main>
+
+<main id="ekran-ozhil" class="ekran ekran--ozhil" hidden>
+  <div class="ozhil-robot" id="mesto-robota-ozhil"></div>
+  <div class="zastavka-tekst">
+    <p class="zastavka-nazvanie">Робот ожил!</p>
+    <button class="knopka knopka--bolshaya" id="knopka-zvezda" type="button">★ Задание со звёздочкой</button>
+  </div>
+</main>
+
+<footer class="govorun">
+  <svg class="govorun-ptica" viewBox="0 0 100 100" aria-hidden="true">
+    <circle class="ptica-krug" cx="50" cy="50" r="47"/>
+    <ellipse class="ptica-telo" cx="46" cy="62" rx="22" ry="24"/>
+    <circle class="ptica-telo" cx="52" cy="34" r="17"/>
+    <ellipse class="ptica-krylo" cx="38" cy="64" rx="11" ry="16"/>
+    <path class="ptica-klyuv" d="M66 30 L82 37 L66 44 Z"/>
+    <circle class="ptica-glaz" cx="57" cy="30" r="6"/><circle class="ptica-zrachok" cx="59" cy="30" r="3"/>
+  </svg>
+  <p class="govorun-tekst" id="govorun-tekst"></p>
+  <button class="govorun-povtor" id="govorun-povtor" type="button" title="Повторить">🔊</button>
+</footer>
+
+<script src="../../lib/menu-ekranov/menu-ekranov.js"></script>
+<script src="../../lib/slova/slova.js"></script>
+<script src="../../lib/slova/govorun.js"></script>
+<script src="tekst.js?v=202611291930"></script>
+<script src="linii.js?v=202611291930"></script>
+<script src="provoda.js?v=202611291930"></script>
+<script src="puchok.js?v=202611291930"></script>
+<script src="mosty.js?v=202611291930"></script>
+<script src="bukvy.js?v=202611291930"></script>
+<script src="igra.js?v=202611291930"></script>
+</body>
+</html>

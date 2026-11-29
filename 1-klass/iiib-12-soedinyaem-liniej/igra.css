@@ -1,0 +1,117 @@
+/* ===== «Почини робота»: тёмная тема (ночная панель робота, светлые линии), ретро-игра 80–90-х =====
+   Поверх ../../lib/slova/govorun.css: те же переменные, тёмные значения. */
+:root {
+  --nebo: #0f1424;
+  --noch-2: #1b2238;
+  --chernila: #e8f0ff;
+  --govorun-fon: #1b2238;
+  --govorun-ramka: #ffd23f;
+  --solnce: #ffd23f;
+  --solnce-temno: #b8901a;
+  --vedu: #ffd23f;
+  --verno: #3dff7a;
+  --neverno: #ff4d5e;
+  --spit: #8f9bc0;
+  --provod: #7c87a8;
+  --tusklo: #39415e;
+  --vysota-shapki: 64px;
+}
+
+body { background: var(--nebo); color: var(--chernila); }
+body::after {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 30;
+  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, .035) 0 2px, transparent 2px 4px);
+}
+
+/* --- шапка --- */
+.shapka { height: var(--vysota-shapki); display: flex; align-items: center; gap: 24px; padding: 0 20px; }
+.shapka h1 { margin: 0; font-size: 30px; letter-spacing: 2px; color: var(--vedu); text-transform: uppercase; white-space: nowrap; }
+.shkala { display: flex; gap: 10px; }
+.shag { width: 18px; height: 18px; border-radius: 50%; border: 3px solid var(--spit); }
+.shag--est { background: var(--verno); border-color: var(--verno); box-shadow: 0 0 10px var(--verno); }
+.pravilo { margin: 0 0 0 auto; font-size: var(--tekst-melko); padding: 6px 14px; border: 2px solid var(--verno); border-radius: 14px; color: var(--chernila); max-width: 52%; }
+
+/* --- экраны --- */
+.ekran { height: calc(100vh - var(--vysota-shapki) - var(--vysota-govoruna) - 30px); display: flex; align-items: center; justify-content: center; gap: 18px; padding: 0 16px; }
+.ekran[hidden] { display: none; }
+.zastavka-tekst { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.zastavka-nazvanie { margin: 0; font-size: 64px; font-weight: 900; color: var(--vedu); text-transform: uppercase; letter-spacing: 4px; text-shadow: 4px 4px 0 #b8901a; }
+.zastavka-robot .robot, .ozhil-robot .robot { height: min(52vh, 420px); width: auto; }
+.knopka--bolshaya { font-size: var(--tekst-krupno); padding: 18px 48px; }
+.knopka--tihaya { background: transparent; color: var(--chernila); border: 3px solid var(--spit); box-shadow: none; font-size: var(--tekst-melko); min-height: 56px; }
+
+/* --- поле игры --- */
+.pole {
+  height: 100%; max-width: calc(100vw - 330px); background: #131a2e; border: 4px solid #2f3a5e; border-radius: 22px;
+  touch-action: none; cursor: crosshair; -webkit-user-select: none; user-select: none;
+}
+.pole text { pointer-events: none; }
+.panel { width: 290px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.mesto-robota .robot { height: min(44vh, 330px); width: auto; }
+
+/* --- робот: часть светится тем ярче, чем больше уровней её экрана пройдено (--zhizn 0…1) --- */
+.chast { --zhizn: 0; }
+.chast--antenna { --cvet: #ffd23f; }
+.chast--golova { --cvet: #29d3ff; }
+.chast--grud { --cvet: #3dff7a; }
+.chast--ruki { --cvet: #ff9a2e; }
+.chast--nogi { --cvet: #a46bff; }
+.detal { fill: var(--tusklo); fill: color-mix(in srgb, var(--cvet) calc(var(--zhizn) * 100%), var(--tusklo)); stroke: #0a0e1a; stroke-width: 4; }
+.detal-liniya { stroke: var(--tusklo); stroke-width: 6; }
+.chast--zhivaya { filter: drop-shadow(0 0 8px var(--cvet)); }
+.chast--zhivaya .detal-liniya { stroke: var(--cvet); }
+.glaz { fill: #0a0e1a; }
+.chast--zhivaya .glaz { fill: #ffffff; }
+.rot { fill: #0a0e1a; }
+.okno { fill: #0a0e1a; }
+.molniya { fill: #2a3150; }
+.chast--zhivaya .molniya { fill: #ffd23f; }
+.ekran--ozhil .robot { animation: tanec 1.2s ease-in-out infinite; transform-origin: 50% 100%; }
+
+/* --- линии (одна механика на всех экранах) --- */
+.liniya { stroke-width: 9; stroke-linecap: round; fill: none; }
+.liniya--vedu { stroke: var(--vedu); stroke-width: 7; }
+.liniya--verno { stroke-width: 11; filter: drop-shadow(0 0 6px currentColor); }
+.liniya--neverno { stroke: var(--neverno); stroke-dasharray: 18 10; }
+.liniya--spit { stroke: var(--spit); stroke-width: 6; stroke-dasharray: 4 12; }
+.liniya--most { stroke: var(--verno); stroke-width: 16; stroke-dasharray: 9 5; stroke-linecap: butt; }
+#sloj-linii .liniya--verno:not([style*="stroke"]) { stroke: var(--verno); }
+
+/* экран 1 — клеммы */
+.kolodka { fill: #1b2238; stroke: #2f3a5e; stroke-width: 3; }
+.podpis-tusklo { fill: #4b567d; font-size: 20px; text-anchor: middle; letter-spacing: 3px; }
+.klemma { stroke: #0a0e1a; stroke-width: 5; }
+.klemma--svyazana { stroke: #ffffff; filter: drop-shadow(0 0 8px #ffffff); }
+
+/* экран 2 — пучок */
+.provod { stroke: var(--provod); stroke-width: 8; fill: none; stroke-linecap: round; }
+.sled { stroke: var(--vedu); stroke-width: 9; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.sled--spit { stroke: var(--spit); stroke-dasharray: 4 10; }
+.sled--verno { stroke: var(--verno); filter: drop-shadow(0 0 6px var(--verno)); }
+.sled--neverno { stroke: var(--neverno); stroke-dasharray: 18 10; }
+.konchik { fill: var(--vedu); animation: mig 0.8s ease-in-out infinite; }
+.vilka { fill: #c0c8e0; stroke: #0a0e1a; stroke-width: 3; }
+.lampa { fill: #2a3150; stroke: var(--provod); stroke-width: 4; }
+.lampa--cel { animation: lampa 0.9s ease-in-out infinite; }
+.lampa--gorit { animation: none; fill: var(--vedu); stroke: #ffffff; filter: drop-shadow(0 0 12px var(--vedu)); }
+
+/* экраны 3–4 — мосты */
+.zemlya { fill: #16301f; }
+.reka { fill: #123a66; }
+.volna { stroke: #3f86d6; stroke-width: 3; fill: none; }
+.stolb { fill: #d9a066; stroke: #0a0e1a; stroke-width: 3; }
+.stolb--sloman { fill: #4a4f60; }
+.krest { fill: var(--neverno); font-size: 22px; font-weight: 900; text-anchor: middle; }
+.dom, .robotik { font-size: 50px; text-anchor: middle; }
+
+/* экран 5 — буквы */
+.tochka { fill: #e8f0ff; stroke: #0a0e1a; stroke-width: 3; }
+.tochka--tek { fill: var(--vedu); animation: mig 0.8s ease-in-out infinite; }
+.bukva { fill: var(--vedu); font-size: 32px; font-weight: 900; text-anchor: middle; }
+.risunok { fill: rgba(61, 255, 122, .18); }
+
+.migaet { animation: mig 0.6s ease-in-out infinite; }
+
+@keyframes mig { 50% { opacity: .25; } }
+@keyframes lampa { 50% { fill: var(--vedu); } }
+@keyframes tanec { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg) translateY(-10px); } }
