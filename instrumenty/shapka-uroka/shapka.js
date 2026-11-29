@@ -187,7 +187,8 @@ function galochka(variant, v) {
   const g = sozdat('input');
   g.type = 'checkbox';
   g.dataset.variant = variant.id;
-  g.checked = !!v[variant.id];
+  g.checked = vybran(variant, v);
+  g.disabled = !!variant.vsegda;
   metka.append(g, ' ' + variant.podpis);
   if (variant.chislo) metka.append(chisloRyadom(variant, v));
   return metka;
@@ -217,9 +218,14 @@ function variantyGalochek(p) {
   return p.svoiPriemy ? p.varianty.concat(prochitatSvoiPriemy()) : p.varianty;
 }
 
+// vybran: галочка стоит — отмечена или ресурс «всегда» (lib/slova, учитель 29.11)
+function vybran(x, v) {
+  return !!(x.vsegda || (v && v[x.id]));
+}
+
 // svodkaGalochek: «Выбрано: 2 — П-1 …; П-11 …» для свёрнутого списка
 function svodkaGalochek(p, v) {
-  const otmecheny = variantyGalochek(p).filter(x => v && v[x.id]).map(x => x.podpis);
+  const otmecheny = variantyGalochek(p).filter(x => vybran(x, v)).map(x => x.podpis);
   return otmecheny.length ? 'Выбрано: ' + otmecheny.length + ' — ' + otmecheny.join('; ') : 'Ничего не выбрано';
 }
 
@@ -350,7 +356,7 @@ function tekstArtefakta(variant, v) {
 
 // tekstResursov: отмеченные ресурсы с адресами, каждый с новой строки
 function tekstResursov(p, v) {
-  const otmecheny = variantyGalochek(p).filter(x => v[x.id]);
+  const otmecheny = variantyGalochek(p).filter(x => vybran(x, v));
   const tekst = otmecheny.map(x => '   - ' + x.podpis + ' — ' + x.gde).join('\n');
   return otmecheny.length ? '\n' + tekst : ' нет';
 }

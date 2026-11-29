@@ -136,6 +136,8 @@ const SHAPKA_DANNYE = {
     { nomer: 9, nazvanie: 'Наши ресурсы (читает Claude на экспертизе и сборке; полный список — ii-komanda komanda/RESURSY.md)', polya: [
       { id: 'resursy', podpis: 'Ресурсы', vid: 'resursy', shirokoe: true,
         varianty: [
+          { id: 'slova', podpis: 'общие слова кода (Slova, Говорун, Nejron) — всегда', vsegda: true,
+            gde: 'teacher-workpad lib/slova/SLOVA.md — читать до кода: готовое слово берём, не пишем заново; кандидаты — там же; навыки slovar-forto-prologa, tri-stilya-koda' },
           { id: 'drakonGraf', podpis: 'конспект ДРАКОН-ГРАФ',
             gde: 'teacher-workpad lib/drakon-graf/; язык — drakon-graf docs/graf/шпаргалка_ученика.md; навык graficheskij-konspekt' },
           { id: 'drakonShema', podpis: 'дракон-схемы',
