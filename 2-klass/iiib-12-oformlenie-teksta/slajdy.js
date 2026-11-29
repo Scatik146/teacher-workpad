@@ -63,10 +63,15 @@ function obrazec() {
   return p;
 }
 
-// risunokKonspekta: конспект ДРАКОН-ГРАФ по имени в TEKST
-function risunokKonspekta(imya) {
-  var r = sozdat('div', 'risunok');
-  if (window.Konspekt) { window.Konspekt.draw(r, TEKST[imya], { class: 2, width: 1100 }); }
+// narisovatShemu: ДРАКОН-схема в рамку, если обёртка загружена; «Конец» — шрифтом начала
+function narisovatShemu(r, imya) {
+  if (window.DrakonShema) { window.DrakonShema.pokazat(r, TEKST[imya], { konecKakNachalo: true }); }
+}
+
+// risunokShemy: рамка ДРАКОН-схемы по имени в TEKST — рисуется, когда слайд уже на странице
+function risunokShemy(imya) {
+  var r = sozdat('div', 'shema');
+  setTimeout(function () { narisovatShemu(r, imya); }, 0);
   return r;
 }
 
@@ -103,7 +108,7 @@ function osobayaChast(sl) {
   if (sl.vid === 'proba') { chast = proba(); }
   if (sl.vid === 'panel') { chast = panel(); }
   if (sl.vid === 'tekst') { chast = obrazec(); }
-  if (sl.vid === 'konspekt') { chast = risunokKonspekta(sl.konspekt); }
+  if (sl.vid === 'shema') { chast = risunokShemy(sl.shema); }
   if (sl.vid === 'knopki') { chast = knopki(); }
   return chast;
 }

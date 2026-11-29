@@ -68,9 +68,8 @@ button { font: inherit; cursor: pointer; }
 .otvet { font: 26px/1.2 var(--ruka); color: var(--trava); }
 .otvet[hidden] { display: none; }
 
-/* Конспект */
-.risunok { width: min(1100px, 92vw); background: var(--bumaga); border-radius: 16px; }
-.risunok svg { width: 100%; height: auto; max-height: calc(100vh - 300px); }
+/* ДРАКОН-схема маршрута */
+.shema { width: min(1240px, 97vw); height: calc(100vh - 250px); background: #fff; border-radius: 16px; }
 
 /* Листалка */
 .nizhnyaya-panel { position: fixed; left: 0; right: 0; bottom: 0; height: 64px; display: flex; align-items: center; justify-content: center; gap: 22px; }

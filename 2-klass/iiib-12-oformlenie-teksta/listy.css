@@ -49,6 +49,12 @@ button { font: inherit; cursor: pointer; }
 .galochka { width: 15mm; height: 15mm; border: 2.5px solid var(--chernila); border-radius: 3mm; background: #fff; justify-self: end; }
 .finish { font-size: 14pt; font-weight: 700; margin-top: 5mm; text-align: center; }
 
+/* Текст для набора — между станциями 3 и 4 */
+.nabor { margin-left: 20mm; border: 2px solid var(--nebo); border-radius: 3mm; background: #fff; padding: 2mm 5mm; position: relative; z-index: 1; }
+.nabor-zag { font: 13pt/1.2 var(--ruka); color: var(--nebo); }
+.nabor-stroka { margin: .8mm 0; font: 15pt/1.25 "Times New Roman", serif; }
+.imya-lat { color: var(--tihij); font-size: 12pt; }
+
 /* Оборот: клавиатура */
 .klaviatura { margin: 3mm 0 2mm; }
 .ryad { display: flex; gap: 1.5mm; margin-bottom: 1.5mm; }

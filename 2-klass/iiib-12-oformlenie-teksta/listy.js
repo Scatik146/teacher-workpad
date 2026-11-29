@@ -46,12 +46,22 @@ function stanciya(st) {
   return s;
 }
 
-// liceLista: лицо — имя, маршрут из станций, финиш
+// tekstNabora: текст для набора — строки как на экране и место для имени латиницей
+function tekstNabora() {
+  var n = TEKST.NABOR;
+  var b = sozdat('div', 'nabor');
+  b.append(sozdat('b', 'nabor-zag', n.zagolovok));
+  n.stroki.forEach(function (t) { b.append(sozdat('p', 'nabor-stroka', t)); });
+  b.append(sozdat('p', 'nabor-stroka imya-lat', '_ _ _ _ _ _  (' + n.imya + ')'));
+  return b;
+}
+
+// liceLista: лицо — имя, маршрут из станций (после станции 3 — текст для набора), финиш
 function liceLista() {
   var l = list('lice', 'Мой маршрут: приглашение');
   l.append(sozdat('p', 'imya-uchenika', 'Имя: ______________________'));
   var put = sozdat('div', 'marshrut');
-  TEKST.STANCII.forEach(function (st) { put.append(stanciya(st)); });
+  TEKST.STANCII.forEach(function (st) { put.append(stanciya(st)); if (st.nomer === 3) { put.append(tekstNabora()); } });
   l.append(put, sozdat('p', 'finish ramka', TEKST.STANCII_FINISH));
   return l;
 }

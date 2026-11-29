@@ -21,8 +21,8 @@
       вывод: Макет панели Форматирование
     вариант: tekst
       вывод: Текст учителя — образец
-    вариант: konspekt
-      вывод: Маршрут ДРАКОН-ГРАФ
+    вариант: shema
+      вывод: Силуэт ДРАКОН-схемы: маршрут, 4 ветки
     вариант: knopki
       вывод: Кнопки-загадки Ж К Ч А
   вывод: Строки и подсказка учителю
@@ -55,6 +55,7 @@ narisovatSlajd(nomerSlajda)
   выбор: Вид листа
     вариант: list
       вывод: Лицо: имя и 7 станций с квадратами
+      вывод: После станции 3 — текст для набора
       вывод: Оборот: карта клавиатуры, мемослова, смена языка
       вывод: Конспект быстрых клавиш
     вариант: otkrytka
@@ -70,6 +71,8 @@ narisovatSlajd(nomerSlajda)
 ```конспект
 тема: Данные урока
 опр: STANCII -> Станции маршрута: номер, значок, название, дело, ведёт ли учитель
+опр: NABOR -> Текст для набора: две строки и подсказка про имя
+опр: SHEMA_MARSHRUT -> Силуэт маршрута: 4 ветки по 2 блока
 опр: SLAJDY -> Слайды: заголовок, вид, строки, подсказка учителю
 опр: ETAPY -> Этапы урока: номер, название, минуты, что делаю, что говорю
 опр: ZAKAZY -> Заказы гостей: кто и что любит
@@ -80,7 +83,8 @@ narisovatSlajd(nomerSlajda)
 
 - пример: `perejti(99)` → открыт слайд 9 «Мой текст — в открытке», номер «9 / 9»
 - контрпример: `perejti(-1)` → слайд 1, не пустая страница
-- пример: на листе 7 станций; станции 1, 2, 7 — с жёлтым номером (ведёт учитель)
+- пример: на листе 7 станций; станции 1, 2, 7 — с жёлтым номером (ведёт учитель); между станциями 3 и 4 — рамка «Набери:»
+- пример: слайд 6 → силуэт «Как оформить приглашение», ветки Документ, Набор, Оформление, Сохранение
 - пример: русская «а» на карте клавиатуры → латинская F, мемослово 3 ФЫВА
 - контрпример: «ъ» → латинская «]», мемослово 2 ГШЩЗХЪ, а не 0
 - пример: конспект учителя → «Итого: 40 мин.»
@@ -90,12 +94,12 @@ narisovatSlajd(nomerSlajda)
 
 `slajdy.js`:
 - нижний слой: `sozdat` (из `Slova.sozdat`);
-- средний слой: `kartinkaOtkrytki`, `shagi`, `proba`, `knopkaPaneli`, `panel`, `obrazec`, `risunokKonspekta`, `otkrytOtvet`, `knopkaVoprosa`, `knopki`, `osobayaChast` — части слайдов;
+- средний слой: `kartinkaOtkrytki`, `shagi`, `proba`, `knopkaPaneli`, `panel`, `obrazec`, `narisovatShemu` (из `DrakonShema.pokazat`), `risunokShemy`, `otkrytOtvet`, `knopkaVoprosa`, `knopki`, `osobayaChast` — части слайдов;
 - верхний слой: `narisovatSlajd`, `perejti`, `klavishi` (из `Slova.napravlenieKlavishi`), `zapustit` (из `Slova.podklyuchitMenu`, `Slova.spisokSlajdov`).
 
 `listy.js`:
 - нижний слой: `sozdat` (из `Slova.sozdat`), `spisok`, `list`, `mesto` (из `Slova.el`);
-- средний слой: `stanciya`, `liceLista` — лицо; `nomerMemoslova`, `klavishaKarty`, `ryadKarty`, `nizhnijRyad`, `legendaMemoslov`, `kartaKlaviatury`, `oborotLista` — оборот (копия слов урока 11, 2 кл.); `otkrytka`, `listOtkrytok`, `kartochkaZakaza`, `listZakazov` — открытки; `strokaEtapa`, `tablicaEtapov`, `summaMinut`, `razdel`, `listUchitelya` — конспект учителя;
+- средний слой: `stanciya`, `tekstNabora`, `liceLista` — лицо; `nomerMemoslova`, `klavishaKarty`, `ryadKarty`, `nizhnijRyad`, `legendaMemoslov`, `kartaKlaviatury`, `oborotLista` — оборот (копия слов урока 11, 2 кл.); `otkrytka`, `listOtkrytok`, `kartochkaZakaza`, `listZakazov` — открытки; `strokaEtapa`, `tablicaEtapov`, `summaMinut`, `razdel`, `listUchitelya` — конспект учителя;
 - верхний слой: `sobratList` (из `Slova.narisovatKonspekt`), `sobratOtkrytki`, `nazhatVybor`, `vyborListov`, `start` (из `Slova.knopkaPechati`).
 
 Кандидат в `lib/slova` (ОЧ-09: второй урок): **карта клавиатуры** — `nomerMemoslova`, `klavishaKarty`, `ryadKarty`, `nizhnijRyad`, `legendaMemoslov` и данные `RYADY`, `LATINICA`, `MEMOSLOVA` — уроки 11 и 12, 2 кл. Выносить — с тестом в `test.cjs`, отдельной задачей.
