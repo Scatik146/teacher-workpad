@@ -59,6 +59,10 @@ textarea{width:100%;resize:vertical}
 .blok summary{cursor:pointer;color:var(--neon2)}
 .blok--fakt{border-color:var(--zhyoltyj);color:var(--zhyoltyj)}
 .blok--zvezda{border-color:var(--neon)}
+#skrytye{padding-left:0;list-style:none}
+#skrytye li{margin:4px 0}
+#skrytye li.najdeno{color:var(--verno)}
+#shema-holst{min-width:100%}
 .prajs{border-collapse:collapse;width:100%;font-size:13px;margin:6px 0}
 .prajs th,.prajs td{border:1px solid var(--liniya);padding:3px 5px;text-align:center}
 .prajs th{color:var(--neon2)}
@@ -77,6 +81,7 @@ textarea{width:100%;resize:vertical}
 .etapy span{flex:1;text-align:center;padding:6px;border:1px solid var(--liniya);border-radius:6px;color:var(--tekst2)}
 .etapy span.tek{border-color:var(--neon);color:var(--neon);box-shadow:0 0 10px rgba(255,43,214,.4)}
 .etapy span.proshel{border-color:var(--verno);color:var(--verno)}
+.etapy span.cikl{flex:0 0 auto;border-color:var(--zhyoltyj);color:var(--zhyoltyj)}
 .poyasnenie{color:var(--tekst)}
 .uchenie-mesto table{border-collapse:collapse;width:100%;font-size:14px}
 .uchenie-mesto th,.uchenie-mesto td{border:1px solid var(--liniya);padding:5px 7px;text-align:left;vertical-align:top}

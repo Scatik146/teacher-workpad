@@ -1,6 +1,6 @@
 /* ===== Бот, который учится: основы слов, обучение по меткам, угадывание =====
    Код по-фортовски. Тот же счёт, что ii-komanda …/2026-11-30-9kl-emulyator-chat-bota/schet.py
-   (5 фраз → 3 из 5, 10 фраз → 4 из 5). Работает и в Node. */
+   (циклы обучения: 3 → 3 → 4 из 5). Работает и в Node. */
 (function (global) {
 'use strict';
 var T = global.TEKST;
@@ -24,25 +24,24 @@ function dobavit(spisok, fraza) {
   return spisok;
 }
 
-// obuchit: модель — для каждой метки список основ её фраз (без повторов)
+// obuchit: модель — для каждой метки набора список основ её фраз (без повторов)
 function obuchit(nabor) {
   var model = {};
-  T.metki.forEach(function (m) { model[m] = []; });
-  nabor.forEach((f) => dobavit(model[f.metka], f.tekst));
+  nabor.forEach((f) => { model[f.metka] = model[f.metka] || []; dobavit(model[f.metka], f.tekst); });
   return model;
 }
 
 // schet: сколько разных основ фразы есть у каждой метки
 function schet(model, fraza) {
   var svoi = osnovy(fraza).filter((o, i, a) => a.indexOf(o) === i), s = {};
-  T.metki.forEach(function (m) { s[m] = svoi.filter((o) => model[m].indexOf(o) >= 0).length; });
+  Object.keys(model).forEach((m) => { s[m] = svoi.filter((o) => model[m].indexOf(o) >= 0).length; });
   return s;
 }
 
 // ugadat: метка с наибольшим счётом; ничья или ноль — '' (бот не уверен)
 function ugadat(model, fraza) {
-  var s = schet(model, fraza), luchshee = Math.max.apply(null, T.metki.map((m) => s[m]));
-  var pobediteli = T.metki.filter((m) => s[m] === luchshee);
+  var s = schet(model, fraza), metki = Object.keys(s), luchshee = Math.max.apply(null, metki.map((m) => s[m]).concat(0));
+  var pobediteli = metki.filter((m) => s[m] === luchshee);
   var otvet = luchshee > 0 && pobediteli.length === 1 ? pobediteli[0] : '';
   return { metka: otvet, schet: s };
 }
@@ -54,9 +53,9 @@ function strokaProverki(model, f) {
   return stroka;
 }
 
-// proverit: угадывание на проверочных фразах; {popadanij, vsego, stroki}
-function proverit(model) {
-  var stroki = T.proverka.map((f) => strokaProverki(model, f));
+// proverit: угадывание на проверочных фразах цикла; {popadanij, vsego, stroki}
+function proverit(model, frazy) {
+  var stroki = frazy.map((f) => strokaProverki(model, f));
   var itog = { popadanij: stroki.filter((s) => s.verno).length, vsego: stroki.length, stroki: stroki };
   return itog;
 }

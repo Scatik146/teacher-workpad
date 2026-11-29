@@ -35,10 +35,18 @@ sravnit('ломающая фраза', otvet({ zapis: 'verno', cena: 'verno', ot
 sravnit('контрпример: не понял', otvet({}, 'Привет, как дела?'), T.otvety.neponyal);
 sravnit('★ кто лучше', otvet({}, 'Кто лучше делает окрашивание?'), 'Лучше всех окрашивание делает Олег.');
 sravnit('★ свободно', otvet({}, 'Свободно ли у Олега в пятницу в 18:00?'), 'Нет, у мастера Олег пятница 18:00 занято.');
-const m5 = Uchenie.obuchit(T.nabor), m10 = Uchenie.obuchit(T.nabor.concat(T.naborZvezda));
-sravnit('обучение на 5', Uchenie.proverit(m5).popadanij, 3);
-sravnit('обучение на 10', Uchenie.proverit(m10).popadanij, 4);
+// cikly: попадания по циклам при разметке nabor0 и верной доразметке
+function cikly(nabor0) {
+  let nabor = nabor0.slice();
+  const itog = [];
+  T.cikly.forEach((c) => { itog.push(Uchenie.proverit(Uchenie.obuchit(nabor), c.frazy).popadanij); nabor = nabor.concat(c.frazy); });
+  return [itog.join(' → '), nabor];
+}
+const [verno, polnyj] = cikly(T.nabor);
+sravnit('циклы обучения', verno, '3 → 3 → 4');
+sravnit('после циклов — позвать человека', Uchenie.ugadat(Uchenie.obuchit(polnyj), T.kontrolnayaFraza.tekst).metka, 'позвать человека');
 const plohoj = T.nabor.map((f, i) => i === 1 ? { tekst: f.tekst, metka: 'записаться' } : f);
-sravnit('контрпример: метка неверна', Uchenie.proverit(Uchenie.obuchit(plohoj)).popadanij, 2);
+sravnit('контрпример: метка неверна', cikly(plohoj)[0].split(' → ')[0], '2');
+sravnit('без ярлыка «позвать человека» бот хочет записать', Uchenie.ugadat(Uchenie.obuchit(T.nabor.concat(T.cikly[0].frazy, T.cikly[1].frazy)), 'Я не хочу общаться с ботом! Позовите человека').metka, 'записаться');
 sravnit('9 сочетаний прайса', T.prajs.flat().length, T.mastera.length * T.uslugi.length);
 process.exitCode = oshibok ? 1 : 0;

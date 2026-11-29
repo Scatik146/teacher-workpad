@@ -138,10 +138,12 @@ function otvetit(B, fraza) {
   return { pravilo: imya, polnaya: pol, otvet: otvet, razbor: r };
 }
 
-// shema: ДРАКОН-схема бота из выбранных вариантов веток (короткий формат DrakonShema)
-function shema(B) {
-  var varianty = {};
-  T.poryadokVetok.forEach(function (k) { varianty[T.vetki[k].klyuch] = T.vetki[k].varianty[B.vetki[k]].shagi; });
+// shema: ДРАКОН-схема бота из выбранных вариантов веток и найденных правил ★ (короткий формат DrakonShema)
+function shema(B, najdeno) {
+  var varianty = {}, glavnye = T.poryadokVetok.filter((k) => k !== 'drugoe'), skrytye = Object.keys(T.skrytyeVetki).filter((k) => najdeno && najdeno[k]);
+  glavnye.forEach((k) => { varianty[T.vetki[k].klyuch] = T.vetki[k].varianty[B.vetki[k]].shagi; });
+  skrytye.forEach((k) => { varianty[T.skrytyeVetki[k].klyuch] = T.skrytyeVetki[k].shagi; });
+  varianty[T.vetki.drugoe.klyuch] = T.vetki.drugoe.varianty.verno.shagi;
   var sh = { nazvanie: 'Бот салона «Неон-7»', shagi: [{ vvod: 'Фраза клиента' }, { vybor: 'Ключевое слово во фразе?', varianty: varianty }] };
   return sh;
 }

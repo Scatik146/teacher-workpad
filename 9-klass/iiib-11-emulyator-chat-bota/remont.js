@@ -35,9 +35,20 @@ function vZhurnal(tekst) {
 
 // narisovatShemu: схема бота из выбранных вариантов
 function narisovatShemu() {
-  var mesto = el('shema');
-  if (global.DrakonShema) { global.DrakonShema.pokazat(mesto, global.Bot.shema(S.bot)); }
-  return mesto;
+  var holst = el('shema-holst'), d;
+  if (global.DrakonShema) {
+    holst.style.width = '';
+    d = global.DrakonShema.pokazat(holst, global.Bot.shema(S.bot, S.skrytye), { vpisat: false });
+    d.ready.then(() => rastyanut(holst, d));
+  }
+  return holst;
+}
+
+// rastyanut: холст шириной во всю схему — прокрутка рамкой страницы, а не холстом виджета
+function rastyanut(holst, d) {
+  var b = d.widget.getDiagramBox(), shirina = Math.max(el('shema').clientWidth - 4, Math.ceil(b.right - b.left + 80));
+  holst.style.width = shirina + 'px';
+  return shirina;
 }
 
 // yachejkaPrajsa: цена мастера i за услугу j, ★ — лучшее качество
@@ -83,7 +94,7 @@ function otvetBezBaga(v, fraza, zanyatoDo) {
 // zametitSkrytoe: ★ найдено правило вне схемы
 function zametitSkrytoe(pravilo) {
   var k = pravilo === 'spasibo' || pravilo === 'poka' ? 'vezhlivo' : pravilo;
-  if (T.masterskaya.skrytye[k] && !S.skrytye[k]) { S.skrytye[k] = true; narisovatZvezdu(); }
+  if (T.skrytyeVetki[k] && !S.skrytye[k]) { S.skrytye[k] = true; narisovatZvezdu(); narisovatShemu(); }
   return k;
 }
 
@@ -208,9 +219,10 @@ function podskazka() {
 
 // narisovatZvezdu: ★ правила вне схемы — найдено / ещё нет
 function narisovatZvezdu() {
-  var u = el('skrytye'), K = T.masterskaya.skrytye;
+  var u = el('skrytye'), K = T.skrytyeVetki, vse = Object.keys(K), najdeno = vse.filter((k) => S.skrytye[k]).length;
   u.innerHTML = '';
-  Object.keys(K).forEach(function (k) { u.appendChild(sozdat('li', '', (S.skrytye[k] ? '✓ ' + K[k] : '?'))); });
+  vse.forEach((k) => u.appendChild(sozdat('li', S.skrytye[k] ? 'najdeno' : '', S.skrytye[k] ? '✓ ' + K[k].klyuch + ' — ветка на схеме' : '○ Клиент хочет ' + K[k].situaciya)));
+  el('zvezda-tekst').textContent = (najdeno === vse.length ? T.masterskaya.zvezdaGotovo : T.masterskaya.zvezda) + ' Найдено: ' + najdeno + ' из ' + vse.length + '.';
   return u;
 }
 
@@ -268,7 +280,6 @@ function postroit() {
   el('knopka-klient').textContent = M.klientPishet;
   el('knopka-k-ucheniyu').textContent = M.dalshe;
   el('eliza').textContent = M.eliza;
-  el('zvezda-tekst').textContent = M.zvezda;
   T.poryadokVetok.forEach(function (v) { var b = knopka(imya(v), function () { vybratVetku(v); }, 'knopka'); b.dataset.v = v; el('vybor-vetki').appendChild(b); });
   peremeshat(T.frazy).forEach(function (f) { el('frazy').appendChild(knopka(f.tekst, function () { otpravit(f.tekst); }, '')); });
   narisovatPrajs();

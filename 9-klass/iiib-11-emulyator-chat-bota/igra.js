@@ -53,7 +53,7 @@ function chasyRolej() {
 
 // koncovka: какая концовка по попаданиям и скрытому счётчику
 function koncovka(s) {
-  var K = T.schetchik, n = s.uch.itog ? s.uch.itog.popadanij : 0;
+  var K = T.schetchik, I = s.uch.itogi[s.uch.itogi.length - 1], n = I ? I.popadanij : 0;
   var itog = n + (s.schet >= K.plyus ? 1 : 0) - (s.schet <= K.minus ? 1 : 0), imya = 'sboj';
   if (itog >= T.porogi.bezuprechno) { imya = 'bezuprechno'; }
   else if (itog >= T.porogi.zhaloby) { imya = 'zhaloby'; }
@@ -62,12 +62,12 @@ function koncovka(s) {
 
 // pokazatFinal: текст концовки и итог смены
 function pokazatFinal() {
-  var imya = koncovka(S), K = T.koncovki[imya], I = S.uch.itog || { popadanij: 0, vsego: T.proverka.length };
+  var imya = koncovka(S), K = T.koncovki[imya], I = S.uch.itogi[S.uch.itogi.length - 1] || { popadanij: 0, vsego: 5 };
   var gip = ['zapis', 'cena', 'otmena'].filter((v) => S.gipoteza[v]).length;
   el('final-nazvanie').textContent = K.nazvanie;
   el('final-tekst').textContent = K.tekst.replace('{n}', I.popadanij).replace('{vsego}', I.vsego);
   el('final-itog').innerHTML = '';
-  ['Баги починены: 3 из 3', 'Гипотез до починки: ' + gip + ' из 3', 'Дата-сет: ' + (S.uch.zvezda ? 10 : 5) + ' фраз', 'Проверка: ' + I.popadanij + ' из ' + I.vsego]
+  ['Баги починены: 3 из 3', 'Гипотез до починки: ' + gip + ' из 3', '★ правил вне схемы: ' + Object.keys(S.skrytye).length + ' из 4', 'Проверки по циклам: ' + S.uch.itogi.map((x) => x.popadanij).join(' → ') + ' из ' + I.vsego]
     .forEach(function (t) { el('final-itog').appendChild(sozdat('li', '', t)); });
   el('ekran-final').querySelector('.kartochka').className = 'kartochka kartochka--final ' + imya;
   return imya;
