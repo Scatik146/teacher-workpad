@@ -7,6 +7,7 @@ soderzhanie, opora («Углубление»), itog, kod («Код КТ / КЭС
 Запуск из корня сайта: python3 -I tools/plan_v_js.py
 Проверка без записи:    python3 -I tools/plan_v_js.py --proba
 """
+import hashlib
 import json
 import re
 import sys
@@ -15,6 +16,7 @@ from pathlib import Path
 PAPKA = Path('plan')
 PAPKA_NA_DELE = PAPKA / 'na-dele'
 VYHOD = PAPKA / 'plan-dannye.js'
+FORMY = [Path('instrumenty/shapka-uroka/index.html')]  # формы, что подключают plan-dannye.js
 FLAGI = {'✅': 'gotovo', '✏️': 'pravka', '📝': 'chernovik'}
 
 
@@ -128,8 +130,21 @@ def glavnoe():
     for k in kursy:
         print(k['fajl'], {kl: len(u) for kl, u in k['klassy'].items()})
     if '--proba' not in sys.argv:
-        VYHOD.write_text(tekst_js(kursy), encoding='utf-8')
+        tekst = tekst_js(kursy)
+        VYHOD.write_text(tekst, encoding='utf-8')
         print('записано:', VYHOD)
+        obnovit_metku(tekst)
+
+
+# obnovit_metku: метка ?v= у plan-dannye.js в формах = отпечаток данных (иначе браузер берёт старый план из кэша)
+def obnovit_metku(tekst):
+    metka = hashlib.sha1(tekst.encode('utf-8')).hexdigest()[:8]
+    for put in FORMY:
+        staryj = put.read_text(encoding='utf-8')
+        novyj = re.sub(r'plan-dannye\.js\?v=[^"\']*', 'plan-dannye.js?v=' + metka, staryj)
+        if novyj != staryj:
+            put.write_text(novyj, encoding='utf-8')
+            print('метка', metka, '→', put)
 
 
 glavnoe()
