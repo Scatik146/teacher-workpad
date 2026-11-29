@@ -40,7 +40,7 @@
 | экраны | `knopkaDalshe(tekst, mozhno, perejti)` | 9525 | блок `div.dalshe` с кнопкой `.glav`; нельзя — кнопка выключена |
 | меню и клавиши | `napravlenieKlavishi(e)` | 9526 | куда листать: →, PageDown, пробел — 1; ←, PageUp — −1; иначе 0 |
 | меню и клавиши | `spisokSlajdov(slajdy)` | 9527 | слайды `[{zagolovok}]` → пункты меню `{id: '0', nazvanie: '1. …'}` |
-| голос | `napisat(id, tekst, kak)` | 9528 | реплика в элемент по id; `kak` — `{pokazat: true, golos: false, vstryahnut: false}` (по умолчанию — только текст). `golos` — русский голос браузера; голоса нет — текст на экран, даже при `pokazat: false`. Элемента нет — не показано. Малышам: `{golos: true, vstryahnut: true}`; только озвучка: `{pokazat: false, golos: true}` (учитель 29.11). Говорящая птица — `Govorun` |
+| голос | `napisat(id, tekst, kak)` | 9528 | реплика в элемент по id; `kak` — `{pokazat: true, golos: false, vstryahnut: false}` (по умолчанию — только текст). `golos` — русский голос браузера; голоса нет — текст на экран, даже при `pokazat: false`. Элемента нет — не показано. Малышам: `{golos: true, vstryahnut: true}`; только озвучка: `{pokazat: false, golos: true}` (учитель 29.11). Список голосов slova.js просит сам при загрузке: браузер (Яндекс Браузер, проверено 29.11) отдаёт его не сразу. Говорящая птица — `Govorun` |
 
 Шаблон: урок заполняет только свои места.
 
