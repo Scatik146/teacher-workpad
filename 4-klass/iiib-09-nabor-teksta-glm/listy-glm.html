@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Набор и оформление текста — 4 класс · Модель GLM</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #e8d5bd;
+    font-family: 'Comic Sans MS', 'Comic Sans', 'Andika', 'PT Sans', 'Segoe UI', sans-serif;
+    color: #3D2817;
+    padding: 16px 8px;
+  }
+  .sheet-wrap { max-width: 820px; margin: 0 auto; }
+
+  /* ===== Лист А4 ===== */
+  .page {
+    width: 210mm;
+    max-width: 100%;
+    min-height: 297mm;
+    background: #FFF8EE;
+    margin: 0 auto 18px;
+    padding: 10mm 13mm 11mm;
+    border: 3px double #C2410C;
+    box-shadow: 0 6px 18px rgba(124,45,18,0.25);
+    position: relative;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .page::before {
+    content: "";
+    position: absolute;
+    top: 4mm; left: 4mm; right: 4mm; bottom: 4mm;
+    border: 1px dashed #C2410C;
+    border-radius: 4px;
+    pointer-events: none;
+  }
+  .page > * { position: relative; }
+
+  /* ===== Шапка-лента ===== */
+  .topline { text-align: center; margin-bottom: 4px; }
+  .ribbon {
+    background: #C2410C;
+    color: #FFF8EE;
+    padding: 4px 18px;
+    border-radius: 20px;
+    font-size: 13pt;
+    font-weight: bold;
+    display: inline-block;
+  }
+  .instr {
+    font-size: 11pt;
+    color: #78350F;
+    text-align: center;
+    margin: 4px 0 10px;
+    font-style: italic;
+  }
+
+  /* ===== Поле ФИО ===== */
+  .namefield {
+    border: 1.5px solid #F59E0B;
+    background: #FFFBF5;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 11pt;
+    margin-bottom: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    align-items: baseline;
+  }
+  .namefield .lbl { font-weight: bold; color: #7C2D12; }
+  .namefield .line {
+    display: inline-block;
+    border-bottom: 1.5px dotted #9A3412;
+    min-width: 120px;
+    flex: 1 1 120px;
+    height: 15px;
+  }
+
+  /* ===== Заголовок ===== */
+  .title {
+    text-align: center;
+    font-size: 24pt;
+    font-weight: bold;
+    color: #7C2D12;
+    margin: 6px 0 2px;
+    line-height: 1.15;
+  }
+  .title .dia {
+    color: #F59E0B;
+    font-size: 16pt;
+    margin: 0 10px;
+  }
+  .divider {
+    text-align: center;
+    color: #F59E0B;
+    letter-spacing: 6px;
+    margin: 4px 0 8px;
+    font-size: 11pt;
+  }
+  .epigraph {
+    text-align: right;
+    font-style: italic;
+    font-size: 12pt;
+    color: #78350F;
+    width: 80%;
+    margin: 0 0 10px auto;
+    border-right: 3px solid #F59E0B;
+    padding-right: 12px;
+    line-height: 1.4;
+  }
+
+  /* ===== Подзаголовки ===== */
+  .sub {
+    font-size: 16pt;
+    font-weight: bold;
+    color: #9A3412;
+    margin: 14px 0 6px;
+    padding-left: 10px;
+    border-left: 4px solid #F59E0B;
+  }
+  .sw-c { text-align: center; }
+  .sw-r { text-align: right; }
+  .sw-c .sub { display: inline-block; border-left: none; border-bottom: 2px dotted #F59E0B; padding: 0 8px 3px; }
+  .sw-r .sub { border-left: none; border-right: 4px solid #F59E0B; padding-left: 0; padding-right: 10px; }
+
+  /* ===== Абзацы ===== */
+  .p {
+    font-size: 14pt;
+    color: #3D2817;
+    line-height: 1.6;
+    margin: 6px 0 12px;
+    text-align: justify;
+  }
+  .p.left { text-align: left; }
+  .p.center { text-align: center; }
+  .b { font-weight: bold; }
+  .i { font-style: italic; }
+  .u { text-decoration: underline; }
+  .big { font-size: 16pt; }
+  .small { font-size: 10pt; }
+  .accent { color: #C2410C; }
+
+  .bullets {
+    font-size: 14pt;
+    line-height: 1.75;
+    text-align: left;
+    margin: 6px 0 12px;
+    padding-left: 12mm;
+  }
+  .bullets li::marker { color: #F59E0B; }
+
+  .final {
+    text-align: center;
+    font-size: 15pt;
+    font-weight: bold;
+    text-decoration: underline;
+    color: #7C2D12;
+    margin: 6px 0 4px;
+  }
+  .src-note { text-align: right; color: #78350F; margin-top: 6px; }
+  .footer {
+    margin-top: 10px;
+    border-top: 1px dotted #C2410C;
+    padding-top: 5px;
+    font-size: 9pt;
+    color: #78350F;
+    text-align: center;
+  }
+
+  /* ===== Листы 2–3: блоки ===== */
+  .h2 {
+    font-size: 15pt;
+    font-weight: bold;
+    color: #FFF8EE;
+    background: #C2410C;
+    padding: 4px 16px;
+    border-radius: 18px;
+    margin: 6px 0 8px;
+  }
+  .steps { display: flex; flex-direction: column; gap: 9px; margin-bottom: 4px; }
+  .step {
+    background: #FFFBF5;
+    border: 1.5px solid #FED7AA;
+    border-left: 5px solid #C2410C;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 13.5pt;
+    line-height: 1.5;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .step .n {
+    flex: 0 0 auto;
+    width: 26px; height: 26px;
+    background: #C2410C; color: #FFF8EE;
+    border-radius: 50%;
+    text-align: center; line-height: 26px;
+    font-weight: bold; font-size: 12pt;
+  }
+  kbd {
+    font-family: 'Comic Sans MS', sans-serif;
+    background: #FEF3C7;
+    border: 1px solid #92400E;
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    padding: 0 6px;
+    font-size: 11pt;
+    color: #7C2D12;
+    font-weight: bold;
+    white-space: nowrap;
+  }
+  table.keys {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5pt;
+    margin: 2px 0 8px;
+    background: #FFFBF5;
+    border: 1.5px solid #F59E0B;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  table.keys th, table.keys td {
+    border: 1px solid #FED7AA;
+    padding: 4px 10px;
+    text-align: left;
+  }
+  table.keys th {
+    background: #FED7AA;
+    color: #7C2D12;
+    text-align: center;
+    font-size: 12pt;
+  }
+  table.keys td:first-child { text-align: center; white-space: nowrap; width: 40%; }
+  table.keys tr:nth-child(even) td { background: #FFF1E0; }
+
+  .symbols {
+    background: #FFFBF5;
+    border: 1.5px dashed #C2410C;
+    border-radius: 8px;
+    padding: 6px 12px;
+    text-align: center;
+    margin: 2px 0 8px;
+    color: #7C2D12;
+  }
+  .symbols .cap { display: block; font-size: 10pt; color: #78350F; margin-bottom: 3px; font-style: italic; }
+  .symbols .row { font-size: 18pt; letter-spacing: 5px; }
+
+  .checklist {
+    background: #FFFBF5;
+    border: 1.5px solid #FED7AA;
+    border-radius: 8px;
+    padding: 6px 12px 6px 8px;
+    font-size: 12pt;
+    line-height: 1.8;
+    margin: 2px 0 8px;
+    list-style: none;
+  }
+  .checklist li { position: relative; padding-left: 26px; color: #3D2817; }
+  .checklist li::before {
+    content: "";
+    position: absolute; left: 0; top: 7px;
+    width: 13px; height: 13px;
+    border: 2px solid #C2410C;
+    border-radius: 2px;
+    background: #FFF8EE;
+  }
+  .tip {
+    background: #FEF3C7;
+    border: 2px solid #F59E0B;
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-size: 12pt;
+    margin: 6px 0 4px;
+    color: #7C2D12;
+    line-height: 1.45;
+  }
+  .tip .ico { font-weight: bold; color: #C2410C; }
+
+  /* ===== Экран vs печать ===== */
+  @media screen and (max-width: 840px) {
+    body { padding: 8px 2px; }
+    .sheet-wrap { overflow-x: auto; }
+  }
+  @media print {
+    @page { size: A4 portrait; margin: 0; }
+    body { background: #FFF8EE; padding: 0; }
+    .sheet-wrap { max-width: none; }
+    .page {
+      width: 210mm; min-height: 297mm; margin: 0;
+      box-shadow: none; border-radius: 0;
+      page-break-after: always; overflow: hidden;
+    }
+    .page:last-child { page-break-after: auto; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet-wrap">
+
+<!-- =================== ЛИСТ 1 · Текст-образец =================== -->
+<section class="page" id="sheet1">
+  <div class="topline"><span class="ribbon">Лист 1 · Текст-образец</span></div>
+  <p class="instr">Прочитай текст. Перепечатай его в программе Word и оформи так же, как в этом образце.</p>
+
+  <div class="namefield">
+    <span class="lbl">Фамилия, имя:</span><span class="line"></span>
+    <span class="lbl">Класс:</span><span class="line" style="min-width:50px;flex:0 0 50px;"></span>
+    <span class="lbl">Дата:</span><span class="line" style="min-width:70px;flex:0 0 70px;"></span>
+  </div>
+
+  <h1 class="title"><span class="dia">◆</span>Знакомьтесь: модель GLM<span class="dia">◆</span></h1>
+  <div class="divider">· · · · ·</div>
+
+  <p class="epigraph">«Машина умеет писать, но учится у человека.»<br>— народная мудрость XXI века</p>
+
+  <div class="sw-l"><h2 class="sub">Что такое GLM?</h2></div>
+  <p class="p"><span class="b big accent">GLM</span> — это <span class="u">умная компьютерная программа</span>, которая умеет читать, писать и отвечать на вопросы. Английские буквы G, L, M означают <span class="i">General Language Model</span>, то есть «общая языковая модель». Цифра <span class="b">4</span> в названии GLM-4 говорит о том, что модель уже четвёртого поколения.</p>
+
+  <div class="sw-c"><h2 class="sub">Что умеет GLM?</h2></div>
+  <p class="p">Эта модель <span class="u">помогает</span> людям каждый день: пишет письма, переводит с русского языка на <span class="i">english</span>, объясняет трудные правила и придумывает загадки. Для <span class="b">GLM</span> буквы, цифры и знаки препинания — родной язык!</p>
+
+  <div class="sw-r"><h2 class="sub">Почему GLM — друг ученика?</h2></div>
+  <ul class="bullets">
+    <li>отвечает быстро и вежливо;</li>
+    <li>никогда не устаёт и не злится;</li>
+    <li>помогает проверять домашнее задание.</li>
+  </ul>
+
+  <div class="sw-c"><h2 class="sub">Главное правило</h2></div>
+  <p class="final">Доверяй, но проверяй!</p>
+
+  <p class="small src-note">Образец для урока информатики · 4 класс</p>
+  <div class="footer">Набор и оформление текста · Модель GLM · стр. 1 из 3</div>
+</section>
+
+<!-- =================== ЛИСТ 2 · Алгоритм =================== -->
+<section class="page" id="sheet2">
+  <div class="topline"><span class="ribbon">Лист 2 · Пошаговый алгоритм</span></div>
+  <p class="instr">Действуй по шагам — и ты сам наберёшь и оформишь текст про модель GLM.</p>
+
+  <h2 class="h2">Как набрать и оформить текст</h2>
+  <div class="steps">
+    <div class="step"><span class="n">1</span><span>Открой программу <span class="b">Word</span>: Пуск → Word (или значок на рабочем столе).</span></div>
+    <div class="step"><span class="n">2</span><span>Выбери шрифт <span class="b">Times New Roman</span>, размер <span class="b">12</span>.</span></div>
+    <div class="step"><span class="n">3</span><span>Набери заголовок <span class="b">«Знакомьтесь: модель GLM»</span> и нажми <kbd>Enter</kbd>.</span></div>
+    <div class="step"><span class="n">4</span><span>Выдели заголовок и оформи его: <kbd>Ctrl</kbd>+<kbd>E</kbd> (по центру), <kbd>Ctrl</kbd>+<kbd>B</kbd> (полужирный), размер <span class="b">22</span>.</span></div>
+    <div class="step"><span class="n">5</span><span>Набери эпиграф, выровняй по правому краю <kbd>Ctrl</kbd>+<kbd>R</kbd> и сделай курсивом <kbd>Ctrl</kbd>+<kbd>I</kbd>.</span></div>
+    <div class="step"><span class="n">6</span><span>Набери подзаголовок и каждый абзац текста по образцу с листа 1.</span></div>
+    <div class="step"><span class="n">7</span><span>Выделяй нужные слова и применяй оформление: <span class="b">полужирный</span>, <span class="i">курсив</span>, <span class="u">подчёркивание</span>.</span></div>
+    <div class="step"><span class="n">8</span><span>Выровняй абзацы: по ширине <kbd>Ctrl</kbd>+<kbd>J</kbd>, по центру <kbd>Ctrl</kbd>+<kbd>E</kbd>, слева <kbd>Ctrl</kbd>+<kbd>L</kbd>.</span></div>
+    <div class="step"><span class="n">9</span><span>Проверь ошибки: клавиша <kbd>F7</kbd>.</span></div>
+    <div class="step"><span class="n">10</span><span>Сохрани файл: <kbd>Ctrl</kbd>+<kbd>S</kbd>, имя «GLM_Фамилия».</span></div>
+  </div>
+
+  <div class="tip"><span class="ico">Совет:</span> сохраняй файл после каждого шага — нажимай <kbd>Ctrl</kbd>+<kbd>S</kbd>. Если что-то пошло не так, всегда поможет <kbd>Ctrl</kbd>+<kbd>Z</kbd> (отменить).</div>
+
+  <p class="small src-note" style="text-align:left;color:#78350F;">Подсказки по клавишам и проверочный чек-лист — на листе 3.</p>
+  <div class="footer">Набор и оформление текста · Модель GLM · стр. 2 из 3</div>
+</section>
+
+<!-- =================== ЛИСТ 3 · Клавиши и проверка =================== -->
+<section class="page" id="sheet3">
+  <div class="topline"><span class="ribbon">Лист 3 · Клавиши и проверка</span></div>
+  <p class="instr">Горячие клавиши ускоряют работу. Выучи их — и оформишь текст за минуту!</p>
+
+  <h2 class="h2">Горячие клавиши (MS Word)</h2>
+  <table class="keys">
+    <thead>
+      <tr><th>Клавиши</th><th>Что делает</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>B</kbd></td><td>Полужирный шрифт</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>I</kbd></td><td>Курсив (наклонный)</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>U</kbd></td><td>Подчёркнутый текст</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>E</kbd></td><td>Выровнять по центру</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>L</kbd></td><td>Выровнять по левому краю</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>R</kbd></td><td>Выровнять по правому краю</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>J</kbd></td><td>Выровнять по ширине</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>C</kbd></td><td>Копировать выделенное</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>V</kbd></td><td>Вставить скопированное</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td><td>Отменить последнее действие</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>Сохранить файл</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>P</kbd></td><td>Печать документа</td></tr>
+      <tr><td><kbd>F7</kbd></td><td>Проверка орфографии</td></tr>
+    </tbody>
+  </table>
+
+  <div class="symbols">
+    <span class="cap">Образцы символов для набора</span>
+    <span class="row">— « » ! ? № % &amp; * @ + =</span>
+  </div>
+
+  <h2 class="h2">Чек-лист: проверь себя</h2>
+  <ul class="checklist">
+    <li>Заголовок набран и оформлен (центр, полужирный, крупно).</li>
+    <li>Эпиграф выровнен справа и написан курсивом.</li>
+    <li>Подзаголовки выделены полужирным шрифтом.</li>
+    <li>Абзацы выровнены по ширине, как в образце.</li>
+    <li>Нужные слова подчёркнуты и выделены курсивом.</li>
+    <li>Английские слова и цифры набраны правильно.</li>
+    <li>Файл сохранён под своим именем.</li>
+  </ul>
+
+  <div class="tip"><span class="ico">Главный совет:</span> сначала <span class="b">выдели</span> нужный кусок текста мышкой, и только потом нажимай горячие клавиши. Без выделения оформление применится к новому тексту, а не к старому!</div>
+
+  <div class="footer">Набор и оформление текста · Модель GLM · стр. 3 из 3</div>
+</section>
+
+</div>
+</body>
+</html>
