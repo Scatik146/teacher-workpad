@@ -1,0 +1,78 @@
+/* Слайды на доску — урок «Оформление текста». Полиграфия «детская книга». */
+@font-face { font-family: "Nunito"; src: url("../../lib/fonts/nunito/Nunito-VariableFont_wght.ttf"); font-weight: 200 1000; font-display: block; }
+@font-face { font-family: "Pangolin"; src: url("../../lib/fonts/pangolin/Pangolin-Regular.ttf"); font-display: block; }
+
+:root {
+  --chernila: #2b2a3a;
+  --tihij: #8a8597;
+  --bumaga: #fffaf0;
+  --fon: #fdf3e1;
+  --solnce: #f6b93b;
+  --malina: #e8576f;
+  --nebo: #4a90c8;
+  --trava: #5daa68;
+  --shrift: "Nunito", "Segoe UI", Arial, sans-serif;
+  --ruka: "Pangolin", "Comic Sans MS", cursive;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--fon); color: var(--chernila); font: 26px/1.35 var(--shrift); overflow: hidden; }
+button { font: inherit; cursor: pointer; }
+
+.slajd { position: fixed; inset: 0 0 64px 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 24px 48px; text-align: center; }
+.slajd h1 { font: 60px/1.1 var(--ruka); color: var(--nebo); margin: 0; }
+.stroka-slajda { margin: 0; font-size: 32px; max-width: 1100px; }
+.uchitelyu { position: absolute; right: 24px; bottom: 4px; max-width: 46vw; margin: 0; font-size: 15px; color: var(--tihij); text-align: right; }
+
+/* Открытка на слайде */
+.otkrytka-slajd { width: 560px; height: 340px; border: 5px solid var(--malina); border-radius: 30px; background: var(--bumaga); position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; padding-top: 44px; }
+.flazhki { position: absolute; left: 0; right: 0; top: 0; height: 40px;
+  background: conic-gradient(from 150deg at 50% 0, var(--solnce) 0 60deg, transparent 60deg) 0 0 / 48px 40px repeat-x,
+              conic-gradient(from 150deg at 50% 0, var(--nebo) 0 60deg, transparent 60deg) 24px 0 / 48px 30px repeat-x; }
+.prazdnik { font: 54px/1 var(--ruka); color: var(--malina); margin: 6px 0 14px; }
+.okno { width: 380px; height: 150px; border: 4px dashed var(--tihij); border-radius: 16px; background: #fff; font: 80px/142px var(--ruka); color: var(--tihij); }
+.shar { position: absolute; width: 46px; height: 58px; border-radius: 50% 50% 48% 48%; }
+.shar1 { right: 26px; bottom: 60px; background: var(--malina); }
+.shar2 { left: 26px; bottom: 80px; background: var(--trava); }
+
+/* Шаги */
+.shagi { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; justify-content: center; }
+.shag { background: #fff; border: 4px solid var(--solnce); border-radius: 26px; padding: 16px 28px; font-size: 38px; font-weight: 800; }
+.strelka { font-size: 48px; color: var(--malina); font-weight: 900; }
+
+/* Лист Writer: проба и образец */
+.list-writer { background: #fff; width: 820px; min-height: 220px; box-shadow: 0 8px 0 #e2d6bf; border-radius: 6px; padding: 30px 50px; text-align: left; }
+.list-writer p { margin: 0 0 8px; }
+.prosto { font: 30px/1.3 "Times New Roman", serif; }
+.obrazec .stroka1 { font: 700 54px/1.15 "Times New Roman", serif; color: var(--malina); text-align: center; }
+.obrazec .stroka2 { font: italic 36px/1.3 "Times New Roman", serif; color: var(--nebo); text-align: center; }
+.obrazec .stroka3 { font: 34px/1.3 var(--shrift); text-decoration: underline; color: var(--trava); text-align: center; }
+.podpis-obrazca { font-size: 20px; color: var(--tihij); text-align: center; }
+
+/* Макет панели «Форматирование» и кнопки-загадки */
+.panel-writer { display: flex; gap: 16px; align-items: flex-start; background: #eef0f3; border: 2px solid #c9ced6; border-radius: 12px; padding: 16px 22px; }
+.v-paneli { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.kn { min-width: 84px; height: 84px; border: 3px solid #9aa3af; border-radius: 12px; background: #fff; font: 48px/76px "Times New Roman", serif; color: var(--chernila); padding: 0 12px; }
+.kn.pole { font: 26px/76px var(--shrift); min-width: 300px; text-align: left; }
+.kn.pole.malo { min-width: 110px; }
+.kn.zh { font-weight: 900; }
+.kn.k { font-style: italic; }
+.kn.ch { text-decoration: underline; }
+.kn.cvet { border-bottom: 12px solid var(--malina); }
+.podpis { font-size: 22px; color: var(--chernila); }
+.zagadki { display: flex; gap: 40px; }
+.zagadka { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 220px; }
+.zagadka .kn { width: 130px; height: 130px; font-size: 76px; line-height: 120px; }
+.zagadka .kn.nazhata { border-color: var(--trava); }
+.otvet { font: 26px/1.2 var(--ruka); color: var(--trava); }
+.otvet[hidden] { display: none; }
+
+/* Конспект */
+.risunok { width: min(1100px, 92vw); background: var(--bumaga); border-radius: 16px; }
+.risunok svg { width: 100%; height: auto; max-height: calc(100vh - 300px); }
+
+/* Листалка */
+.nizhnyaya-panel { position: fixed; left: 0; right: 0; bottom: 0; height: 64px; display: flex; align-items: center; justify-content: center; gap: 22px; }
+.nizhnyaya-panel button { width: 54px; height: 54px; border-radius: 50%; border: 3px solid var(--solnce); background: #fff; font-size: 24px; }
+#nomer { font-size: 20px; color: var(--tihij); min-width: 70px; text-align: center; }

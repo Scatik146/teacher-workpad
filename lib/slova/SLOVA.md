@@ -69,6 +69,7 @@ var S = Slova.zapustitPrilozhenie({
 - **Мелочи:** `kopiya` (независимая копия), `formatDaty`, `soobshchit` (надпись на 3 секунды), `skopirovat` + `kopirovatZapasnoj` (буфер обмена и при file://) — «Шапка урока»; `sluchajnoe`, `migat` — «Цвет»; `pokazatBlok` (докрутить до блока) — «Врата».
 - **Древнее письмо:** `perevesti`, `shifr`, `znakNadpisi` — «Врата»; знаки анбура — ещё и в календаре (ОЧ-10: одно место — после банка фактов, задание 044).
 - **Поля формы:** `spisokVyborov`, `stroka`, `abzac`, `nomerSpisok`, `galochki`, шаблоны формы — «Шапка урока».
+- **Карта клавиатуры** (второй урок есть — выносить с тестом): `nomerMemoslova`, `klavishaKarty`, `ryadKarty`, `nizhnijRyad`, `legendaMemoslov` + данные `RYADY`, `LATINICA`, `MEMOSLOVA` — 2 кл. уроки 11 (`listy.js`, оборот раздатки) и 12 (`listy.js`, оборот листа), 29.11.
 
 ## Правила для `lib/slova/`
 

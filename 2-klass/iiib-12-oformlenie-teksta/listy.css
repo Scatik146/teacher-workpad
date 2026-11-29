@@ -1,0 +1,114 @@
+/* Печатные листы урока «Оформление текста» (A4 книжная): лист «станции + клавиатура», открытки, заказы, конспект учителя.
+   Полиграфия «детская книга»: круглые рамки, тёплые цвета, рукописный заголовок. */
+@font-face { font-family: "Nunito"; src: url("../../lib/fonts/nunito/Nunito-VariableFont_wght.ttf"); font-weight: 200 1000; font-display: block; }
+@font-face { font-family: "Pangolin"; src: url("../../lib/fonts/pangolin/Pangolin-Regular.ttf"); font-display: block; }
+
+:root {
+  --chernila: #2b2a3a;
+  --tihij: #6a6678;
+  --liniya: #c9c2b4;
+  --bumaga: #fffaf0;
+  --fon-yachejki: #f6f1e7;
+  --solnce: #f6b93b;
+  --malina: #e8576f;
+  --nebo: #4a90c8;
+  --trava: #5daa68;
+  --latinica: #c0392b;
+  --shrift: "Nunito", "Segoe UI", Arial, sans-serif;
+  --ruka: "Pangolin", "Comic Sans MS", cursive;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: #e8e4dc; color: var(--chernila); font: 11pt/1.35 var(--shrift); }
+button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+
+.panel { position: sticky; top: 0; z-index: 5; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 8px 16px; background: #2b2a3a; color: #f4f1ea; }
+.panel a { color: #f4f1ea; }
+.panel button { background: var(--solnce); color: #2a1d05; border: 0; border-radius: 16px; padding: 5px 14px; font-weight: 700; }
+.panel .vybor { background: #48465a; color: #f4f1ea; }
+.panel .vybor[aria-pressed="true"] { background: #f4f1ea; color: #2b2a3a; }
+
+.list { width: 210mm; height: 297mm; margin: 12px auto; background: #fff; padding: 12mm 14mm; position: relative; overflow: hidden; }
+.list h1 { font: 24pt/1.1 var(--ruka); margin: 0 0 3mm; color: var(--nebo); }
+.list h2 { font: 14pt/1.2 var(--ruka); margin: 4mm 0 1.5mm; color: var(--nebo); }
+.shapka { color: var(--tihij); font-size: 10pt; margin: 0 0 3mm; }
+.ramka { border: 2px dashed var(--solnce); border-radius: 5mm; padding: 2.5mm 4mm; }
+
+/* Лицо: маршрут-станции */
+.imya-uchenika { font-size: 15pt; margin: 0 0 4mm; }
+.marshrut { display: flex; flex-direction: column; gap: 3.2mm; position: relative; padding-left: 2mm; }
+.marshrut::before { content: ""; position: absolute; left: 10mm; top: 8mm; bottom: 8mm; border-left: 3px dotted var(--liniya); }
+.stanciya { display: grid; grid-template-columns: 16mm 22mm 1fr 18mm; align-items: center; gap: 3mm; border: 2px solid var(--liniya); border-radius: 7mm; padding: 2.4mm 3mm; background: var(--bumaga); position: relative; }
+.stanciya.vedet { border-color: var(--solnce); }
+.nomer-st { width: 14mm; height: 14mm; border-radius: 50%; background: var(--nebo); color: #fff; font: 20pt/14mm var(--ruka); text-align: center; }
+.vedet .nomer-st { background: var(--solnce); color: #2a1d05; }
+.znachok { font-size: 17pt; font-weight: 900; text-align: center; }
+.opisanie b { display: block; font: 16pt/1.15 var(--ruka); }
+.opisanie span { font-size: 12.5pt; }
+.galochka { width: 15mm; height: 15mm; border: 2.5px solid var(--chernila); border-radius: 3mm; background: #fff; justify-self: end; }
+.finish { font-size: 14pt; font-weight: 700; margin-top: 5mm; text-align: center; }
+
+/* Оборот: клавиатура */
+.klaviatura { margin: 3mm 0 2mm; }
+.ryad { display: flex; gap: 1.5mm; margin-bottom: 1.5mm; }
+.ryad.r2 { padding-left: 6mm; }
+.ryad.r3 { padding-left: 12mm; }
+.klavisha { width: 13.5mm; height: 18mm; border: 1.5px solid var(--chernila); border-radius: 2mm; position: relative; }
+.klavisha .lat { position: absolute; left: 1.2mm; top: .6mm; font-size: 11pt; color: var(--latinica); font-weight: 700; }
+.klavisha .kir { position: absolute; right: 1.6mm; bottom: .6mm; font-size: 20pt; font-weight: 800; }
+.klavisha .nomer { position: absolute; right: 1mm; top: .4mm; font-size: 8pt; border-radius: 50%; width: 4mm; height: 4mm; line-height: 4mm; text-align: center; background: var(--chernila); color: #fff; }
+.klavisha.shirokaya { width: 80mm; text-align: center; padding-top: 5mm; font-weight: 800; }
+.klavisha.sluzhebnaya { width: 24mm; text-align: center; padding-top: 5mm; font-weight: 800; font-size: 13pt; }
+.memo1 { background: #ffe8cc; } .memo2 { background: #ffd6d6; } .memo3 { background: #d9f2d9; } .memo4 { background: #d6e8ff; }
+.memo5 { background: #eedcff; } .memo6 { background: #fff6b3; } .memo7 { background: #d4f4f4; }
+.memoslova { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2mm; margin: 2mm 0 3mm; }
+.memoslova b { font-size: 13pt; letter-spacing: .06em; border-radius: 2mm; padding: .6mm 2mm; }
+.yazyk { font-size: 13pt; font-weight: 700; margin: 2mm 0 3mm; }
+.kon { display: flex; justify-content: center; }
+.kon svg { max-width: 100%; height: auto; }
+
+/* Открытки: две A5 на листе */
+.list.otkrytki { padding: 6mm; display: flex; flex-direction: column; justify-content: space-between; }
+.otkrytka { height: 130mm; border: 3px solid var(--malina); border-radius: 8mm; position: relative; overflow: hidden; background: var(--bumaga); padding: 10mm 12mm 6mm; display: flex; flex-direction: column; align-items: center; }
+.flazhki { position: absolute; left: 0; right: 0; top: 0; height: 12mm;
+  background: conic-gradient(from 150deg at 50% 0, var(--solnce) 0 60deg, transparent 60deg) 0 0 / 14mm 12mm repeat-x,
+              conic-gradient(from 150deg at 50% 0, var(--nebo) 0 60deg, transparent 60deg) 7mm 0 / 14mm 9mm repeat-x; }
+.prazdnik { font: 30pt/1 var(--ruka); color: var(--malina); margin: 4mm 0 3mm; }
+.okno { width: 150mm; height: 64mm; border: 2.5px dashed var(--tihij); border-radius: 4mm; display: flex; align-items: center; justify-content: center; color: var(--tihij); font-size: 12pt; background: #fff; }
+.komu { font: 15pt/1 var(--ruka); margin: 5mm 0 0; align-self: flex-start; }
+.shar { position: absolute; width: 14mm; height: 18mm; border-radius: 50% 50% 48% 48%; }
+.shar::after { content: ""; position: absolute; left: 50%; top: 100%; height: 14mm; border-left: 1px solid var(--tihij); }
+.shar1 { right: 8mm; bottom: 26mm; background: var(--malina); }
+.shar2 { right: 20mm; bottom: 34mm; background: var(--trava); }
+.shar3 { left: 8mm; top: 24mm; background: var(--solnce); }
+.rez { text-align: center; border-top: 1.5px dashed var(--tihij); line-height: 0; height: 0; margin: 2mm 0; }
+
+/* Заказы гостей */
+.setka-zakazov { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 58mm; gap: 0; border: 1.5px dashed var(--tihij); }
+.zakaz { border: 1.5px dashed var(--tihij); padding: 5mm 6mm; }
+.zakaz b { display: block; font: 18pt/1.1 var(--ruka); color: var(--malina); }
+.zakaz .hochu { font-size: 14pt; font-weight: 700; margin: 2mm 0; }
+.zakaz .delo { font-size: 10.5pt; color: var(--tihij); margin: 0; }
+
+/* Конспект учителя */
+.list.uchitel { height: auto; min-height: 297mm; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid var(--liniya); padding: 1.4mm 2mm; vertical-align: top; text-align: left; font-size: 10pt; }
+th { background: var(--fon-yachejki); }
+.min { white-space: nowrap; font-weight: 800; text-align: center; }
+.replika { font-style: italic; }
+.itog { font-weight: 800; text-align: right; margin: 1.5mm 0 0; }
+.razdel ul, .razdel ol { margin: 0; padding-left: 6mm; }
+.razdel li { margin-bottom: 1mm; }
+
+@page { size: A4 portrait; margin: 12mm 13mm; }
+@media print {
+  body { background: #fff; }
+  .panel { display: none; }
+  .list { width: auto; height: 272mm; margin: 0; padding: 0; box-shadow: none; break-after: page; }
+  .list.otkrytki { padding: 0; }
+  .list:last-child { break-after: auto; }
+  .list.uchitel { height: auto; min-height: 0; }
+  .memo1, .memo2, .memo3, .memo4, .memo5, .memo6, .memo7, .stanciya, .nomer-st, .otkrytka, .shar, .flazhki, th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
