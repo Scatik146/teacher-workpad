@@ -7,6 +7,7 @@ window.Mosty = (function () {
 var L = window.Linii;
 /* Данные. R_HVATA — как близко нажать к столбику; SKOROST — единиц поля в секунду у робота. */
 var R_HVATA = 26, R_OSTROVA = 34, SKOROST = 260;
+/* R_OSTROVA — радиус острова, если в уровне не задан свой r. */
 /* M — состояние уровня: u — уровень из TEKST (у островов дополнен stolby, start, finish); bereg[i] — земля столбика i
    (берег или остров); startZ, domZ — земля робота и дома; sdvigY — где рисовать робота относительно точки;
    mosty — пары [i, j]; vedu — {ot, l}; spyat[i] — уснувший мост от столбика i; neverno — красная линия; edet — робот в пути. */
@@ -42,10 +43,24 @@ function podgotovit(u) {
   return M;
 }
 
+// rOstrova: радиус острова этого уровня
+function rOstrova() {
+  var r = M.u.r || R_OSTROVA;
+  return r;
+}
+
+// frazaUrovnya: что сказать в начале уровня nomer
+function frazaUrovnya(T, nomer) {
+  var f = T.dalee;
+  if (nomer === 0) { f = T.nachalo; }
+  else if (T.frazy && T.frazy[nomer]) { f = T.frazy[nomer]; }
+  return f;
+}
+
 // narisovatOzero: озеро и острова (экран 4)
 function narisovatOzero(sloj, u) {
   L.svg('rect', { x: 0, y: 0, width: 1000, height: 560, rx: 20, 'class': 'reka' }, sloj);
-  u.ostrova.forEach(o => L.kruzhok(sloj, o, R_OSTROVA, 'ostrov'));
+  u.ostrova.forEach(o => L.kruzhok(sloj, o, rOstrova(), 'ostrov'));
   return sloj;
 }
 
@@ -91,7 +106,7 @@ function nachat(ekran, nomer) {
   if (ostrovnoj()) { narisovatOzero(s.fon, M.u); } else { narisovatReki(s.fon, M.u); }
   narisovatStolby(s.tochki, M.u);
   narisovatDom(s, M.u);
-  window.Igra.skazat(nomer === 0 ? T.nachalo : T.dalee);
+  window.Igra.skazat(frazaUrovnya(T, nomer));
   return M;
 }
 
@@ -123,7 +138,7 @@ function nazhal(t) {
 
 // radiusHvata: как близко к столбику надо нажать или отпустить (на острове — весь остров)
 function radiusHvata() {
-  var r = ostrovnoj() ? R_OSTROVA : R_HVATA;
+  var r = ostrovnoj() ? rOstrova() : R_HVATA;
   return r;
 }
 
@@ -131,7 +146,7 @@ function radiusHvata() {
 function zadevaet(i, j) {
   var a = M.u.stolby[i];
   var b = M.u.stolby[j];
-  var da = ostrovnoj() && M.u.stolby.some((o, k) => k !== i && k !== j && doOtrezka(o, a, b) < R_OSTROVA);
+  var da = ostrovnoj() && M.u.stolby.some((o, k) => k !== i && k !== j && doOtrezka(o, a, b) < rOstrova());
   return da;
 }
 
