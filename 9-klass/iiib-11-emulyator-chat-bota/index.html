@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Неон-7: бот-администратор — урок «Эмулятор чат-бота»</title>
+<link rel="stylesheet" href="igra.css?v=202611292200">
+</head>
+<body>
+
+<header class="shapka">
+  <h1 id="zagolovok">Неон-7 // бот-администратор</h1>
+  <div class="shkala" id="shkala" aria-label="Ход смены"></div>
+  <div class="roli" id="roli" aria-live="polite"></div>
+</header>
+
+<main id="ekran-start" class="ekran ekran--start">
+  <section class="kartochka kartochka--start">
+    <p class="glitch" id="start-zagolovok"></p>
+    <p id="start-vvod"></p>
+    <p class="metka-polya" id="start-sostav"></p>
+    <div class="vybor-sostava" id="vybor-sostava"></div>
+    <ul class="spisok-rolej" id="spisok-rolej"></ul>
+    <div class="ryad">
+      <button class="knopka knopka--glav" id="knopka-nachat" type="button" disabled></button>
+      <button class="knopka knopka--tihaya" id="knopka-zanovo" type="button">Новая смена / начать заново</button>
+    </div>
+  </section>
+</main>
+
+<main id="ekran-masterskaya" class="ekran ekran--masterskaya" hidden>
+  <section class="kolonka kolonka--shema">
+    <h2>Логика бота — ДРАКОН-схема</h2>
+    <div id="shema" class="shema"></div>
+  </section>
+  <section class="kolonka kolonka--chat">
+    <h2>Чат с ботом <span class="schet-bagov" id="schet-bagov"></span></h2>
+    <div id="chat" class="chat" aria-live="polite"></div>
+    <div id="frazy" class="frazy"></div>
+    <form id="forma-chat" class="forma-chat">
+      <input id="vvod-chat" type="text" autocomplete="off" placeholder="Напишите боту как клиент…">
+      <button class="knopka" type="submit">Отправить</button>
+    </form>
+  </section>
+  <section class="kolonka kolonka--remont">
+    <details class="blok" open>
+      <summary>Прайс и расписание</summary>
+      <table class="prajs" id="prajs"></table>
+      <ul class="raspisanie" id="raspisanie"></ul>
+    </details>
+    <div class="blok" id="blok-gipoteza">
+      <p class="metka-polya" id="gipoteza-vopros"></p>
+      <div class="vybor-vetki" id="vybor-vetki"></div>
+      <textarea id="gipoteza-tekst" rows="2"></textarea>
+      <button class="knopka" id="knopka-gipoteza" type="button">Записать гипотезу</button>
+    </div>
+    <div class="blok" id="blok-varianty" hidden>
+      <p class="metka-polya" id="varianty-vopros"></p>
+      <div class="varianty" id="varianty"></div>
+    </div>
+    <div class="blok" id="blok-pochemu" hidden>
+      <p class="metka-polya" id="pochemu-vopros"></p>
+      <div class="varianty" id="pochemu-varianty"></div>
+    </div>
+    <div class="blok blok--fakt" id="blok-eliza" hidden>
+      <p id="eliza"></p>
+    </div>
+    <p class="soobshchenie" id="soobshchenie-remont" aria-live="polite"></p>
+    <div class="ryad">
+      <button class="knopka knopka--tihaya" id="knopka-podskazka" type="button">Подсказка</button>
+      <button class="knopka knopka--glav" id="knopka-klient" type="button" hidden></button>
+      <button class="knopka knopka--glav" id="knopka-k-ucheniyu" type="button" hidden></button>
+    </div>
+    <div class="blok blok--zvezda" id="blok-zvezda" hidden>
+      <p id="zvezda-tekst"></p>
+      <ul id="skrytye"></ul>
+    </div>
+    <ol class="zhurnal" id="zhurnal"></ol>
+  </section>
+</main>
+
+<main id="ekran-uchenie" class="ekran ekran--uchenie" hidden>
+  <section class="kolonka kolonka--shiroko">
+    <div class="etapy" id="etapy"></div>
+    <p class="poyasnenie" id="uchenie-poyasnenie"></p>
+    <div id="uchenie-mesto" class="uchenie-mesto"></div>
+    <p class="soobshchenie" id="soobshchenie-uchenie" aria-live="polite"></p>
+    <div class="ryad" id="uchenie-knopki"></div>
+  </section>
+</main>
+
+<main id="ekran-final" class="ekran ekran--final" hidden>
+  <section class="kartochka kartochka--final">
+    <p class="glitch" id="final-nazvanie"></p>
+    <p id="final-tekst"></p>
+    <ul id="final-itog" class="final-itog"></ul>
+    <button class="knopka knopka--tihaya" id="knopka-novaya" type="button">Новая смена / начать заново</button>
+  </section>
+</main>
+
+<script src="../../lib/menu-ekranov/menu-ekranov.js"></script>
+<script src="../../lib/slova/slova.js"></script>
+<script src="../../lib/drakonwidget/drakonwidget.js"></script>
+<script src="../../lib/drakon-shema/drakon-shema.js"></script>
+<script src="tekst.js?v=202611292200"></script>
+<script src="bot.js?v=202611292200"></script>
+<script src="uchenie.js?v=202611292200"></script>
+<script src="remont.js?v=202611292200"></script>
+<script src="ekran-uchenie.js?v=202611292200"></script>
+<script src="igra.js?v=202611292200"></script>
+</body>
+</html>

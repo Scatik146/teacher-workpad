@@ -1,0 +1,97 @@
+/* ===== «Неон-7»: киберпанк — тёмный фон, неон пурпурный и бирюзовый, PT Mono (lib/drakon-graf/fonts) ===== */
+@font-face{font-family:"PT Mono";src:url("../../lib/drakon-graf/fonts/PTM55FT.ttf") format("truetype")}
+:root{
+  --fon:#0b0a14;--fon2:#15132a;--fon3:#1e1b3a;--liniya:#3a3470;
+  --tekst:#e6e4ff;--tekst2:#9a96c8;--neon:#ff2bd6;--neon2:#29f0ff;--zhyoltyj:#ffe14d;
+  --verno:#3dff9a;--neverno:#ff4d6d;--shrift:"PT Mono",Consolas,monospace
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--fon);color:var(--tekst);font:15px/1.4 var(--shrift)}
+body{background-image:linear-gradient(rgba(41,240,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,43,214,.04) 1px,transparent 1px);background-size:28px 28px}
+h1,h2{margin:0;font-weight:700;letter-spacing:.04em}
+h2{font-size:14px;color:var(--neon2);text-transform:uppercase;margin-bottom:6px}
+
+.shapka{display:flex;align-items:center;gap:16px;padding:8px 16px;border-bottom:2px solid var(--neon);box-shadow:0 2px 18px rgba(255,43,214,.35);background:var(--fon2)}
+.shapka h1{font-size:18px;color:var(--neon);text-shadow:0 0 8px var(--neon)}
+.shkala{display:flex;gap:6px}
+.shkala span{padding:2px 8px;border:1px solid var(--liniya);border-radius:4px;color:var(--tekst2);font-size:12px}
+.shkala span.tek{border-color:var(--neon2);color:var(--neon2);box-shadow:0 0 8px rgba(41,240,255,.5)}
+.shkala span.proshel{color:var(--verno);border-color:var(--verno)}
+.roli{margin-left:auto;font-size:12px;color:var(--zhyoltyj);text-align:right}
+.roli.mig{animation:mig 1s 4}
+@keyframes mig{50%{color:var(--neon);text-shadow:0 0 10px var(--neon)}}
+
+.ekran{height:calc(100vh - 50px);padding:10px 14px}
+.ekran--start,.ekran--final{display:flex;align-items:center;justify-content:center}
+.kartochka{max-width:760px;background:var(--fon2);border:1px solid var(--liniya);border-left:4px solid var(--neon2);border-radius:8px;padding:22px 26px;box-shadow:0 0 30px rgba(41,240,255,.15)}
+.glitch{font-size:24px;color:var(--neon2);text-shadow:2px 0 var(--neon),-2px 0 var(--neon2);margin:0 0 12px}
+.metka-polya{color:var(--neon2);margin:10px 0 6px}
+.ryad{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.spisok-rolej{color:var(--zhyoltyj);padding-left:20px}
+
+.knopka{font:inherit;cursor:pointer;color:var(--tekst);background:var(--fon3);border:1px solid var(--liniya);border-radius:6px;padding:7px 14px}
+.knopka:hover:not(:disabled){border-color:var(--neon2);box-shadow:0 0 10px rgba(41,240,255,.4)}
+.knopka:disabled{opacity:.45;cursor:not-allowed}
+.knopka--glav{background:var(--neon);border-color:var(--neon);color:#16001a;font-weight:700}
+.knopka--tihaya{background:transparent;color:var(--tekst2)}
+.knopka.vybrana{border-color:var(--neon2);color:var(--neon2);box-shadow:0 0 10px rgba(41,240,255,.5)}
+
+.ekran--masterskaya{display:grid;grid-template-columns:38% 32% 1fr;gap:12px}
+.kolonka{background:var(--fon2);border:1px solid var(--liniya);border-radius:8px;padding:10px;min-height:0;display:flex;flex-direction:column}
+.kolonka--remont{overflow:auto;display:block}
+.kolonka--shiroko{max-width:1100px;margin:0 auto;width:100%;overflow:auto;display:block}
+.shema{flex:1;min-height:0;overflow:auto;background:#fff;border-radius:6px}
+
+.chat{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:4px}
+.repl{max-width:88%;padding:6px 10px;border-radius:8px;white-space:pre-wrap}
+.repl--klient{align-self:flex-end;background:#2a1440;border:1px solid var(--neon)}
+.repl--bot{align-self:flex-start;background:#0f2a33;border:1px solid var(--neon2)}
+.repl--tishina{align-self:flex-start;color:var(--tekst2);font-style:italic;border:1px dashed var(--liniya)}
+.frazy{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+.frazy button{font:12px var(--shrift);cursor:pointer;color:var(--tekst2);background:transparent;border:1px solid var(--liniya);border-radius:12px;padding:3px 8px}
+.frazy button:hover{color:var(--neon2);border-color:var(--neon2)}
+.forma-chat{display:flex;gap:6px}
+.forma-chat input,textarea{flex:1;font:inherit;color:var(--tekst);background:var(--fon);border:1px solid var(--liniya);border-radius:6px;padding:7px}
+textarea{width:100%;resize:vertical}
+.schet-bagov{color:var(--zhyoltyj);margin-left:8px}
+
+.blok{border:1px solid var(--liniya);border-radius:6px;padding:8px;margin-bottom:8px}
+.blok summary{cursor:pointer;color:var(--neon2)}
+.blok--fakt{border-color:var(--zhyoltyj);color:var(--zhyoltyj)}
+.blok--zvezda{border-color:var(--neon)}
+.prajs{border-collapse:collapse;width:100%;font-size:13px;margin:6px 0}
+.prajs th,.prajs td{border:1px solid var(--liniya);padding:3px 5px;text-align:center}
+.prajs th{color:var(--neon2)}
+.raspisanie{margin:4px 0;padding-left:18px;font-size:13px}
+.raspisanie li.dubl{color:var(--neverno)}
+.raspisanie li.nova{color:var(--verno)}
+.vybor-vetki,.vybor-sostava{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.varianty{display:flex;flex-direction:column;gap:6px}
+.variant{text-align:left;white-space:pre-wrap;font-size:13px}
+.soobshchenie{min-height:1.4em;color:var(--zhyoltyj);margin:6px 0}
+.soobshchenie.plokho{color:var(--neverno)}
+.soobshchenie.horosho{color:var(--verno)}
+.zhurnal{font-size:12px;color:var(--tekst2);padding-left:18px}
+
+.etapy{display:flex;gap:8px;margin-bottom:10px}
+.etapy span{flex:1;text-align:center;padding:6px;border:1px solid var(--liniya);border-radius:6px;color:var(--tekst2)}
+.etapy span.tek{border-color:var(--neon);color:var(--neon);box-shadow:0 0 10px rgba(255,43,214,.4)}
+.etapy span.proshel{border-color:var(--verno);color:var(--verno)}
+.poyasnenie{color:var(--tekst)}
+.uchenie-mesto table{border-collapse:collapse;width:100%;font-size:14px}
+.uchenie-mesto th,.uchenie-mesto td{border:1px solid var(--liniya);padding:5px 7px;text-align:left;vertical-align:top}
+.uchenie-mesto th{color:var(--neon2)}
+.uchenie-mesto td.da{color:var(--verno)} .uchenie-mesto td.net{color:var(--neverno)}
+.metki-knopki{display:flex;gap:4px;flex-wrap:wrap}
+.metki-knopki button{font:12px var(--shrift)}
+.kartochki-etapov{display:flex;gap:10px;flex-wrap:wrap}
+.kartochki-etapov .knopka{min-width:180px;padding:14px}
+.final-itog{color:var(--tekst2)}
+.kartochka--final.sboj{border-left-color:var(--neverno)}
+.kartochka--final.zhaloby{border-left-color:var(--zhyoltyj)}
+.kartochka--final.bezuprechno{border-left-color:var(--verno)}
+
+@media (max-width:1100px){.ekran--masterskaya{grid-template-columns:1fr;height:auto}.shema{min-height:420px}}
+
+/* hidden сильнее display у классов (элемент + атрибут), без !important */
+body [hidden]{display:none}
