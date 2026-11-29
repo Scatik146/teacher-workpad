@@ -4,7 +4,7 @@
 'use strict';
 var T = global.TEKST, el = global.Slova.el, sozdat = global.Slova.sozdat, knopka = global.Slova.knopka;
 var BAGI = ['zapis', 'cena', 'otmena'];
-var S = null, sohranit = function () {};
+var S = null, sohranit = function () {}, kUcheniyu = function () {};
 
 // peremeshat: перемешанная копия списка (кандидат в lib — «Водопровод», «Почини робота», этот урок)
 function peremeshat(spisok) {
@@ -115,10 +115,32 @@ function proveritPochinku(r, fraza, zanyatoDo) {
   return ok;
 }
 
-// otpravit: клиент пишет, бот отвечает, приложение смотрит, не починен ли баг
+// zakryto: все задания мастерской сделаны — 3 бага и 4 правила ★
+function zakryto() {
+  return BAGI.every((b) => S.pochineno[b]) && Object.keys(T.skrytyeVetki).every((k) => S.skrytye[k]);
+}
+
+// zavershitChat: команда «завершить чат» — последнее сообщение клиентки или переход к обучению
+function zavershitChat(fraza) {
+  var M = T.masterskaya, bagov = BAGI.filter((b) => S.pochineno[b]).length, zvyozd = Object.keys(S.skrytye).length;
+  replika('klient', fraza);
+  if (S.ponyal) { kUcheniyu(); }
+  else if (S.lomayushchaya) { replika('bot', M.snachalaPochemu); }
+  else if (!zakryto()) { replika('bot', M.neVse.replace('{b}', bagov).replace('{z}', zvyozd)); }
+  else { replika('bot', M.zavershayu); lomayushchayaFraza(); }
+  return zakryto();
+}
+
+// komanda: фраза — команда «завершить чат»
+function komanda(fraza) {
+  return fraza.toLowerCase().replace(/ё/g, 'е').indexOf(T.masterskaya.komanda) >= 0;
+}
+
+// otpravit: клиент пишет, бот отвечает, приложение смотрит, не починен ли баг; команда — завершить чат
 function otpravit(fraza) {
   var zanyatoDo = S.bot.zanyato.map((z) => Object.assign({}, z)), est = !!fraza.trim(), r;
-  if (est) {
+  if (est && komanda(fraza)) { zavershitChat(fraza); }
+  else if (est) {
     r = global.Bot.otvetit(S.bot, fraza);
     replika('klient', fraza);
     replika(r.otvet ? 'bot' : 'tishina', r.otvet || '… бот промолчал …');
@@ -264,7 +286,6 @@ function vidimost(vse) {
   el('blok-gipoteza').hidden = vse;
   el('blok-varianty').hidden = vse || !S.otkrytaVetka || S.pochineno[S.otkrytaVetka];
   el('knopka-podskazka').hidden = vse;
-  el('knopka-klient').hidden = !vse || S.lomayushchaya;
   el('blok-zvezda').hidden = !vse;
   el('blok-pochemu').hidden = !S.lomayushchaya || S.ponyal;
   el('blok-eliza').hidden = !S.ponyal;
@@ -277,7 +298,6 @@ function postroit() {
   var M = T.masterskaya;
   el('gipoteza-vopros').textContent = M.gipotezaVopros;
   el('gipoteza-tekst').placeholder = M.gipotezaPole;
-  el('knopka-klient').textContent = M.klientPishet;
   el('knopka-k-ucheniyu').textContent = M.dalshe;
   el('eliza').textContent = M.eliza;
   T.poryadokVetok.forEach(function (v) { var b = knopka(imya(v), function () { vybratVetku(v); }, 'knopka'); b.dataset.v = v; el('vybor-vetki').appendChild(b); });
@@ -299,13 +319,12 @@ function vosstanovit() {
 }
 
 // podklyuchit: связать мастерскую с состоянием урока
-function podklyuchit(sostoyanie, sohr, kUcheniyu) {
-  S = sostoyanie; sohranit = sohr;
+function podklyuchit(sostoyanie, sohr, kUch) {
+  S = sostoyanie; sohranit = sohr; kUcheniyu = kUch;
   postroit();
   el('forma-chat').addEventListener('submit', function (e) { e.preventDefault(); otpravit(el('vvod-chat').value); el('vvod-chat').value = ''; });
   el('knopka-gipoteza').addEventListener('click', zapisatGipotezu);
   el('knopka-podskazka').addEventListener('click', podskazka);
-  el('knopka-klient').addEventListener('click', lomayushchayaFraza);
   el('knopka-k-ucheniyu').addEventListener('click', kUcheniyu);
   return S;
 }
