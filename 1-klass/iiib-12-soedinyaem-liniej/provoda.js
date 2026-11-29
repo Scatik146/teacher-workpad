@@ -8,7 +8,7 @@ var L = window.Linii;
 /* Данные. Клемма — {x, y, cvet, storona: 'l' | 'p', svyazana, uzel}. */
 var X_LEVO = 170, X_PRAVO = 830, R_KLEMMY = 24, R_HVATA = 36;
 /* P — состояние уровня: klemmy; vedu — {ot, l}; spyat[nomer] — уснувший провод; neverno[nomer] — красный провод; tychkov; otkryto — правило уже открыли. */
-var P = { klemmy: [], vedu: null, spyat: {}, neverno: {}, tychkov: 0, otkryto: false, povtor: false };
+var P = { klemmy: [], vedu: null, spyat: {}, neverno: {}, tychkov: 0, otkryto: false, povtor: false, tajmer: null };
 
 // ryadY: высота i-й клеммы из n по столбцу
 function ryadY(i, n) {
@@ -59,6 +59,7 @@ function nachat(ekran, nomer) {
   var s = window.Igra.sloi();
   var cveta = (P.povtor ? T.povtor : T.urovni)[nomer];
   P.klemmy = sdelatKlemmy(cveta); P.vedu = null; P.spyat = {}; P.neverno = {}; P.otkryto = window.Igra.praviloOtkryto();
+  clearTimeout(P.tajmer);
   narisovatPanel(s.fon);
   P.klemmy.forEach(function (k) { narisovatKlemmu(s.tochki, k); });
   window.Igra.skazat(nomer === 0 ? T.nachalo.replace('{cvet}', window.TEKST.imenaCvetov[cveta[0]]) : T.dalee);
@@ -135,19 +136,31 @@ function provodChuzhoj() {
   return P.vedu.ot;
 }
 
+/* Переход после правила — своими часами, а не концом речи Говоруна: любая другая реплика (тычок, ошибка)
+   отменяет ожидание конца речи, и урок вставал (учитель 29.11 19:05). */
+
 // otkrytPravilo: первый провод — дети говорят, как сделали (пауза pauzaSkazat); потом Говорун подтверждает; vse — уровень решён
 function otkrytPravilo(vse) {
   var T = window.TEKST.provoda;
   P.otkryto = true;
-  window.Igra.skazat(T.pervyj, () => setTimeout(() => praviloVsluh(vse), T.pauzaSkazat));
+  window.Igra.skazat(T.pervyj);
+  P.tajmer = setTimeout(() => praviloVsluh(vse), T.pauzaSkazat);
   return P;
 }
 
-// praviloVsluh: Говорун говорит правило вслух; после — уровень пройден
+// praviloVsluh: Говорун говорит правило вслух; через pauzaPravila — уровень пройден
 function praviloVsluh(vse) {
   window.Igra.pokazatPravilo();
-  window.Igra.skazat(window.TEKST.provoda.otkrytie, () => vse && window.Igra.urovenProjden(false));
+  window.Igra.skazat(window.TEKST.provoda.otkrytie);
+  if (vse) { P.tajmer = setTimeout(pervyjProjden, window.TEKST.provoda.pauzaPravila); }
   return vse;
+}
+
+// pervyjProjden: первый уровень пройден — если учитель за это время не увёл на другой экран
+function pervyjProjden() {
+  var zdes = window.Igra.ekran() === 'provoda';
+  if (zdes) { window.Igra.urovenProjden(false); }
+  return zdes;
 }
 
 // otpustil: отпустили — на клемму или в пустоту
