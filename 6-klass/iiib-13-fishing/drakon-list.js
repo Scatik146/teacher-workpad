@@ -8,7 +8,7 @@ var D = window.TEKST.drakonList;
 function narisovatShemu() {
   var el = document.getElementById('shema');
   var est = !!window.DrakonShema;
-  if (est) { window.DrakonShema.pokazat(el, D.shema, { vysota: 500 }); }
+  if (est) { window.DrakonShema.pokazat(el, D.shema); }
   return est;
 }
 

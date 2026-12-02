@@ -22,7 +22,8 @@ p { margin: 0; }
 .legenda .zh { background: var(--zheltoe); }
 #shema { width: 100%; }
 #konspekt { text-align: center; }
-#konspekt svg { width: 130mm; max-width: 100%; height: auto; }
+#konspekt svg { width: 170mm; max-width: 100%; height: auto; }
+.novaya { break-before: page; }
 .avtory { font-size: 8pt; color: var(--tusk); }
 @media print {
   html, body { background: #fff; }
@@ -41,7 +42,7 @@ p { margin: 0; }
     <p class="poyasnenie">Дракон-схема — алгоритм: читаем сверху вниз; у вопроса «Да» — вниз, «Нет» — вправо.</p>
     <div id="shema"></div>
   </section>
-  <section>
+  <section class="novaya">
     <h2>2. Схема ДРАКОН-ГРАФ «Непрямая атака» — главное для тетради</h2>
     <p class="poyasnenie">ДРАКОН-ГРАФ — графический конспект: из чего собрана атака и что запомнить.</p>
     <div class="legenda"><span>овал — тема</span><span>белая рамка — разберись</span><span class="zh">жёлтое — запомни</span></div>
