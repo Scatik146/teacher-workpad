@@ -171,7 +171,7 @@ function dalnyayaTochka(tochki, gruppa, centr, k, krome) {
   return okruglit(max);
 }
 
-// odinochki: номера точек, которые до своего центра дальше, чем любая другая точка группы
+// odinochki: номера точек, которые до своего центра больше чем вдвое дальше, чем любая другая точка группы
 function odinochki(tochki, itog) {
   var spisok = [];
   tochki.forEach(function (t, i) {
