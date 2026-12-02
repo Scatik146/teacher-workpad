@@ -52,7 +52,7 @@ h2 { margin: 0 0 10px; font-size: 20px; }
 .avatar { width: 38px; height: 38px; border-radius: 50%; background: #f7b6cf; display: grid; place-items: center; font-weight: 700; color: #7a2347; }
 .status { color: var(--tusk); font-size: 13px; }
 .lenta { flex: 1; overflow: auto; padding: 12px 16px; display: flex; flex-direction: column; gap: 6px; }
-.repl { max-width: 72%; padding: 8px 12px; border-radius: 14px; white-space: pre-wrap; }
+.repl { flex-shrink: 0; max-width: 72%; padding: 8px 12px; border-radius: 14px; white-space: pre-wrap; }
 .repl.kira, .repl.moshennica { background: var(--kira); align-self: flex-start; border-bottom-left-radius: 4px; }
 .repl.brat { background: var(--kira); align-self: flex-start; border: 2px dashed var(--plokho); }
 .repl.igrok { background: var(--igrok); align-self: flex-end; border-bottom-right-radius: 4px; }
@@ -93,12 +93,13 @@ h2 { margin: 0 0 10px; font-size: 20px; }
 /* сайт */
 .brauzer { border: 1px solid var(--liniya); border-radius: 10px; overflow: hidden; max-width: 760px; }
 .adres-stroka { display: flex; align-items: center; gap: 8px; background: var(--fon); padding: 8px 12px; border-bottom: 1px solid var(--liniya); font-family: Consolas, monospace; font-size: 15px; }
-.adres-stroka .zakryt { margin-left: auto; border: 0; background: transparent; color: var(--tekst); font-size: 18px; }
+.adres-stroka .zakryt { margin-left: auto; border: 0; background: transparent; color: var(--tusk); font-size: 13px; }
 .sajt-telo { padding: 24px; background: linear-gradient(160deg, #4bb36b, #2f7d4d); color: #fff; }
 .sajt-telo h3 { margin: 0 0 8px; font-size: 22px; }
 .forma-vhoda { background: rgba(255,255,255,.15); border-radius: 10px; padding: 14px; max-width: 340px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
 .qr { width: 150px; height: 150px; background: #fff; padding: 8px; border-radius: 6px; }
 .telefon { border: 2px solid var(--plokho); border-radius: 14px; padding: 10px 14px; background: var(--ugon); margin: 8px 0; }
+.forma-vhoda button.nazad { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.7); font-weight: 600; }
 .forma-vhoda button { background: #ffd23f; color: #1d2533; border: 0; border-radius: 8px; padding: 10px; font-weight: 700; }
 .sajt-niz { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; }
 /* сова */
@@ -170,13 +171,14 @@ h2 { margin: 0 0 10px; font-size: 20px; }
   <section class="ekran" id="sajt" hidden>
     <h2>Ссылка от Киры</h2>
     <div class="brauzer">
-      <div class="adres-stroka"><span>🔒</span><span id="sajt-adres"></span><button class="zakryt" id="sajt-zakryt" type="button" title="Закрыть вкладку">✕</button></div>
+      <div class="adres-stroka"><span>🔒</span><span id="sajt-adres"></span><button class="zakryt" id="sajt-zakryt" type="button" title="Закрыть вкладку">✕ закрыть вкладку</button></div>
       <div class="sajt-telo">
         <h3 id="sajt-zagolovok"></h3>
         <p id="sajt-tekst"></p>
         <div class="forma-vhoda">
           <svg class="qr" id="sajt-qr" viewBox="0 0 21 21" aria-label="QR-код"></svg>
           <button id="sajt-vojti" type="button"></button>
+          <button class="nazad" id="sajt-nazad" type="button"></button>
         </div>
       </div>
     </div>

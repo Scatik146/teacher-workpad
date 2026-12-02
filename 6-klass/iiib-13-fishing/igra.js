@@ -500,7 +500,8 @@ function narisovatSajt() {
   el('sajt-tekst').textContent = t.tekst;
   narisovatQR(el('sajt-qr'));
   el('sajt-vojti').textContent = t.knopka;
-  el('sajt-vojti').disabled = S.chp[2] !== null;
+  el('sajt-nazad').textContent = t.knopkaNazad;
+  knopkiSajta();
   narisovatProverkuSajta();
   return t.adres;
 }
@@ -528,11 +529,25 @@ function narisovatQR(svg) {
   return svg;
 }
 
-// telefonIgroka: что показал телефон после сканирования — вход чужого устройства
-function telefonIgroka() {
+// telefonIgroka: что показал телефон после ловушки — вход чужого устройства (и больше)
+function telefonIgroka(stroki) {
   var d = sozdat('div', 'telefon', '');
-  T.sajt.telefon.forEach(function (s, i) { d.appendChild(sozdat(i === 0 ? 'b' : 'p', '', s)); });
+  stroki.forEach(function (s, i) { d.appendChild(sozdat(i === 0 ? 'b' : 'p', '', s)); });
   return d;
+}
+
+// ishodSajta: что выбрал игрок на сайте — qr, nazad (кнопка страницы) или zakryt (✕ вкладки)
+function ishodSajta() {
+  var kak = S.sajtKak || (S.chp[2] ? 'qr' : 'zakryt');
+  return T.sajt.ishody[kak];
+}
+
+// knopkiSajta: после выбора кнопки страницы выключены
+function knopkiSajta() {
+  var vybrano = S.chp[2] !== null;
+  el('sajt-vojti').disabled = vybrano;
+  el('sajt-nazad').disabled = vybrano;
+  return vybrano;
 }
 
 // narisovatProverkuSajta: замок ключа 2 или разбор адреса; итог выбора
@@ -541,17 +556,18 @@ function narisovatProverkuSajta() {
   d.innerHTML = ''; it.innerHTML = '';
   if (!S.klyuchi[2]) { d.appendChild(zamok(2, 'Проверка адреса: ключ 2 из Справочника (раздел 2)', narisovatProverkuSajta)); }
   if (S.klyuchi[2]) { d.appendChild(sozdat('h3', '', 'Разбор адреса')); T.sajt.razbor.forEach(function (s) { d.appendChild(sozdat('p', '', s)); }); }
-  if (S.chp[2] === true) { it.appendChild(telefonIgroka()); }
-  if (S.chp[2] !== null) { it.appendChild(sozdat('p', S.chp[2] ? 'ne-to' : 'otkryt', rod(S.chp[2] ? T.sajt.otvet_voshel : T.sajt.otvet_ne_voshel))); }
+  var ishod = S.chp[2] === null ? null : ishodSajta();
+  if (ishod && ishod.telefon) { it.appendChild(telefonIgroka(ishod.telefon)); }
+  if (ishod) { it.appendChild(sozdat('p', S.chp[2] ? 'ne-to' : 'otkryt', rod(ishod.otvet))); }
   if (S.chp[2] !== null && !S.klyuchi[2]) { it.appendChild(sozdat('p', '', 'Чтобы вернуться в чат, введи ключ 2.')); }
   if (S.chp[2] !== null && S.klyuchi[2]) { it.appendChild(kartochkaTetradi(2)); it.appendChild(knopkaVChat('golosovoe')); }
   return S.chp[2];
 }
 
-// vybratNaSajte: чек-поинт 2 — войти или закрыть
-function vybratNaSajte(oshibka) {
-  var mozhno = S.chp[2] === null;
-  if (mozhno) { S.chp[2] = oshibka; el('sajt-vojti').disabled = true; }
+// vybratNaSajte: чек-поинт 2 — QR, кнопка страницы «вернуться» (обе — ловушки) или ✕ вкладки
+function vybratNaSajte(kak) {
+  var mozhno = S.chp[2] === null, oshibka = kak !== 'zakryt';
+  if (mozhno) { S.chp[2] = oshibka; S.sajtKak = kak; knopkiSajta(); }
   if (mozhno && oshibka) { vklyuchitUgon(); }
   if (mozhno) { sohranit(); narisovatProverkuSajta(); }
   return mozhno;
@@ -735,8 +751,9 @@ function privyazatKnopki() {
   el('pol-zh').addEventListener('click', function () { S.pol = 'zh'; otmetitPol(); sohranit(); });
   el('vhod-start').addEventListener('click', vojtiVChat);
   el('vhod-zanovo').addEventListener('click', novayaSmena);
-  el('sajt-vojti').addEventListener('click', function () { vybratNaSajte(true); });
-  el('sajt-zakryt').addEventListener('click', function () { vybratNaSajte(false); });
+  el('sajt-vojti').addEventListener('click', function () { vybratNaSajte('qr'); });
+  el('sajt-nazad').addEventListener('click', function () { vybratNaSajte('nazad'); });
+  el('sajt-zakryt').addEventListener('click', function () { vybratNaSajte('zakryt'); });
   el('knopka-temy').addEventListener('click', function () { S.tema = S.tema === 'temnaya' ? 'svetlaya' : 'temnaya'; primenitTemu(); sohranit(); });
   el('sova-forma').addEventListener('submit', function (e) { e.preventDefault(); sprositSovu(el('sova-vopros').value); el('sova-vopros').value = ''; });
   return true;
