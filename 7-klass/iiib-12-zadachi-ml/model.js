@@ -72,7 +72,7 @@ function nePoRaspisaniyu(prolety, porog) {
   return spisok;
 }
 
-/* ===== Классификация: диапазоны признаков по примерам с ответами ===== */
+/* ===== Классификация: модель — самый похожий пример; проверка оператора — диапазоны трёх признаков ===== */
 
 // rasshirit: диапазон [от, до], расширенный до числа x
 function rasshirit(para, x) {
@@ -107,11 +107,32 @@ function tipPodhodit(o, diapazon) {
   return da;
 }
 
-// klassificirovat: тип, у которого подошли все признаки; иначе «неизвестно»
-function klassificirovat(o, D) {
+// tipPoDiapazonam: тип, у которого подошли все три признака; иначе «неизвестно» (так проверяет оператор)
+function tipPoDiapazonam(o, D) {
   var otvet = 'неизвестно';
   Object.keys(D).forEach(function (tip) { if (tipPodhodit(o, D[tip])) { otvet = tip; } });
   return otvet;
+}
+
+// pohozhijPrimer: самый похожий пример по скорости и вспышкам и расстояние до него
+function pohozhijPrimer(o, primery) {
+  var luchshij = primery[0];
+  primery.forEach(function (p) { if (rasstoyanie(tochka(o), tochka(p)) < rasstoyanie(tochka(o), tochka(luchshij))) { luchshij = p; } });
+  var r = { primer: luchshij, rasst: okruglit(rasstoyanie(tochka(o), tochka(luchshij))) };
+  return r;
+}
+
+// klassificirovat: модель урока — тип самого похожего примера; дальше порога — «неизвестно»
+function klassificirovat(o, primery, porog) {
+  var p = pohozhijPrimer(o, primery);
+  var otvet = p.rasst <= porog ? p.primer.tip : 'неизвестно';
+  return otvet;
+}
+
+// otvetVeren: ответ модели подтверждается таблицей диапазонов (проверка оператора)
+function otvetVeren(o, tip, D) {
+  var da = tipPoDiapazonam(o, D) === tip;
+  return da;
 }
 
 /* ===== Кластеризация: группы похожих без подписей ===== */
@@ -184,9 +205,9 @@ function odinochki(tochki, itog) {
 /* ===== Верхний слой: ответы трёх задач для урока ===== */
 
 // neizvestnye: id отметок, которые модель не отнесла ни к одному типу
-function neizvestnye(noch, D) {
+function neizvestnye(noch, primery, porog) {
   var spisok = [];
-  noch.forEach(function (o) { if (klassificirovat(o, D) === 'неизвестно') { spisok.push(o.id); } });
+  noch.forEach(function (o) { if (klassificirovat(o, primery, porog) === 'неизвестно') { spisok.push(o.id); } });
   return spisok;
 }
 
@@ -200,14 +221,15 @@ function imenaPoNomeram(noch, nomeraOtmetok) {
 // ulikiNochi: какую отметку указывает каждая задача (для доски и проверки)
 function ulikiNochi(T) {
   var tochki = T.noch.map(tochka), shagi = sgruppirovat(tochki, T.nachaloGrupp), itog = shagi[shagi.length - 1];
-  var u = { 1: nePoRaspisaniyu(T.prolety, T.porogOshibki), 2: neizvestnye(T.noch, obuchitDiapazony(T.primery)), 3: imenaPoNomeram(T.noch, odinochki(tochki, itog)) };
+  var u = { 1: nePoRaspisaniyu(T.prolety, T.porogOshibki), 2: neizvestnye(T.noch, T.primery, T.porogPohozhesti), 3: imenaPoNomeram(T.noch, odinochki(tochki, itog)) };
   return u;
 }
 
 window.Model = {
   okruglit: okruglit, rasstoyanie: rasstoyanie, tochka: tochka,
   prognoz: prognoz, oshibkaPrognoza: oshibkaPrognoza, nePoRaspisaniyu: nePoRaspisaniyu,
-  obuchitDiapazony: obuchitDiapazony, priznakVDiapazone: priznakVDiapazone, tipPodhodit: tipPodhodit, klassificirovat: klassificirovat,
+  obuchitDiapazony: obuchitDiapazony, priznakVDiapazone: priznakVDiapazone, tipPodhodit: tipPodhodit, tipPoDiapazonam: tipPoDiapazonam,
+  pohozhijPrimer: pohozhijPrimer, klassificirovat: klassificirovat, otvetVeren: otvetVeren,
   shagGruppirovki: shagGruppirovki, sgruppirovat: sgruppirovat, dalnyayaTochka: dalnyayaTochka, odinochki: odinochki,
   ulikiNochi: ulikiNochi
 };

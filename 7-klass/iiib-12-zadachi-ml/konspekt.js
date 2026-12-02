@@ -68,7 +68,8 @@ function strokaCentra(c, k) {
 function zapolnitNoch() {
   var t = document.getElementById('noch');
   T.noch.forEach(function (o, i) {
-    var tr = stroka([o.id, zapyataya(o.v), o.f, zapyataya(o.d), o.tip, M.klassificirovat(o, D), T.imenaGrupp[ITOG.gruppa[i]]]);
+    var tip = M.klassificirovat(o, T.primery, T.porogPohozhesti);
+    var tr = stroka([o.id, zapyataya(o.v), o.f, zapyataya(o.d), o.tip, tip, M.otvetVeren(o, tip, D) ? '✓' : '✗ ошибка', T.imenaGrupp[ITOG.gruppa[i]]]);
     if (o.id === T.podozrevaemyj) { tr.className = 'podozr'; }
     t.appendChild(tr);
   });
@@ -95,7 +96,7 @@ function zapolnitOtvety() {
 // zapusk: все таблицы и печать
 function zapusk() {
   var u = M.ulikiNochi(T);
-  document.getElementById('otvety-uliki').textContent = 'Все три задачи указывают на одну отметку: регрессия — ' + u[1].join(', ') + '; классификация — ' + u[2].join(', ') + '; кластеризация — ' + u[3].join(', ') + '. Группировка: старт — отметки ОТ-13, ОТ-21, ОТ-08, шагов ' + SHAGI.length + '. Остальные 31 отметка — типы совпали у модели и истины.';
+  document.getElementById('otvety-uliki').textContent = 'Все три задачи указывают на одну отметку: регрессия — ' + u[1].join(', ') + '; классификация — ' + u[2].join(', ') + '; кластеризация — ' + u[3].join(', ') + '. Группировка: старт — отметки ' + T.nachaloOtmetki.join(', ') + ', шагов ' + SHAGI.length + '. Модель-классификатор ошибается на ' + T.oshibkiModeli.join(' и ') + ' (ставит «спутник») — это оператор находит проверкой по таблице диапазонов; в группировке обе попадают в группу А.';
   document.getElementById('vremya').textContent = K.primechanie_vremya;
   zapolnitOtvety();
   zapolnitTablicu('hod', K.hod);

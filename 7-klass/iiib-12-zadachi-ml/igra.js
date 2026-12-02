@@ -3,9 +3,9 @@
    ДРАКОН-лист — drakon-list-kod.md.
    Состояние S: {ekran, post 1–4 | 0, povtor [вид|''], povtorOk,
                  reg {obuchena, kontrol, vybor, ok, ruchnaya [шаг, прогноз, ошибка], ruchnayaOk},
-                 kl {obuchena, razobrana, ruchnaya {тип: 'да'|'нет'|''}, ruchnayaOk},
+                 kl {obuchena, razobrana, ruchnaya {id отметки: 'v' верно | 'o' ошибка}, ruchnayaOk},
                  kn {shag — сколько шагов группировки показано, ruchnaya [3 числа], chislaOk, vybor, ruchnayaOk},
-                 kody {1–4: true}, zaprosy, tochnost — скрытый счётчик точности запросов, astra [{vopros, otvet}]} */
+                 kody {1–4: true}, zaprosy, tochnost — скрытый счётчик точности запросов, grubost — грубых запросов, astra [{vopros, otvet}]} */
 (function () {
 'use strict';
 var T = window.TEKST, M = window.Model, K = window.Karta, Slova = window.Slova, el = Slova.el, sozdat = Slova.sozdat;
@@ -23,7 +23,7 @@ function novoeSostoyanie() {
     reg: { obuchena: false, kontrol: false, vybor: '', ok: false, ruchnaya: ['', '', ''], ruchnayaOk: false },
     kl: { obuchena: false, razobrana: false, ruchnaya: null, ruchnayaOk: false },
     kn: { shag: 0, ruchnaya: ['', '', ''], chislaOk: false, vybor: '', ruchnayaOk: false },
-    kody: {}, zaprosy: 0, tochnost: 0, astra: [] };
+    kody: {}, zaprosy: 0, tochnost: 0, grubost: 0, astra: [] };
   s.kl.ruchnaya = {};
   return s;
 }
@@ -274,7 +274,7 @@ function osiProletov(svg) {
 // liniyaPrognoza: прямая модели от 1-го до 4-го пролёта
 function liniyaPrognoza(svg, prolet, k) {
   var p = M.prognoz(prolet).pryamaya, a = tochkaGrafika(1, p.sdvig + p.naklon), b = tochkaGrafika(4, p.sdvig + p.naklon * 4);
-  svg.appendChild(K.svgEl('line', { x1: a.x, y1: a.y, x2: b.x, y2: b.y, 'class': 'liniya-prognoza gr' + (k % 3) }));
+  svg.appendChild(K.svgEl('line', { x1: a.x, y1: a.y, x2: b.x, y2: b.y, 'class': 'liniya-prognoza gr' + k }));
   return svg;
 }
 
@@ -283,15 +283,25 @@ function tochkiProleta(svg, prolet, k) {
   var skolko = S.reg.kontrol ? prolet.t.length : prolet.t.length - 1;
   prolet.t.slice(0, skolko).forEach(function (t, i) {
     var p = tochkaGrafika(i + 1, t);
-    svg.appendChild(K.svgEl('circle', { cx: p.x + (k - 1.5) * 6, cy: p.y, r: 4, 'class': 'tochka gr' + (k % 3) }));
+    svg.appendChild(K.svgEl('circle', { cx: p.x + (k - 1.5) * 6, cy: p.y, r: 4, 'class': 'tochka gr' + k }));
   });
   return svg;
 }
 
-// narisovatGrafikProletov: оси, точки, прямые
+// legendaProletov: цвет и номер каждой отметки над графиком
+function legendaProletov(svg) {
+  T.prolety.forEach(function (p, k) {
+    svg.appendChild(K.svgEl('circle', { cx: 70 + k * 88, cy: 10, r: 5, 'class': 'tochka gr' + k }));
+    svg.appendChild(K.tekstSvg(79 + k * 88, 14, p.id, 'os-tekst'));
+  });
+  return svg;
+}
+
+// narisovatGrafikProletov: оси, легенда, точки, прямые
 function narisovatGrafikProletov() {
   var svg = K.ochistit(el('reg-grafik'));
   osiProletov(svg);
+  legendaProletov(svg);
   T.prolety.forEach(function (p, k) {
     if (S.reg.obuchena) { liniyaPrognoza(svg, p, k); }
     tochkiProleta(svg, p, k);
@@ -424,6 +434,7 @@ function tablicaModeli() {
   if (!S.kl.obuchena) { d.appendChild(sozdat('p', 'tusk', 'Модель ещё не обучена.')); }
   if (S.kl.obuchena) {
     var t = sozdat('table', 'tel');
+    d.appendChild(sozdat('p', 'tusk', T.klassifikaciya.modelZagolovok));
     t.appendChild(strokaTablicy(['тип', 'v, °/с', 'вспышки', 'видна, с']));
     T.poryadokTipov.forEach(function (tip) { t.appendChild(strokaTablicy([tip, diapazon(D[tip].v), diapazon(D[tip].f), diapazon(D[tip].d)])); });
     d.appendChild(t);
@@ -444,71 +455,92 @@ function knopkiKlassifikacii() {
   return d;
 }
 
-// plitkiNochi: 32 отметки с типом от модели
-function plitkiNochi() {
-  var d = ochistit('kl-noch');
-  if (S.kl.razobrana) {
-    var p = sozdat('div', 'plitki');
-    T.noch.forEach(function (o) {
-      var tip = M.klassificirovat(o, D);
-      p.appendChild(sozdat('div', 'plitka ' + klassTipa(tip), o.id + ' ' + T.tipy[tip].znak));
-    });
-    d.appendChild(p);
-    d.appendChild(legendaTipov());
-  }
-  return d;
+// otvetModeli: тип от модели «самый похожий пример»
+function otvetModeli(o) {
+  var tip = M.klassificirovat(o, T.primery, T.porogPohozhesti);
+  return tip;
 }
 
-// legendaTipov: значки типов
-function legendaTipov() {
-  var l = sozdat('div', 'legenda');
-  Object.keys(T.tipy).forEach(function (tip) { l.appendChild(sozdat('span', '', T.tipy[tip].znak + ' ' + tip)); });
-  return l;
+// vernayaOtmetka: что должен поставить оператор: 'v' — модель права, 'o' — ошиблась
+function vernayaOtmetka(o) {
+  var z = M.otvetVeren(o, otvetModeli(o), D) ? 'v' : 'o';
+  return z;
 }
 
-// ruchnayaKlassifikacii: признаки «неизвестной» отметки против таблицы диапазонов
-function ruchnayaKlassifikacii() {
-  var d = ochistit('kl-ruchnaya'), Kl = T.klassifikaciya;
-  if (S.kl.razobrana) {
-    d.appendChild(sozdat('h3', '', Kl.ruchnayaZagolovok + ': ' + PODOZR.id));
-    d.appendChild(sozdat('p', '', Kl.ruchnaya));
-    d.appendChild(sozdat('p', 'mono', PODOZR.id + ': v = ' + zapyataya(PODOZR.v) + ' °/с · вспышек = ' + PODOZR.f + ' в мин · видна ' + PODOZR.d + ' с'));
-    T.poryadokTipov.forEach(function (tip) { d.appendChild(vyborTipa(tip)); });
-    if (vseTipyOtmecheny()) { d.appendChild(soobshchenie(S.kl.ruchnayaOk ? Kl.ruchnayaVerno : Kl.ruchnayaNeverno, S.kl.ruchnayaOk ? 'ok' : 'ploho')); }
-  }
-  return d;
-}
-
-// vseTipyOtmecheny: ученик ответил про все три типа
-function vseTipyOtmecheny() {
-  var da = true;
-  T.poryadokTipov.forEach(function (tip) { da = da && !!S.kl.ruchnaya[tip]; });
-  return da;
-}
-
-// otvetTipaVeren: ответ ученика про тип совпал с моделью
-function otvetTipaVeren(tip) {
-  var da = S.kl.ruchnaya[tip] === (M.tipPodhodit(PODOZR, D[tip]) ? 'da' : 'net');
-  return da;
-}
-
-// vyborTipa: «подходит / не подходит» для одного типа
-function vyborTipa(tip) {
-  var r = sozdat('div', 'ryad'), Kl = T.klassifikaciya;
-  r.appendChild(sozdat('span', 'mono', tip + ':'));
-  [['da', Kl.podhodit], ['net', Kl.nePodhodit]].forEach(function (v) {
-    r.appendChild(Slova.knopka(v[1], function () { S.kl.ruchnaya[tip] = v[0]; proveritRuchnuyuKl(); }, 'vtor' + (S.kl.ruchnaya[tip] === v[0] ? ' vybran' : '')));
-  });
+// vernyeOtmetki: верные отметки оператора для всех 32 строк
+function vernyeOtmetki() {
+  var r = {};
+  T.noch.forEach(function (o) { r[o.id] = vernayaOtmetka(o); });
   return r;
 }
 
-// proveritRuchnuyuKl: ответы ученика совпали с моделью по каждому типу
-function proveritRuchnuyuKl() {
-  S.kl.ruchnayaOk = true;
-  T.poryadokTipov.forEach(function (tip) { S.kl.ruchnayaOk = S.kl.ruchnayaOk && otvetTipaVeren(tip); });
+// SLED_OTMETKA: «?» → «✓» → «✗» → «?»
+var SLED_OTMETKA = { '': 'v', v: 'o', o: '' };
+
+// knopkaProverki: кнопка строки, листает отметку оператора
+function knopkaProverki(o) {
+  var Kl = T.klassifikaciya, z = S.kl.ruchnaya[o.id] || '';
+  var nadpis = z === 'v' ? Kl.verno : (z === 'o' ? Kl.oshibka : Kl.neProvereno);
+  var b = Slova.knopka(nadpis, function () { S.kl.ruchnaya[o.id] = SLED_OTMETKA[z]; proveritOtmetki(); }, 'vtor otm-' + (z || 'net'));
+  return b;
+}
+
+// strokaNochi: отметка, признаки, похожий пример, ответ модели, проверка
+function strokaNochi(o) {
+  var p = M.pohozhijPrimer(o, T.primery), tip = otvetModeli(o), td = sozdat('td', '');
+  var tr = strokaTablicy([o.id, zapyataya(o.v), o.f, zapyataya(o.d), p.primer.id, zapyataya(p.rasst), T.tipy[tip].znak + ' ' + tip]);
+  tr.lastChild.className = 'tip-' + klassTipa(tip);
+  td.appendChild(knopkaProverki(o));
+  tr.appendChild(td);
+  return tr;
+}
+
+// tablicaNochi: 32 строки для проверки оператором
+function tablicaNochi() {
+  var d = ochistit('kl-noch');
+  if (S.kl.razobrana) {
+    var t = sozdat('table', 'tel proverka');
+    t.appendChild(strokaTablicy(['отметка', 'v, °/с', 'вспышки', 'видна, с', 'похожий пример', 'клеток', 'модель', 'проверка']));
+    T.noch.forEach(function (o) { t.appendChild(strokaNochi(o)); });
+    d.appendChild(t);
+  }
+  return d;
+}
+
+// ocenkaStroki: строка не проверена (ne) или отмечена неверно (neverno)
+function ocenkaStroki(o, x, V) {
+  if (!S.kl.ruchnaya[x.id]) { o.ne++; }
+  if (S.kl.ruchnaya[x.id] && S.kl.ruchnaya[x.id] !== V[x.id]) { o.neverno++; }
+  return o;
+}
+
+// ocenkaProverki: сколько строк не проверено и сколько отмечено неверно
+function ocenkaProverki() {
+  var V = vernyeOtmetki(), o = { ne: 0, neverno: 0 };
+  T.noch.forEach(function (x) { ocenkaStroki(o, x, V); });
+  return o;
+}
+
+// proveritOtmetki: все 32 строки отмечены верно — улика 2
+function proveritOtmetki() {
+  var o = ocenkaProverki();
+  S.kl.ruchnayaOk = o.ne === 0 && o.neverno === 0;
   sohranit();
   narisovatKlassifikaciyu();
   return S.kl.ruchnayaOk;
+}
+
+// ruchnayaKlassifikacii: что сделать и итог проверки 32 строк
+function ruchnayaKlassifikacii() {
+  var d = ochistit('kl-ruchnaya'), Kl = T.klassifikaciya, o = ocenkaProverki();
+  if (S.kl.razobrana) {
+    d.appendChild(sozdat('h3', '', Kl.ruchnayaZagolovok));
+    d.appendChild(sozdat('p', '', Kl.ruchnaya));
+    if (o.ne) { d.appendChild(soobshchenie(Kl.ostalos + o.ne, 'vnimanie')); }
+    if (!o.ne && o.neverno) { d.appendChild(soobshchenie(Kl.neSoshlos.replace('N', o.neverno), 'ploho')); }
+    if (S.kl.ruchnayaOk) { d.appendChild(soobshchenie(Kl.ruchnayaVerno, 'ok')); }
+  }
+  return d;
 }
 
 // narisovatKlassifikaciyu: весь экран задачи 2
@@ -519,8 +551,8 @@ function narisovatKlassifikaciyu() {
   tablicaPrimerov();
   tablicaModeli();
   knopkiKlassifikacii();
-  plitkiNochi();
   ruchnayaKlassifikacii();
+  tablicaNochi();
   ochistit('kl-pohod');
   if (S.kl.ruchnayaOk) { blokPohoda('kl-pohod', 2, 'К задаче 3', 'klasterizaciya'); }
   return true;
@@ -528,21 +560,30 @@ function narisovatKlassifikaciyu() {
 
 /* ===== Экран 5. Кластеризация ===== */
 
-// KARTA: размеры карты признаков
-var KARTA = { x0: 44, y0: 262, shirina: 360, vysota: 240, maxV: 25, maxF: 21 };
+// KARTA: размеры карты признаков; скорость — растянутая (логарифмическая) шкала от minV до maxV
+var KARTA = { x0: 44, y0: 262, shirina: 360, vysota: 240, minV: 0.3, maxV: 30, maxF: 21 };
 
 // tochkaKarty: [v, f] → координаты на карте признаков
 function tochkaKarty(t) {
-  var p = { x: KARTA.x0 + t[0] * KARTA.shirina / KARTA.maxV, y: KARTA.y0 - t[1] * KARTA.vysota / KARTA.maxF };
+  var dolya = (Math.log(t[0]) - Math.log(KARTA.minV)) / (Math.log(KARTA.maxV) - Math.log(KARTA.minV));
+  var p = { x: KARTA.x0 + dolya * KARTA.shirina, y: KARTA.y0 - t[1] * KARTA.vysota / KARTA.maxF };
   return p;
 }
 
-// osiKarty: оси «скорость × вспышки»
+// setkaKarty: линии сетки по делениям обеих осей
+function setkaKarty(svg) {
+  [0.5, 1, 2, 5, 10, 20].forEach(function (v) { var x = tochkaKarty([v, 0]).x; svg.appendChild(K.svgEl('line', { x1: x, y1: KARTA.y0, x2: x, y2: KARTA.y0 - KARTA.vysota, 'class': 'setka' })); });
+  [5, 10, 15, 20].forEach(function (f) { var y = tochkaKarty([1, f]).y; svg.appendChild(K.svgEl('line', { x1: KARTA.x0, y1: y, x2: KARTA.x0 + KARTA.shirina, y2: y, 'class': 'setka' })); });
+  return svg;
+}
+
+// osiKarty: сетка и оси «скорость × вспышки»
 function osiKarty(svg) {
+  setkaKarty(svg);
   svg.appendChild(K.svgEl('line', { x1: KARTA.x0, y1: KARTA.y0, x2: KARTA.x0 + KARTA.shirina, y2: KARTA.y0, 'class': 'os' }));
   svg.appendChild(K.svgEl('line', { x1: KARTA.x0, y1: KARTA.y0, x2: KARTA.x0, y2: KARTA.y0 - KARTA.vysota, 'class': 'os' }));
-  [0, 5, 10, 15, 20, 25].forEach(function (v) { svg.appendChild(K.tekstSvg(tochkaKarty([v, 0]).x - 4, KARTA.y0 + 15, String(v), 'os-tekst')); });
-  [0, 5, 10, 15, 20].forEach(function (f) { svg.appendChild(K.tekstSvg(KARTA.x0 - 22, tochkaKarty([0, f]).y + 4, String(f), 'os-tekst')); });
+  [0.5, 1, 2, 5, 10, 20].forEach(function (v) { svg.appendChild(K.tekstSvg(tochkaKarty([v, 0]).x - 6, KARTA.y0 + 15, zapyataya(v), 'os-tekst')); });
+  [0, 5, 10, 15, 20].forEach(function (f) { svg.appendChild(K.tekstSvg(KARTA.x0 - 22, tochkaKarty([1, f]).y + 4, String(f), 'os-tekst')); });
   svg.appendChild(K.tekstSvg(KARTA.x0 + KARTA.shirina - 120, KARTA.y0 + 32, 'скорость, °/с →', 'os-tekst'));
   svg.appendChild(K.tekstSvg(2, KARTA.y0 - KARTA.vysota - 8, '↑ вспышек в минуту', 'os-tekst'));
   return svg;
@@ -560,8 +601,15 @@ function gotovaGruppirovka() {
   return da;
 }
 
+// oblakaKarty: облако группы — полупрозрачные круги вокруг её точек
+function oblakaKarty(svg, g) {
+  TOCHKI.forEach(function (t, i) { var p = tochkaKarty(t); svg.appendChild(K.svgEl('circle', { cx: p.x, cy: p.y, r: 17, 'class': 'oblako gr' + g.gruppa[i] })); });
+  return svg;
+}
+
 // tochkiKarty: 32 точки — серые или цветом группы
 function tochkiKarty(svg, g) {
+  if (g) { oblakaKarty(svg, g); }
   TOCHKI.forEach(function (t, i) {
     var p = tochkaKarty(t), c = K.svgEl('circle', { cx: p.x, cy: p.y, r: 4.5, 'class': 'tochka ' + (g ? 'gr' + g.gruppa[i] : 'ser') });
     c.appendChild(K.svgEl('title', {})).textContent = T.noch[i].id;
@@ -684,6 +732,7 @@ function narisovatKlasterizaciyu() {
   var Kn = T.klasterizaciya;
   el('kn-zagolovok').textContent = Kn.zagolovok;
   el('kn-vvod').textContent = Kn.vvod;
+  el('kn-shkala').textContent = Kn.shkala;
   narisovatKartuPriznakov();
   knopkiKlasterizacii();
   tablicaCentrov();
@@ -701,8 +750,8 @@ function spisokUlik() {
   d.appendChild(sozdat('p', '', T.final.uliki));
   var t = sozdat('table', 'tel');
   t.appendChild(strokaTablicy(['регрессия', 'ошибка прогноза ' + u.regressiya.oshibka + ' мин (порог ' + T.porogOshibki + ')']));
-  t.appendChild(strokaTablicy(['классификация', 'ни один тип не подошёл → «неизвестно»']));
-  t.appendChild(strokaTablicy(['кластеризация', 'до центра Б ' + zapyataya(u.klasterizaciya.rasst[1]) + ', дальняя другая точка ' + zapyataya(u.klasterizaciya.dalnyaya)]));
+  t.appendChild(strokaTablicy(['классификация', 'самый похожий пример дальше ' + T.porogPohozhesti + ' клеток → «неизвестно», проверка по диапазонам подтвердила']));
+  t.appendChild(strokaTablicy(['кластеризация', 'до центра Б ' + zapyataya(u.klasterizaciya.rasst[1]) + ' — больше чем вдвое и дальше, чем дальняя другая точка (' + zapyataya(u.klasterizaciya.dalnyaya) + ')']));
   d.appendChild(t);
   return d;
 }
@@ -712,6 +761,7 @@ function koncovka() {
   var k = T.final.koncovki, srednyaya = S.zaprosy ? S.tochnost / S.zaprosy : 0, tekst = k.tumanno;
   if (S.zaprosy && srednyaya >= 2.2) { tekst = k.tochno; }
   if (S.zaprosy && srednyaya >= 1.2 && srednyaya < 2.2) { tekst = k.sredne; }
+  if (S.grubost) { tekst = tekst + ' ' + k.grubo; }
   return tekst;
 }
 
@@ -809,12 +859,86 @@ function pashalka(zapros) {
   return otvet;
 }
 
+// estKoren: в запросе есть слово, начинающееся с одного из корней
+function estKoren(zapros, korni) {
+  var da = false;
+  korni.forEach(function (k) { da = da || new RegExp('(^|[^а-яё])' + malenkie(k)).test(zapros); });
+  return da;
+}
+
+// otvetNaGrubost: обида и предупреждение; второй раз — запись в журнал смены
+function otvetNaGrubost() {
+  var G = T.assistent.grubo;
+  S.grubost = (S.grubost || 0) + 1;
+  return G[Math.min(S.grubost, G.length) - 1];
+}
+
+// najtiOpredelenie: первое определение, чьё слово есть в запросе, или ''
+function najtiOpredelenie(z) {
+  var otvet = '';
+  T.assistent.opredeleniya.forEach(function (o) { if (!otvet && estSlovo(z, o.slova)) { otvet = o.otvet; } });
+  return otvet;
+}
+
+// opredelenie: ответ на «что такое …» или ''
+function opredelenie(z) {
+  var otvet = estSlovo(z, T.assistent.voprosOpredeleniya) ? najtiOpredelenie(z) : '';
+  return otvet;
+}
+
+// chistoeVyrazhenie: запрос без слов «посчитай», пробелов и знаков вопроса; знаки — как у калькулятора
+function chistoeVyrazhenie(z) {
+  var s = z;
+  T.assistent.kalkulyator.slova.forEach(function (w) { s = s.split(w).join(''); });
+  s = s.replace(/[\s=?]/g, '').replace(/,/g, '.').replace(/[−–—]/g, '-').replace(/[×xх*]/g, '*').replace(/[:÷]/g, '/');
+  return s;
+}
+
+// razobratVyrazhenie: «a знак b» (можно в |…|) → {a, znak, b, modul}; больше одного действия → {mnogo}
+function razobratVyrazhenie(z) {
+  var s = chistoeVyrazhenie(z), modul = /^\|.*\|$/.test(s), r = null;
+  if (modul) { s = s.slice(1, -1); }
+  var m = /^(-?\d+(?:\.\d+)?)([-+*\/])(-?\d+(?:\.\d+)?)$/.exec(s);
+  if (m) { r = { a: Number(m[1]), znak: m[2], b: Number(m[3]), modul: modul }; }
+  if (!m && /^-?\d+(\.\d+)?([-+*\/]-?\d+(\.\d+)?){2,}$/.test(s)) { r = { mnogo: true }; }
+  return r;
+}
+
+// DEJSTVIYA: что делает каждый знак
+var DEJSTVIYA = {
+  '+': function (a, b) { return a + b; }, '-': function (a, b) { return a - b; },
+  '*': function (a, b) { return a * b; }, '/': function (a, b) { return a / b; }
+};
+
+// poschitat: одно действие калькулятора — ответ ассистента
+function poschitat(v) {
+  var Kal = T.assistent.kalkulyator, otvet = Kal.mnogo;
+  if (!v.mnogo && v.znak === '/' && v.b === 0) { otvet = Kal.nol; }
+  if (!v.mnogo && !(v.znak === '/' && v.b === 0)) {
+    var x = DEJSTVIYA[v.znak](v.a, v.b), z = v.znak === '*' ? '×' : (v.znak === '/' ? ':' : v.znak);
+    if (v.modul) { x = Math.abs(x); }
+    otvet = Kal.otvet + (v.modul ? '|' : '') + zapyataya(v.a) + ' ' + z + ' ' + zapyataya(v.b) + (v.modul ? '|' : '') + ' = ' + String(Math.round(x * 100) / 100).replace('.', ',');
+  }
+  return otvet;
+}
+
 // otvetAstry: ответ ассистента; рабочий запрос — в скрытый счётчик точности
 function otvetAstry(vopros) {
-  var A = T.assistent, z = malenkie(vopros), r = razborZaprosa(z), n = tochnostZaprosa(r), otvet = pashalka(z);
-  if (z.indexOf('что мне сейчас делать') >= 0) { otvet = A.chtoDelat[S.ekran] || A.privet; }
+  var A = T.assistent, z = malenkie(vopros), v = razobratVyrazhenie(z), otvet = '';
+  if (estKoren(z, A.grubye)) { otvet = otvetNaGrubost(); }
+  if (!otvet && v) { otvet = poschitat(v); }
+  if (!otvet) { otvet = opredelenie(z) || pashalka(z); }
+  if (!otvet && z.indexOf('что мне сейчас делать') >= 0) { otvet = A.chtoDelat[S.ekran] || A.privet; }
   if (!otvet && estSlovo(z, A.otkazSlova)) { otvet = A.otkaz; }
-  if (!otvet) { otvet = otvetPoZadache(r, n); S.zaprosy++; S.tochnost += n; }
+  if (!otvet) { otvet = rabochijOtvet(z); }
+  return otvet;
+}
+
+// rabochijOtvet: ответ на рабочий запрос и запись в скрытый счётчик точности
+function rabochijOtvet(z) {
+  var r = razborZaprosa(z), n = tochnostZaprosa(r), otvet = otvetPoZadache(r, n);
+  S.zaprosy++;
+  S.tochnost += n;
   return otvet;
 }
 
@@ -857,7 +981,7 @@ var ZAPOLNIT = {
   brifing: function () { S.post = S.post || 1; },
   regressiya: function () { S.povtorOk = true; S.povtor = T.brifing.povtor.map(function (p) { return p.otvet; }); },
   klassifikaciya: function () { S.reg = { obuchena: true, kontrol: true, vybor: T.podozrevaemyj, ok: true, ruchnaya: [T.ruchnaya.regressiya.shag, T.ruchnaya.regressiya.prognoz, T.ruchnaya.regressiya.oshibka], ruchnayaOk: true }; S.kody[1] = true; },
-  klasterizaciya: function () { S.kl = { obuchena: true, razobrana: true, ruchnaya: { 'спутник': 'net', 'мусор': 'net', 'метеор': 'net' }, ruchnayaOk: true }; S.kody[2] = true; },
+  klasterizaciya: function () { S.kl = { obuchena: true, razobrana: true, ruchnaya: vernyeOtmetki(), ruchnayaOk: true }; S.kody[2] = true; },
   final: function () { S.kn = { shag: SHAGI.length, ruchnaya: T.ruchnaya.klasterizaciya.rasst.map(String), chislaOk: true, vybor: T.klasterizaciya.varianty[0], ruchnayaOk: true }; S.kody[3] = true; }
 };
 

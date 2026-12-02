@@ -102,3 +102,11 @@ svg.grafik { width: 100%; height: auto; background: var(--fon); border: 1px soli
 .pohod { border: 1px dashed var(--vnimanie); border-radius: var(--radius); padding: 10px 12px; margin-top: 12px; background: #221b0f; }
 .pohod b { color: var(--vnimanie); }
 th.gr0 { color: var(--gr0); } th.gr1 { color: var(--gr1); } th.gr2 { color: var(--gr2); }
+.gr3 { fill: #f2f5f8; stroke: #f2f5f8; }
+.setka { stroke: #1c2a38; stroke-width: 1; }
+.oblako { fill-opacity: .13; stroke: none; }
+table.proverka td, table.proverka th { padding: 2px 6px; }
+table.proverka button { padding: 2px 10px; font-size: 13px; min-width: 98px; }
+.vtor.otm-v { background: #173a2a; color: var(--ok); border-color: var(--ok); }
+.vtor.otm-o { background: #3a1717; color: var(--trevoga); border-color: var(--trevoga); }
+td.tip-sputnik { color: var(--sputnik); } td.tip-musor { color: var(--musor); } td.tip-meteor { color: var(--meteor); } td.tip-neizv { color: var(--neizv); font-weight: 700; }
