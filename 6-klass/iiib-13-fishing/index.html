@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кира просит помощи — ИИИБ, 6 класс, урок 13</title>
+<style>
+:root {
+  --fon: #eef1f6; --karta: #ffffff; --tekst: #1d2533; --tusk: #5d6879; --liniya: #d4dbe6;
+  --akcent: #3f7fd6; --akcent2: #2c5fa8; --kira: #ffe9f1; --igrok: #dff0ff; --sova: #fff6d8;
+  --sistema: #8a94a6; --plokho: #c0392b; --horosho: #1e8449; --ugon: #fdecea;
+  --shrift: "Segoe UI", Roboto, Arial, sans-serif; --radius: 12px;
+}
+body.temnaya {
+  --fon: #151a22; --karta: #1f2632; --tekst: #e6ebf2; --tusk: #9aa6b8; --liniya: #334055;
+  --akcent: #6aa4ff; --akcent2: #8fbaff; --kira: #4a2a38; --igrok: #1f3a55; --sova: #43391b;
+  --sistema: #8a94a6; --plokho: #ff7b6b; --horosho: #6fd39a; --ugon: #4a2420;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--fon); color: var(--tekst); font: 16px/1.4 var(--shrift); display: flex; flex-direction: column; }
+button { font: inherit; cursor: pointer; }
+input { font: inherit; }
+.shapka { display: flex; align-items: center; gap: 14px; padding: 8px 16px; background: var(--karta); border-bottom: 1px solid var(--liniya); }
+.shapka h1 { font-size: 18px; margin: 0; flex: 1; }
+.shkala { display: flex; gap: 4px; }
+.shkala span { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; border: 1px solid var(--liniya); color: var(--tusk); }
+.shkala span.proshel { background: var(--akcent); color: #fff; border-color: var(--akcent); }
+.shkala span.tek { border: 2px solid var(--akcent); color: var(--akcent); font-weight: 700; }
+.melkaya { border: 1px solid var(--liniya); background: transparent; color: var(--tekst); border-radius: 16px; padding: 4px 12px; }
+.banner { background: var(--ugon); color: var(--plokho); font-weight: 700; padding: 8px 16px; border-bottom: 2px solid var(--plokho); }
+.stol { flex: 1; display: grid; grid-template-columns: 1fr 340px; gap: 12px; padding: 12px; min-height: 0; }
+.stol.bez-sovy { grid-template-columns: 1fr; }
+.ekran { background: var(--karta); border-radius: var(--radius); border: 1px solid var(--liniya); padding: 16px; overflow: auto; min-height: 0; }
+.ekran[hidden], .sova[hidden] { display: none; }
+h2 { margin: 0 0 10px; font-size: 20px; }
+.glav { background: var(--akcent); color: #fff; border: 0; border-radius: 10px; padding: 10px 18px; font-weight: 700; }
+.glav:disabled { opacity: .45; cursor: default; }
+.vtor { background: transparent; color: var(--akcent2); border: 2px solid var(--akcent); border-radius: 10px; padding: 8px 14px; font-weight: 600; text-align: left; }
+.dalshe { margin-top: 12px; }
+/* вход */
+.vhod-karta { max-width: 640px; margin: 0 auto; }
+.vhod-karta ul { padding-left: 20px; }
+.vhod-karta li { margin: 6px 0; }
+.pole { display: flex; flex-direction: column; gap: 6px; margin: 12px 0; }
+.pole input { padding: 8px 10px; border: 1px solid var(--liniya); border-radius: 8px; background: var(--fon); color: var(--tekst); max-width: 320px; }
+.pol { display: flex; gap: 10px; }
+.pol button.vybran { background: var(--akcent); color: #fff; }
+/* чат */
+.chat { display: flex; flex-direction: column; height: 100%; padding: 0; }
+.chat-shapka { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--liniya); }
+.avatar { width: 38px; height: 38px; border-radius: 50%; background: #f7b6cf; display: grid; place-items: center; font-weight: 700; color: #7a2347; }
+.status { color: var(--tusk); font-size: 13px; }
+.lenta { flex: 1; overflow: auto; padding: 12px 16px; display: flex; flex-direction: column; gap: 6px; }
+.repl { max-width: 72%; padding: 8px 12px; border-radius: 14px; white-space: pre-wrap; }
+.repl.kira, .repl.moshennica { background: var(--kira); align-self: flex-start; border-bottom-left-radius: 4px; }
+.repl.brat { background: var(--kira); align-self: flex-start; border: 2px dashed var(--plokho); }
+.repl.igrok { background: var(--igrok); align-self: flex-end; border-bottom-right-radius: 4px; }
+.repl.sova { background: var(--sova); align-self: center; max-width: 86%; }
+.repl.sova::before { content: "🦉 Сова: "; font-weight: 700; }
+.repl.sistema { align-self: center; background: transparent; color: var(--sistema); font-size: 13px; padding: 2px; }
+.repl .kto { display: block; font-size: 12px; color: var(--tusk); }
+.repl a, .ssylka { color: var(--akcent2); text-decoration: underline; cursor: pointer; word-break: break-all; }
+.vlozhenie { display: inline-block; border: 1px solid var(--liniya); border-radius: 8px; padding: 6px 10px; background: var(--karta); cursor: pointer; }
+.golosovoe { display: flex; flex-direction: column; gap: 4px; }
+.golosovoe button { align-self: flex-start; border: 0; border-radius: 16px; padding: 4px 12px; background: var(--akcent); color: #fff; }
+.golosovoe .rasshifrovka { font-size: 14px; color: var(--tusk); }
+.pechataet { color: var(--tusk); font-style: italic; font-size: 13px; padding: 0 16px 6px; min-height: 20px; }
+.dejstviya { border-top: 1px solid var(--liniya); padding: 10px 16px; display: flex; flex-direction: column; gap: 8px; }
+.tetrad { background: var(--sova); border-left: 4px solid #e0b100; padding: 8px 12px; border-radius: 8px; }
+.tetrad::before { content: "📓 Запиши в тетрадь. "; font-weight: 700; }
+/* ключ */
+.zamok { border: 2px dashed var(--akcent); border-radius: 10px; padding: 10px 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.zamok input { padding: 6px 10px; border: 1px solid var(--liniya); border-radius: 8px; width: 160px; text-transform: uppercase; background: var(--fon); color: var(--tekst); }
+.zamok .otvet { flex-basis: 100%; font-size: 14px; }
+.otkryt { color: var(--horosho); font-weight: 700; }
+.ne-to { color: var(--plokho); }
+/* письмо */
+.pochta-stol { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.pismo { border: 1px solid var(--liniya); border-radius: 10px; padding: 14px; background: var(--fon); }
+.pismo .zag { border-bottom: 1px solid var(--liniya); padding-bottom: 8px; margin-bottom: 8px; font-size: 14px; }
+.pismo p { margin: 6px 0; }
+.pismo .knopka-pisma { display: inline-block; background: #2e9e5b; color: #fff; padding: 8px 14px; border-radius: 8px; margin-top: 6px; }
+.otmetka { outline: 3px solid #e0b100; border-radius: 4px; }
+.priznaki { padding-left: 20px; }
+.priznaki li { margin: 6px 0; }
+/* мастерская */
+.ramka { background: var(--ugon); border-radius: 8px; padding: 8px 12px; margin-bottom: 10px; }
+.ii-chat { display: flex; flex-direction: column; gap: 6px; max-width: 720px; }
+.repl.ii { background: var(--igrok); align-self: flex-end; }
+.repl.ii::before { content: "ИИ: "; font-weight: 700; }
+.varianty { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+/* сайт */
+.brauzer { border: 1px solid var(--liniya); border-radius: 10px; overflow: hidden; max-width: 760px; }
+.adres-stroka { display: flex; align-items: center; gap: 8px; background: var(--fon); padding: 8px 12px; border-bottom: 1px solid var(--liniya); font-family: Consolas, monospace; font-size: 15px; }
+.adres-stroka .zakryt { margin-left: auto; border: 0; background: transparent; color: var(--tekst); font-size: 18px; }
+.sajt-telo { padding: 24px; background: linear-gradient(160deg, #4bb36b, #2f7d4d); color: #fff; }
+.sajt-telo h3 { margin: 0 0 8px; font-size: 22px; }
+.forma-vhoda { background: rgba(255,255,255,.15); border-radius: 10px; padding: 14px; max-width: 340px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.qr { width: 150px; height: 150px; background: #fff; padding: 8px; border-radius: 6px; }
+.telefon { border: 2px solid var(--plokho); border-radius: 14px; padding: 10px 14px; background: var(--ugon); margin: 8px 0; }
+.forma-vhoda button { background: #ffd23f; color: #1d2533; border: 0; border-radius: 8px; padding: 10px; font-weight: 700; }
+.sajt-niz { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; }
+/* сова */
+.sova { background: var(--karta); border-radius: var(--radius); border: 1px solid var(--liniya); display: flex; flex-direction: column; min-height: 0; }
+.sova-shapka { padding: 10px 12px; border-bottom: 1px solid var(--liniya); font-weight: 700; }
+.sova-lenta { flex: 1; overflow: auto; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.sova-lenta .vopros { align-self: flex-end; background: var(--igrok); padding: 6px 10px; border-radius: 10px; }
+.sova-lenta .otvet { background: var(--sova); padding: 6px 10px; border-radius: 10px; }
+.gotovye { display: flex; flex-wrap: wrap; gap: 4px; padding: 6px 12px; }
+.gotovye button { border: 1px solid var(--liniya); background: var(--fon); color: var(--tekst); border-radius: 12px; padding: 3px 8px; font-size: 13px; }
+.sova-vvod { display: flex; gap: 6px; padding: 8px 12px; border-top: 1px solid var(--liniya); }
+.sova-vvod input { flex: 1; padding: 6px 8px; border: 1px solid var(--liniya); border-radius: 8px; background: var(--fon); color: var(--tekst); }
+/* финал */
+.itogi { list-style: none; padding: 0; }
+.itogi li { margin: 6px 0; }
+.mama { background: var(--kira); padding: 10px 14px; border-radius: 10px; margin: 10px 0; }
+.zvezdy { border-top: 2px dashed var(--liniya); margin-top: 16px; padding-top: 10px; }
+.adresa { display: flex; flex-direction: column; gap: 6px; max-width: 640px; }
+.adresa button { text-align: left; font-family: Consolas, monospace; border: 1px solid var(--liniya); background: var(--fon); color: var(--tekst); border-radius: 8px; padding: 6px 10px; }
+.adresa button.da { border-color: var(--horosho); color: var(--horosho); }
+.adresa button.net { border-color: var(--plokho); color: var(--plokho); }
+</style>
+</head>
+<body>
+<header class="shapka">
+  <h1>Кира просит помощи</h1>
+  <nav class="shkala" id="shkala" aria-label="Ход урока"></nav>
+  <button class="melkaya" id="knopka-temy" type="button">🌙 Тёмная тема</button>
+</header>
+<div class="banner" id="banner-ugon" hidden></div>
+
+<main class="stol" id="stol">
+  <section class="ekran" id="vhod">
+    <div class="vhod-karta">
+      <h2 id="vhod-zagolovok"></h2>
+      <p id="vhod-podzagolovok"></p>
+      <ul id="vhod-pravila"></ul>
+      <label class="pole"><span id="vhod-imya-vopros"></span><input id="vhod-imya" maxlength="20" autocomplete="off"></label>
+      <div class="pole"><span id="vhod-pol-vopros"></span>
+        <div class="pol"><button class="vtor" id="pol-m" type="button">мальчика</button><button class="vtor" id="pol-zh" type="button">девочку</button></div>
+      </div>
+      <div class="dalshe"><button class="glav" id="vhod-start" type="button">Открыть мессенджер</button>
+        <button class="melkaya" id="vhod-zanovo" type="button">Новая смена / начать заново</button></div>
+    </div>
+  </section>
+
+  <section class="ekran chat" id="chat" hidden>
+    <div class="chat-shapka"><div class="avatar">К</div><div><b>Кира</b><div class="status" id="chat-status">в сети</div></div></div>
+    <div class="lenta" id="lenta" aria-live="polite"></div>
+    <div class="pechataet" id="pechataet"></div>
+    <div class="dejstviya" id="dejstviya"></div>
+  </section>
+
+  <section class="ekran" id="pochta" hidden>
+    <h2>Скриншот письма от Киры</h2>
+    <div class="pochta-stol">
+      <article class="pismo" id="pismo"></article>
+      <div id="pochta-proverka"></div>
+    </div>
+  </section>
+
+  <section class="ekran" id="masterskaya" hidden>
+    <h2>Мастерская мошенника</h2>
+    <p class="ramka" id="master-ramka"></p>
+    <div class="ii-chat" id="master-dialog"></div>
+    <div id="master-dejstviya"></div>
+  </section>
+
+  <section class="ekran" id="sajt" hidden>
+    <h2>Ссылка от Киры</h2>
+    <div class="brauzer">
+      <div class="adres-stroka"><span>🔒</span><span id="sajt-adres"></span><button class="zakryt" id="sajt-zakryt" type="button" title="Закрыть вкладку">✕</button></div>
+      <div class="sajt-telo">
+        <h3 id="sajt-zagolovok"></h3>
+        <p id="sajt-tekst"></p>
+        <div class="forma-vhoda">
+          <svg class="qr" id="sajt-qr" viewBox="0 0 21 21" aria-label="QR-код"></svg>
+          <button id="sajt-vojti" type="button"></button>
+        </div>
+      </div>
+    </div>
+    <div class="sajt-niz"><div id="sajt-proverka"></div><div id="sajt-itog"></div></div>
+  </section>
+
+  <section class="ekran" id="final" hidden>
+    <h2>Финал</h2>
+    <div id="final-telo"></div>
+  </section>
+
+  <aside class="sova" id="sova" hidden>
+    <div class="sova-shapka">🦉 Сова — ИИ-помощник</div>
+    <div class="sova-lenta" id="sova-lenta"></div>
+    <div class="gotovye" id="sova-gotovye"></div>
+    <form class="sova-vvod" id="sova-forma"><input id="sova-vopros" placeholder="Спроси Сову…" autocomplete="off"><button class="glav" type="submit">↑</button></form>
+  </aside>
+</main>
+
+<script src="../../lib/menu-ekranov/menu-ekranov.js"></script>
+<script src="../../lib/slova/slova.js"></script>
+<script src="tekst.js?v=20261202"></script>
+<script src="igra.js?v=20261202"></script>
+</body>
+</html>

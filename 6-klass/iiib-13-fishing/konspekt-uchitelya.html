@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Конспект учителя — «Кира просит помощи», ИИИБ 6 кл., урок 13</title>
+<style>
+:root { --chernila: #1d2126; --tusk: #5b5346; --akcent: #3f7fd6; --shrift: "Segoe UI", Roboto, Arial, sans-serif; }
+@page { size: A4 portrait; margin: 12mm; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #e9e4d8; color: var(--chernila); font: 11pt/1.4 var(--shrift); }
+.bar { position: sticky; top: 0; display: flex; gap: 10px; padding: 8px 16px; background: #1f2329; }
+.bar button { font: inherit; background: #f2a93b; border: 0; border-radius: 16px; padding: 5px 14px; font-weight: 700; cursor: pointer; }
+.list { width: 186mm; margin: 12px auto; background: #fff; padding: 10mm; }
+h1 { font-size: 16pt; margin: 0 0 2mm; }
+h2 { font-size: 12.5pt; margin: 5mm 0 2mm; border-bottom: 1px solid #c9c2b2; }
+table { border-collapse: collapse; width: 100%; }
+td, th { border: 1px solid #aaa; padding: 1mm 2mm; vertical-align: top; text-align: left; }
+th { background: #f4efe2; }
+#hod td:first-child { white-space: nowrap; }
+.klyuchi { font-size: 14pt; font-weight: 700; }
+.zametka { color: var(--tusk); font-size: 10pt; }
+ul, ol { margin: 1mm 0; padding-left: 6mm; }
+li { margin: 1mm 0; }
+@media print { html, body { background: #fff; } .bar { display: none; } .list { margin: 0; width: auto; padding: 0; } }
+</style>
+</head>
+<body>
+<div class="bar"><button id="pechat" type="button">Печать</button></div>
+<main class="list" id="list">
+  <h1>«Кира просит помощи» — конспект учителя</h1>
+  <p>ИИ и информационная безопасность, 6 класс, урок 13 (РП 12+14: ИИ-подделки и фишинг). 03.12.2026, 11:40, 40 минут. Ученики работают сами в приложении; роль учителя — запуск, мелкая техподдержка и «взрослый, которому доверяют».</p>
+
+  <h2>Запуск</h2>
+  <ul>
+    <li>Ученикам: <b>index.html</b> в папке урока (работает без интернета, по сетевой папке тоже).</li>
+    <li>Раздать <b>razdatka.html</b> — «Справочник киберсыщика», 3 страницы А4 (двусторонняя печать — 2 листа), по одному на ученика. Ученику, которому трудно, — <b>razdatka.html#prostoj</b> (первые буквы ответов вписаны).</li>
+    <li>Голосовое озвучивает голос браузера (Говорун); голоса нет — под кнопкой ▶ появляется текст.</li>
+    <li>Следующий класс: на экране входа «Новая смена / начать заново». Меню экранов — Ctrl+Alt+M (ученикам не говорить).</li>
+  </ul>
+
+  <h2>Ключи и код</h2>
+  <p class="klyuchi" id="klyuchi"></p>
+  <p>Ключ — буквы в рамках Справочника по порядку вопросов; регистр и пробелы не важны, Ё = Е.</p>
+
+  <h2>Когда ученик подходит с листом</h2>
+  <ul>
+    <li><b>Чек-поинт 3, верный ход:</b> ученик просит вас позвонить маме Киры и говорит, что случилось. Слышите просьбу позвонить — <b>ставите отметку</b> в рамке «Отметка учителя» на листе и говорите код.</li>
+    <li><b>После разоблачения</b> (ученик отправил «Кире» скриншот): говорите код, отметку не ставите.</li>
+    <li>Каждый подходит один раз. Это и физминутка, и «другой канал».</li>
+  </ul>
+
+  <h2>Ход урока <span class="zametka" id="vremya"></span></h2>
+  <table id="hod"><tr><th>мин</th><th>что происходит</th></tr></table>
+
+  <h2>Три чек-поинта (скрытый счётчик → концовка)</h2>
+  <ol>
+    <li><b>Тайна от взрослых:</b> Кира просит не говорить маме. Ошибка — «никому не скажу».</li>
+    <li><b>QR-код «подтверди друга»:</b> «Кира» (уже мошенница) присылает ссылку; страница просит отсканировать QR в «Устройствах» своего Кубограда, «пароль не нужен». Ошибка — отсканировать: телефон мошенницы входит в аккаунт игрока. Реальная схема: угон аккаунтов Telegram через QR-вход, приходит от знакомых с угнанными аккаунтами.</li>
+    <li><b>Голосовое и скриншот:</b> ошибка — прислать скриншот настроек входа; верно — попросить взрослого, которому доверяешь, позвонить.</li>
+  </ol>
+  <p>Ошибка на чек-поинте 2 или 3 мягко включает «аккаунт угнан» (баннер), игра идёт дальше. Финал: «угнан — восстановили со взрослыми» или «цел»; мама Киры не ругает.</p>
+
+  <h2>Ожидаемые выводы в тетради (проверка на следующем уроке)</h2>
+  <table id="vyvody"><tr><th>вывод</th><th>что должно быть по смыслу</th></tr></table>
+
+  <h2>Если…</h2>
+  <table id="esli"><tr><th>случай</th><th>что делать</th></tr></table>
+
+  <h2>Приёмка: экраны и действия</h2>
+  <ol>
+    <li><b>Вход:</b> имя, «мальчика/девочку» → «Открыть мессенджер». Тёмная тема — кнопка в шапке.</li>
+    <li><b>Чат:</b> сообщения Киры приходят по одному («Кира печатает…»); три ответа (порядок перемешан). Сова справа отвечает на вопросы и готовые кнопки.</li>
+    <li><b>Письмо:</b> кнопка «Открыть скриншот письма»; ключ 1 ПАУЗА → признаки подсвечены, вывод 1, кнопка в мастерскую.</li>
+    <li><b>Мастерская:</b> 4 реплики по «Дальше», вопрос из трёх; верный ответ → «Вернуться в чат».</li>
+    <li><b>Чат:</b> «Мама идёт!», вывод 1 → «ждать ответа» → «Кира» возвращается со ссылкой; кнопка «Спросить то, что знает только Кира» → уклончивый ответ и пояснение Совы.</li>
+    <li><b>Сайт:</b> адрес kubograd.ru.podtverdi-druga.com, QR-код; ключ 2 АДРЕС → разбор адреса; «Отсканировать QR…» → баннер «аккаунт угнан», окно телефона «вход разрешён»; ✕ → «верно»; вывод 2 → в чат.</li>
+    <li><b>Чат:</b> голосовое ▶ (звук), ключ 3 КАНАЛ, два ответа: скриншот → баннер; «попросить взрослого» → код учителя СВЯЗЬ. Вывод 3 → разоблачение (Кира с телефона брата) → Сова объясняет → код (если ещё не вводили) → финал.</li>
+    <li><b>Финал:</b> счётчик «дверей N из 3», ✓/✗ по чек-поинтам, концовка, письмо мамы Киры, главный вывод; ★ шесть адресов «настоящий / подделка» и вопрос в тетрадь.</li>
+    <li><b>Справочник:</b> печать — 3 страницы; вариант #prostoj — с первыми буквами.</li>
+  </ol>
+
+  <h2>Источники и ресурсы</h2>
+  <ul id="istochniki">
+    <li>⭐ Positive Technologies, «Искусственный интеллект в кибератаках» — https://ptsecurity.com/research/analytics/iskusstvennyj-intellekt-v-kiberatakah/</li>
+    <li>ТОИПКРО, техкарта классного часа «Защита от фишинга», 6 кл. — https://toipkro.ru/content/editor/cnppm/metodsluzhba/Martirosyan-Tehnologicheskaya-karta-klassnogo-chasa-v-6-klasse.pdf</li>
+    <li>Газпромбанк, «Как распознать фишинговый сайт» — https://www.gazprombank.ru/pro-finance/safety/kak-raspoznat-fishingovyj-sajt/</li>
+    <li>РБК, «Названы 6 признаков, как отличить дипфейк» — https://www.rbc.ru/quote/23/05/2026/6a101ffb9a7947c58bd3870a</li>
+    <li>Известия, «Как детей и родителей обманывают дипфейками» — https://iz.ru/2165526/ivan-petrov/povorot-s-dublerom-kak-detei-i-roditelei-obmanyvaiut-dipfeikami</li>
+    <li>Проверка фактов 02.12: ИИ пишет фишинговые письма — SecurityLab о исследовании Positive Technologies (https://www.securitylab.ru/news/573327.php); голос по нескольким секундам записи — Anti-Malware, «Солар» (https://www.anti-malware.ru/news/2025-03-13-121598/45510); угон через QR-вход — Bitdefender, 28.04.2026 (https://www.bitdefender.com/en-us/blog/hotforsecurity/telegram-qr-code-scam-account-takeover), РБК/«Лаборатория Касперского» (https://www.rbc.ru/life/news/678e28189a7947cbc1460920); похожие домены и поддомены — Hi-Tech Mail.</li>
+  </ul>
+</main>
+<script src="tekst.js?v=20261202"></script>
+<script src="konspekt.js?v=20261202"></script>
+</body>
+</html>
