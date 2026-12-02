@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ночная смена: задачи ML — ИИИБ, 7 класс, урок 12</title>
+<link rel="stylesheet" href="stil.css?v=20261202">
+</head>
+<body>
+<header class="shapka">
+  <span class="nazv"><span class="lampa"></span><span id="stanciya"></span></span>
+  <span id="post-shapka"></span>
+  <nav class="shkala" id="shkala" aria-label="Шаги смены"></nav>
+</header>
+
+<main class="stol" id="stol">
+  <section class="ekran" id="vhod">
+    <h2 id="vhod-zagolovok"></h2>
+    <p id="vhod-tekst"></p>
+    <ul id="vhod-pravila"></ul>
+    <p class="tusk" id="vhod-post-nadpis"></p>
+    <div class="ryad" id="vhod-posty"></div>
+    <div class="dalshe ryad"><button class="glav" id="vhod-start" type="button" disabled></button><button class="vtor" id="vhod-zanovo" type="button"></button></div>
+  </section>
+
+  <section class="ekran" id="brifing" hidden>
+    <h2 id="brifing-zagolovok"></h2>
+    <p id="brifing-vvod"></p>
+    <div class="dve">
+      <div><svg class="nebo" id="brifing-nebo" role="img" aria-label="Карта неба: 32 отметки"></svg></div>
+      <div>
+        <h3 id="povtor-zagolovok"></h3>
+        <div id="povtor"></div>
+        <div id="povtor-itog"></div>
+        <div id="zadachi-smeny"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ekran" id="regressiya" hidden>
+    <h2 id="reg-zagolovok"></h2>
+    <p id="reg-vvod"></p>
+    <div class="dve">
+      <div><svg class="grafik" id="reg-grafik" viewBox="0 0 420 260" role="img" aria-label="Пролёты и прогноз"></svg></div>
+      <div><table class="tel" id="reg-tablica"></table><div class="ryad dalshe" id="reg-knopki"></div></div>
+    </div>
+    <div id="reg-vopros"></div>
+    <div id="reg-ruchnaya"></div>
+    <div id="reg-pohod"></div>
+  </section>
+
+  <section class="ekran" id="klassifikaciya" hidden>
+    <h2 id="kl-zagolovok"></h2>
+    <p id="kl-vvod"></p>
+    <div class="dve">
+      <div><h3>Примеры с ответами</h3><table class="tel" id="kl-primery"></table></div>
+      <div><h3>Чему научилась модель</h3><div id="kl-model"></div></div>
+    </div>
+    <div class="ryad dalshe" id="kl-knopki"></div>
+    <div id="kl-noch"></div>
+    <div id="kl-ruchnaya"></div>
+    <div id="kl-pohod"></div>
+  </section>
+
+  <section class="ekran" id="klasterizaciya" hidden>
+    <h2 id="kn-zagolovok"></h2>
+    <p id="kn-vvod"></p>
+    <div class="dve">
+      <div><svg class="grafik" id="kn-grafik" viewBox="0 0 420 300" role="img" aria-label="Карта признаков: скорость и вспышки"></svg><div class="ryad dalshe" id="kn-knopki"></div></div>
+      <div><div id="kn-centry"></div><div id="kn-itog"></div></div>
+    </div>
+    <div id="kn-ruchnaya"></div>
+    <div id="kn-pohod"></div>
+  </section>
+
+  <section class="ekran" id="final" hidden>
+    <h2 id="final-zagolovok"></h2>
+    <div id="final-uliki"></div>
+    <div id="final-pohod"></div>
+    <div id="final-telo"></div>
+  </section>
+
+  <aside class="astra" id="astra" hidden>
+    <div class="astra-shapka" id="astra-imya"></div>
+    <div class="astra-lenta" id="astra-lenta" aria-live="polite"></div>
+    <div class="astra-gotovye" id="astra-gotovye"></div>
+    <form class="astra-vvod" id="astra-forma"><input id="astra-vopros" autocomplete="off"><button class="glav" type="submit">↑</button></form>
+  </aside>
+</main>
+
+<script src="../../lib/menu-ekranov/menu-ekranov.js"></script>
+<script src="../../lib/slova/slova.js"></script>
+<script src="tekst.js?v=20261202"></script>
+<script src="model.js?v=20261202"></script>
+<script src="karta.js?v=20261202"></script>
+<script src="igra.js?v=20261202"></script>
+</body>
+</html>

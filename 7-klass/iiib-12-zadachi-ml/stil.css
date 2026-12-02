@@ -1,0 +1,104 @@
+/* Консоль оператора наблюдения: тёмная, телеметрия моноширинным, цвет = состояние. Общий стиль приложения и доски. */
+:root {
+  --fon: #0b1118; --panel: #121b26; --panel2: #18232f; --liniya: #263445; --tekst: #d7e2ee; --tusk: #8195aa;
+  --akcent: #3fb6ff; --ok: #39d98a; --vnimanie: #ffb547; --trevoga: #ff5d5d; --neizv: #c77dff;
+  --sputnik: #3fb6ff; --musor: #ffb547; --meteor: #ff7ab8;
+  --gr0: #6fd3c7; --gr1: #e6c35c; --gr2: #b99cff;
+  --shrift: "Segoe UI", Roboto, Arial, sans-serif; --mono: Consolas, "Courier New", monospace; --radius: 8px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--fon); color: var(--tekst); font: 16px/1.4 var(--shrift); display: flex; flex-direction: column; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+h2 { margin: 0 0 8px; font-size: 19px; letter-spacing: .02em; }
+h3 { margin: 14px 0 6px; font-size: 16px; color: var(--akcent); }
+p { margin: 6px 0; }
+.mono { font-family: var(--mono); }
+.tusk { color: var(--tusk); }
+.shapka { display: flex; align-items: center; gap: 14px; padding: 6px 14px; background: var(--panel); border-bottom: 1px solid var(--liniya); font-family: var(--mono); font-size: 14px; }
+.shapka .nazv { flex: 1; color: var(--akcent); font-weight: 700; letter-spacing: .04em; }
+.lampa { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 6px var(--ok); margin-right: 6px; }
+.shkala { display: flex; gap: 4px; }
+.shkala span { min-width: 24px; height: 24px; padding: 0 6px; border-radius: 4px; display: grid; place-items: center; border: 1px solid var(--liniya); color: var(--tusk); }
+.shkala span.proshel { background: #173a2a; color: var(--ok); border-color: var(--ok); }
+.shkala span.tek { border-color: var(--akcent); color: var(--akcent); }
+.stol { flex: 1; display: grid; grid-template-columns: 1fr 330px; gap: 10px; padding: 10px; min-height: 0; }
+.stol.bez-astry { grid-template-columns: 1fr; }
+.ekran { background: var(--panel); border: 1px solid var(--liniya); border-radius: var(--radius); padding: 14px 16px; overflow: auto; min-height: 0; }
+.ekran[hidden], .astra[hidden] { display: none; }
+.glav { background: var(--akcent); color: #06121c; border: 0; border-radius: 6px; padding: 9px 16px; font-weight: 700; }
+.glav:disabled { opacity: .4; cursor: default; }
+.vtor { background: transparent; color: var(--akcent); border: 1px solid var(--akcent); border-radius: 6px; padding: 7px 12px; }
+.vtor.vybran { background: var(--akcent); color: #06121c; }
+.vtor:disabled { opacity: .45; cursor: default; }
+.dalshe { margin-top: 12px; }
+.ryad { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.dve { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.blok { background: var(--panel2); border: 1px solid var(--liniya); border-radius: var(--radius); padding: 10px 12px; margin: 8px 0; }
+.soobshchenie { font-family: var(--mono); font-size: 14px; padding: 6px 10px; border-left: 3px solid var(--tusk); margin: 8px 0; }
+.soobshchenie.ok { border-color: var(--ok); color: var(--ok); }
+.soobshchenie.ploho { border-color: var(--trevoga); color: var(--trevoga); }
+.soobshchenie.vnimanie { border-color: var(--vnimanie); color: var(--vnimanie); }
+input.chislo, input.kod { width: 110px; padding: 6px 8px; background: var(--fon); color: var(--tekst); border: 1px solid var(--liniya); border-radius: 6px; font-family: var(--mono); }
+input.kod { width: 160px; text-transform: uppercase; }
+label.pole { display: inline-flex; flex-direction: column; gap: 3px; font-size: 14px; color: var(--tusk); }
+select { background: var(--fon); color: var(--tekst); border: 1px solid var(--liniya); border-radius: 6px; padding: 5px 8px; }
+/* таблицы телеметрии */
+table.tel { border-collapse: collapse; font-family: var(--mono); font-size: 14px; width: 100%; }
+table.tel th, table.tel td { border-bottom: 1px solid var(--liniya); padding: 4px 6px; text-align: right; }
+table.tel th:first-child, table.tel td:first-child { text-align: left; }
+table.tel th { color: var(--tusk); font-weight: 400; }
+td.trevoga { color: var(--trevoga); font-weight: 700; }
+td.ok { color: var(--ok); }
+/* карта неба */
+svg.nebo { width: 100%; max-height: 52vh; background: radial-gradient(circle, #0f2030 0%, #070c12 75%); border: 1px solid var(--liniya); border-radius: 50%; aspect-ratio: 1; display: block; margin: 0 auto; }
+.nebo-krug { fill: none; stroke: #20374d; stroke-width: .3; }
+.nebo-storona { fill: var(--tusk); font: 3px var(--mono); text-anchor: middle; }
+.otmetka circle { fill: #9fb3c8; stroke: none; }
+.otmetka { cursor: default; }
+.otmetka-nomer { fill: var(--tusk); font: 2.6px var(--mono); }
+.otmetka-metka { fill: #06121c; font: bold 3px var(--mono); pointer-events: none; }
+.otmetka.sputnik circle { fill: var(--sputnik); }
+.otmetka.musor circle { fill: var(--musor); }
+.otmetka.meteor circle { fill: var(--meteor); }
+.otmetka.neizv circle { fill: var(--neizv); }
+.otmetka.kandidat circle { stroke: var(--neizv); stroke-width: .8; }
+.otmetka.vybor circle { stroke: #fff; stroke-width: .7; }
+.otmetka.zakryta { opacity: .35; }
+.legenda { display: flex; gap: 14px; flex-wrap: wrap; font-family: var(--mono); font-size: 13px; color: var(--tusk); margin: 6px 0; }
+.legenda i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+.legenda .sputnik { background: var(--sputnik); } .legenda .musor { background: var(--musor); }
+.legenda .meteor { background: var(--meteor); } .legenda .neizv { background: var(--neizv); } .legenda .ne { background: #9fb3c8; }
+/* графики */
+svg.grafik { width: 100%; height: auto; background: var(--fon); border: 1px solid var(--liniya); border-radius: 6px; }
+.os { stroke: var(--liniya); stroke-width: 1; }
+.os-tekst { fill: var(--tusk); font: 11px var(--mono); }
+.tochka { stroke: none; }
+.liniya-prognoza { stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; }
+.gr0 { fill: var(--gr0); stroke: var(--gr0); } .gr1 { fill: var(--gr1); stroke: var(--gr1); } .gr2 { fill: var(--gr2); stroke: var(--gr2); }
+.ser { fill: #9fb3c8; }
+.centr { stroke-width: 2.5; fill: none; }
+.centr-tekst { font: bold 13px var(--mono); }
+.odinochka-krug { fill: none; stroke: var(--neizv); stroke-width: 2; stroke-dasharray: 3 3; }
+/* плитки классификации */
+.plitki { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; margin: 8px 0; }
+.plitka { font-family: var(--mono); font-size: 13px; text-align: center; padding: 5px 2px; border-radius: 4px; border: 1px solid var(--liniya); }
+.plitka.sputnik { color: var(--sputnik); border-color: var(--sputnik); }
+.plitka.musor { color: var(--musor); border-color: var(--musor); }
+.plitka.meteor { color: var(--meteor); border-color: var(--meteor); }
+.plitka.neizv { color: #fff; background: #3a1d52; border-color: var(--neizv); font-weight: 700; }
+/* ассистент */
+.astra { background: var(--panel); border: 1px solid var(--liniya); border-radius: var(--radius); display: flex; flex-direction: column; min-height: 0; }
+.astra-shapka { padding: 8px 12px; border-bottom: 1px solid var(--liniya); font-family: var(--mono); color: var(--neizv); font-weight: 700; }
+.astra-lenta { flex: 1; overflow: auto; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.astra-lenta .vopros { align-self: flex-end; background: #17324a; padding: 6px 9px; border-radius: 8px; max-width: 90%; }
+.astra-lenta .otvet { align-self: flex-start; background: var(--panel2); border-left: 3px solid var(--neizv); padding: 6px 9px; border-radius: 4px; max-width: 95%; }
+.astra-gotovye { display: flex; flex-wrap: wrap; gap: 4px; padding: 6px 10px; }
+.astra-gotovye button { font-size: 12px; background: transparent; border: 1px solid var(--liniya); color: var(--tusk); border-radius: 12px; padding: 3px 8px; }
+.astra-vvod { display: flex; gap: 6px; padding: 8px 10px; border-top: 1px solid var(--liniya); }
+.astra-vvod input { flex: 1; padding: 7px 9px; background: var(--fon); color: var(--tekst); border: 1px solid var(--liniya); border-radius: 6px; }
+/* поход к доске */
+.pohod { border: 1px dashed var(--vnimanie); border-radius: var(--radius); padding: 10px 12px; margin-top: 12px; background: #221b0f; }
+.pohod b { color: var(--vnimanie); }
+th.gr0 { color: var(--gr0); } th.gr1 { color: var(--gr1); } th.gr2 { color: var(--gr2); }

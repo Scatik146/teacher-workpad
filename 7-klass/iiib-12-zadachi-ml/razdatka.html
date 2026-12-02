@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Журнал оператора — ИИИБ, 7 класс, урок 12 (А4, 2 стр.)</title>
+<style>
+:root { --chernila: #1d2126; --tusk: #5b5346; --akcent: #2a6fb3; --shrift: "Segoe UI", Roboto, Arial, sans-serif; --mono: Consolas, "Courier New", monospace; }
+@page { size: A4 portrait; margin: 10mm 12mm; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #e9e4d8; color: var(--chernila); font: 11pt/1.35 var(--shrift); }
+.bar { position: sticky; top: 0; display: flex; gap: 10px; align-items: center; padding: 8px 16px; background: #1f2329; color: #eef1f4; }
+.bar button { font: inherit; background: #f2a93b; border: 0; border-radius: 16px; padding: 5px 14px; font-weight: 700; cursor: pointer; }
+.list { width: 186mm; margin: 12px auto; background: #fff; padding: 8mm; }
+.shapka { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid var(--akcent); padding-bottom: 2mm; margin-bottom: 2mm; }
+h1 { font-size: 15pt; margin: 0; }
+h2 { font-size: 12pt; margin: 3.5mm 0 1.5mm; border-bottom: 1px solid #c9c2b2; }
+p { margin: 0 0 1.5mm; }
+.fio { color: var(--tusk); }
+.pravilo { font-family: var(--mono); font-size: 10pt; background: #f3f0e8; border-left: 3px solid var(--akcent); padding: 1.5mm 2.5mm; margin: 1mm 0 2mm; }
+table { border-collapse: collapse; width: 100%; margin: 1mm 0 2mm; font-size: 10.5pt; }
+th, td { border: 1px solid #888; padding: 1mm 2mm; text-align: center; }
+th { background: #eef2f7; font-weight: 600; }
+td.lev, th.lev { text-align: left; }
+td.pusto { height: 8mm; }
+.razdel { break-inside: avoid; }
+.novaya { break-before: page; }
+.donesenie { border: 2px dashed var(--akcent); border-radius: 3mm; padding: 3mm; margin-top: 3mm; line-height: 2; break-inside: avoid; }
+.podval { font-size: 8.5pt; color: var(--tusk); margin-top: 3mm; }
+.istochnik { font-size: 8.5pt; color: var(--tusk); }
+@media print {
+  html, body { background: #fff; }
+  .bar { display: none; }
+  .list { margin: 0; width: auto; padding: 0; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+<div class="bar"><button id="pechat" type="button">Печать (А4, 2 стр.)</button></div>
+<main class="list">
+  <div class="shapka"><h1 id="zagolovok"></h1><span class="fio">Пост № ___ · Имена ______________________ 7 класс</span></div>
+
+  <section class="razdel">
+    <h2>Как учится машина</h2>
+    <table id="vidy"><tr><th class="lev">обучение</th><th class="lev">что в данных</th><th class="lev">задачи сегодня</th></tr></table>
+  </section>
+
+  <section class="razdel">
+    <h2 id="z1"></h2>
+    <p class="pravilo" id="z1pravilo"></p>
+    <table>
+      <tr><th>отметка</th><th>1-й пролёт</th><th>2-й</th><th>3-й</th><th>шаг</th><th>прогноз 4-го</th><th>факт 4-го</th><th>ошибка</th></tr>
+      <tr><td class="pusto">ОТ-</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    </table>
+  </section>
+
+  <section class="razdel">
+    <h2 id="z2"></h2>
+    <p class="pravilo" id="z2pravilo"></p>
+    <p>Таблица диапазонов — её выучит модель по 12 примерам (сверь с экраном):</p>
+    <table id="diapazony"><tr><th class="lev">тип</th><th>скорость, °/с</th><th>вспышек в минуту</th><th>видна, с</th></tr></table>
+    <p>Проверка отметки ОТ-____: впиши признаки и поставь «+» (в диапазоне) или «−» (нет).</p>
+    <table>
+      <tr><th class="lev">признак</th><th>значение</th><th>спутник</th><th>мусор</th><th>метеор</th></tr>
+      <tr><td class="lev">скорость, °/с</td><td class="pusto"></td><td></td><td></td><td></td></tr>
+      <tr><td class="lev">вспышек в минуту</td><td class="pusto"></td><td></td><td></td><td></td></tr>
+      <tr><td class="lev">видна, с</td><td class="pusto"></td><td></td><td></td><td></td></tr>
+      <tr><th class="lev">тип подходит? (все три «+»)</th><td></td><td></td><td></td><td></td></tr>
+    </table>
+  </section>
+
+  <section class="razdel novaya">
+    <h2 id="z3"></h2>
+    <p class="pravilo" id="z3pravilo"></p>
+    <p>Отметка ОТ-____: v = ______ °/с, f = ______ вспышек в минуту. Центры групп — с экрана.</p>
+    <table>
+      <tr><th>центр</th><th>v центра</th><th>f центра</th><th>|разница v|</th><th>|разница f|</th><th>расстояние (сумма)</th></tr>
+      <tr><td class="pusto">А</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="pusto">Б</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="pusto">В</td><td></td><td></td><td></td><td></td><td></td></tr>
+    </table>
+    <p>Ближайший центр ____ · дальняя другая точка этой группы ______ · вдвое больше: ______ · одиночка?  да / нет</p>
+  </section>
+
+  <section class="razdel">
+    <h2>Запрос ассистенту</h2>
+    <p class="pravilo" id="promt"></p>
+  </section>
+
+  <section class="razdel">
+    <h2>Справка оператора (проверенные факты)</h2>
+    <table id="fakty"><tr><th class="lev">что</th><th class="lev">как выглядит, сколько</th><th class="lev">источник</th></tr></table>
+  </section>
+
+  <div class="donesenie" id="donesenie"></div>
+  <p class="podval" id="pometka"></p>
+</main>
+<script src="tekst.js?v=20261202"></script>
+<script src="model.js?v=20261202"></script>
+<script src="razdatka.js?v=20261202"></script>
+</body>
+</html>

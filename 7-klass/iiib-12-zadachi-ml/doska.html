@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Доска смены: задачи ML — ИИИБ, 7 класс, урок 12</title>
+<link rel="stylesheet" href="stil.css?v=20261202">
+<style>
+.doska { flex: 1; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 12px; padding: 12px; min-height: 0; }
+.doska[hidden] { display: none; }
+.doska svg.nebo { max-height: 78vh; }
+.doska .otmetka circle { cursor: pointer; }
+.posty { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.post { font-size: 20px; padding: 12px 6px; }
+.lampy { display: flex; gap: 6px; justify-content: center; margin-top: 6px; }
+.lampy i { width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--liniya); background: #1b2531; }
+.lampy i.gorit { background: var(--ok); box-shadow: 0 0 8px var(--ok); border-color: var(--ok); }
+.kod-bolshoj { font: 700 54px/1.2 var(--mono); color: var(--ok); text-align: center; letter-spacing: .08em; padding: 10px; border: 2px solid var(--ok); border-radius: 10px; margin: 10px 0; }
+.zhurnal { font-family: var(--mono); font-size: 14px; color: var(--tusk); max-height: 22vh; overflow: auto; }
+.itog-smeny { border: 2px solid var(--neizv); background: #22122f; border-radius: 10px; padding: 14px 16px; }
+.itog-smeny h2 { color: var(--neizv); }
+.start { max-width: 760px; margin: 30px auto; font-size: 19px; }
+.start li { margin: 8px 0; }
+.bolshaya { font-size: 22px; padding: 12px 26px; }
+#tuskdoska { font-size: 13px; }
+</style>
+</head>
+<body>
+<header class="shapka">
+  <span class="nazv"><span class="lampa"></span><span id="stanciya"></span> · ДОСКА СМЕНЫ</span>
+  <span id="schet"></span>
+</header>
+
+<section class="ekran start" id="start">
+  <h2>Ночная смена: общая карта станции</h2>
+  <p>Пары работают в своих приложениях. Сюда подходит один человек от пары — четыре раза за урок:</p>
+  <ol id="start-pohody"></ol>
+  <p class="tusk">Доска подтверждает улику и даёт код посту. Неверная отметка — «не подтверждено»: вернуться и перепроверить. Ту же отметку на том же шаге второй раз нажать нельзя.</p>
+  <div class="ryad dalshe"><button class="glav bolshaya" id="start-nachat" type="button">Начать смену</button><button class="vtor" id="start-zanovo" type="button">Новая смена (стереть доску)</button></div>
+</section>
+
+<main class="doska" id="rabota" hidden>
+  <div>
+    <svg class="nebo" id="doska-nebo" role="img" aria-label="Карта неба смены"></svg>
+    <div class="legenda" id="doska-legenda"></div>
+  </div>
+  <div class="ekran">
+    <h3>1. Твой пост</h3>
+    <div class="posty" id="posty"></div>
+    <div id="shag"></div>
+    <div id="itog"></div>
+    <h3>Журнал смены</h3>
+    <div class="zhurnal" id="zhurnal"></div>
+    <div class="ryad dalshe"><button class="vtor" id="knopka-itog" type="button">Итог смены</button><span class="tusk" id="tuskdoska">кнопка учителя: показать итог, если не все посты отметили кандидата</span></div>
+  </div>
+</main>
+
+<script src="../../lib/menu-ekranov/menu-ekranov.js"></script>
+<script src="../../lib/slova/slova.js"></script>
+<script src="tekst.js?v=20261202"></script>
+<script src="model.js?v=20261202"></script>
+<script src="karta.js?v=20261202"></script>
+<script src="doska.js?v=20261202"></script>
+</body>
+</html>
