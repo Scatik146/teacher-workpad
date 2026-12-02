@@ -10,7 +10,8 @@ var T = window.TEKST, Slova = window.Slova, el = Slova.el, sozdat = Slova.sozdat
 var PORYADOK = ['zavyazka', 'pismo', 'molchanie', 'vozvrat', 'golosovoe', 'razoblachenie', 'k_uchitelyu'];
 var SO_SOVOJ = ['chat', 'pochta', 'masterskaya', 'sajt'];
 var S = null;
-var dostavka = { idet: false };
+/* доставка реплик: одна за раз; новая сначала досылает старую (nomer — чья очередь) */
+var dostavka = { nomer: 0, ostatok: [], posle: null, kazhdaya: null };
 
 /* ===== Нижний слой: состояние, род, ключи ===== */
 
@@ -224,23 +225,52 @@ function pauza(r) {
   return ms;
 }
 
+// pokazatRepliku: реплика в ленту, отметка kazhdaya, сохранить
+function pokazatRepliku(r) {
+  dobavitRepliku(r);
+  if (dostavka.kazhdaya) { dostavka.kazhdaya(); }
+  sohranit();
+  return r;
+}
+
+// zavershitDostavku: снять очередь и выполнить posle (один раз)
+function zavershitDostavku() {
+  var posle = dostavka.posle;
+  dostavka.posle = null; dostavka.kazhdaya = null; dostavka.ostatok = [];
+  el('pechataet').textContent = '';
+  if (posle) { posle(); }
+  return !!posle;
+}
+
+// doslat: прервать идущую доставку — оставшиеся реплики сразу в ленту, затем её posle
+function doslat() {
+  dostavka.nomer++;
+  while (dostavka.ostatok.length) { pokazatRepliku(dostavka.ostatok.shift()); }
+  return zavershitDostavku();
+}
+
 // dostavitPoOdnoj: показать реплики по одной с паузой (kazhdaya — после каждой), потом posle()
 function dostavitPoOdnoj(repliki, posle, kazhdaya) {
-  var r = repliki[0], idet = repliki.length > 0;
-  dostavka.idet = idet;
-  el('pechataet').textContent = idet && r.kto !== 'sistema' && r.kto !== 'igrok' ? 'Кира печатает…' : '';
-  if (!idet) { posle(); }
-  if (idet) { setTimeout(function () { sleduyushchaya(r, repliki.slice(1), posle, kazhdaya); }, pauza(r)); }
+  doslat();
+  dostavka.ostatok = repliki.slice(); dostavka.posle = posle; dostavka.kazhdaya = kazhdaya || null;
+  sleduyushchaya(dostavka.nomer);
   return repliki.length;
 }
 
-// sleduyushchaya: показать реплику r и доставить остальные
-function sleduyushchaya(r, ostalnye, posle, kazhdaya) {
-  dobavitRepliku(r);
-  if (kazhdaya) { kazhdaya(); }
-  sohranit();
-  dostavitPoOdnoj(ostalnye, posle, kazhdaya);
-  return ostalnye.length;
+// sleduyushchaya: следующая реплика очереди nomer через паузу; очередь пуста — завершить
+function sleduyushchaya(nomer) {
+  var r = dostavka.ostatok[0], svoya = nomer === dostavka.nomer;
+  if (svoya && !r) { zavershitDostavku(); }
+  if (svoya && r) { el('pechataet').textContent = r.kto !== 'sistema' && r.kto !== 'igrok' ? 'Кира печатает…' : ''; }
+  if (svoya && r) { setTimeout(function () { poslePauzy(nomer); }, pauza(r)); }
+  return svoya;
+}
+
+// poslePauzy: если очередь всё ещё своя — показать реплику и идти дальше
+function poslePauzy(nomer) {
+  var svoya = nomer === dostavka.nomer && dostavka.ostatok.length > 0;
+  if (svoya) { pokazatRepliku(dostavka.ostatok.shift()); sleduyushchaya(nomer); }
+  return svoya;
 }
 
 // dostavitScenu: оставшиеся реплики текущей сцены, затем кнопки сцены
@@ -272,7 +302,7 @@ function statusKiry() {
 function narisovatChat() {
   narisovatLentu();
   statusKiry();
-  if (!dostavka.idet) { dostavitScenu(); }
+  dostavitScenu();
   return S.scena;
 }
 
