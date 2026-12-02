@@ -600,9 +600,47 @@ function narisovatFinal() {
   d.appendChild(itogiChekpointov());
   d.appendChild(sozdat('p', '', tekstKoncovki()));
   d.appendChild(sozdat('div', 'mama', rod(T.final.mama)));
+  d.appendChild(detektor());
   d.appendChild(kartochkaTetradi(4));
   d.appendChild(zvezdy());
   return d;
+}
+
+// detektor: пять случаев «подделка / похоже на настоящее / проверю другим каналом»
+function detektor() {
+  var t = T.detektor, d = sozdat('div', 'detektor', '');
+  if (!S.detektor) { S.detektor = {}; }
+  d.appendChild(sozdat('h3', '', t.zagolovok));
+  d.appendChild(sozdat('p', '', t.vopros));
+  t.sluchai.forEach(function (c, i) { d.appendChild(sluchajDetektora(c, i)); });
+  d.appendChild(sozdat('p', 'itog-detektora', itogDetektora()));
+  return d;
+}
+
+// sluchajDetektora: один случай — текст, три кнопки, после выбора — почему
+function sluchajDetektora(c, i) {
+  var u = sozdat('div', 'sluchaj', '');
+  u.appendChild(sozdat('p', '', c.tekst));
+  var knopki = sozdat('div', 'varianty-ryad', '');
+  T.detektor.varianty.forEach(function (v, j) { knopki.appendChild(Slova.knopka(v, function () { vybratVDetektore(i, j); }, S.detektor[i] === j ? 'vtor vybran' : 'vtor')); });
+  u.appendChild(knopki);
+  if (S.detektor[i] !== undefined) { u.appendChild(sozdat('p', S.detektor[i] === c.verno ? 'otkryt' : 'ne-to', (S.detektor[i] === c.verno ? '✓ ' : '✗ ') + c.pochemu)); }
+  return u;
+}
+
+// vybratVDetektore: запомнить выбор и перерисовать финал (выбор можно поменять)
+function vybratVDetektore(i, j) {
+  S.detektor[i] = j;
+  sohranit();
+  narisovatFinal();
+  return j;
+}
+
+// itogDetektora: сколько случаев решено верно
+function itogDetektora() {
+  var n = 0;
+  T.detektor.sluchai.forEach(function (c, i) { if (S.detektor[i] === c.verno) { n++; } });
+  return T.detektor.itog.replace('{n}', String(n));
 }
 
 // zvezdy: ★ для быстрых — адреса «настоящий или нет» и вопрос в тетрадь (П-11)
