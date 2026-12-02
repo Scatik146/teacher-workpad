@@ -193,6 +193,15 @@ const LESSONS = [
     teacher: [{label:'Слайды', href:'slajdy.html', kind:'slides'}, {label:'ДРАКОН-лист А4', href:'drakon-list.html', kind:'print'}, {label:'ДРАКОН-лист с подсказкой', href:'drakon-list.html#prostoj', kind:'print'}, {label:'Шпаргалка и конспект', href:'shpargalka.html', kind:'guide'}]
   },
   {
+    where:[{s:'iiib', g:6}],
+    title: 'Кира просит помощи',
+    topic: 'Фишинг: поддельные сайты, письма и голос (ИИ-подделки)',
+    about: 'Новелла в мессенджере: третьеклассница Кира просит помощи, а дальше от её имени пишет мошенница. Письмо, сайт с QR-кодом и голосовое — по ключам из бумажного Справочника; ИИ-помощник Сова, три ловушки и детектор подделок.',
+    format: 'каждому свой ноутбук и Справочник · 40 минут',
+    path: '6-klass/iiib-13-fishing/',
+    teacher: [{label:'Справочник киберсыщика А4', href:'razdatka.html', kind:'print'}, {label:'Справочник с подсказкой', href:'razdatka.html#prostoj', kind:'print'}, {label:'ДРАКОН-лист А4', href:'drakon-list.html', kind:'print'}, {label:'Конспект учителя', href:'konspekt-uchitelya.html', kind:'guide'}]
+  },
+  {
     where:[{s:'iiib', g:7}],
     title: 'Помощник сломался',
     topic: 'Что такое данные. Датасет. Виды датасетов',
