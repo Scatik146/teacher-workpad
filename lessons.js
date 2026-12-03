@@ -19,7 +19,8 @@ const SUBJECTS = [
   { id:'inf',  name:'Информатика',                      short:'Информатика', color:'#2e9a6b' },
   { id:'mat',  name:'Математика',                       short:'Математика', color:'#8a5cc2' },
   { id:'trud', name:'Труд (технология)',                short:'Труд', color:'#c8643b' },
-  { id:'rpz',  name:'Решение практических задач',       short:'РПЗ', color:'#b8892b' }
+  { id:'rpz',  name:'Решение практических задач',       short:'РПЗ', color:'#b8892b' },
+  { id:'prog', name:'Программирование',                 short:'Программирование', color:'#1f8a8a' }
 ];
 
 const LESSONS = [
@@ -322,6 +323,18 @@ const LESSONS = [
       {label:'Слайды на доску', href:'slajdy.html', kind:'slides'},
       {label:'ДРАКОН-лист и домашнее задание (A4, 2 стороны)', href:'list.html', kind:'print'},
       {label:'ДРАКОН-лист: заполненный образец', href:'list.html#obrazec', kind:'guide'}
+    ]
+  },
+  {
+    where:[{s:'prog', g:7}],
+    title: 'Тренировка к олимпиаде',
+    topic: 'Муниципальный этап ВсОШ по информатике, 7–8 класс: 7 задач с тестами и разборами',
+    about: 'Семь олимпиадных задач: четыре «только ответ» и три программы на Python. Ответы проверяются по тестам, программы — прямо в браузере на открытых и закрытых тестах; после первой проверки открывается разбор.',
+    format: 'пара за ноутбуком · 40 минут',
+    path: '7-klass/prog-vsosh-trenirovka/',
+    teacher: [
+      {label:'Раздатка: условия, тесты, разборы (печать)', href:'razdatka.html', kind:'print'},
+      {label:'Лист учителя: решения и ответы', href:'list-uchitelya.html', kind:'guide'}
     ]
   },
   {

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Тренировка к олимпиаде — программирование, 7 класс</title>
+<link rel="stylesheet" href="stil.css?v=20261204">
+</head>
+<body>
+<header class="shapka">
+  <span class="nazv">Тренировка к олимпиаде · 7 задач</span>
+  <nav class="shkala" id="shkala" aria-label="Задачи"></nav>
+</header>
+
+<main class="stol">
+  <section class="zastavka" id="zastavka">
+    <h1>Тренировка к муниципальному этапу олимпиады по информатике</h1>
+    <p>Семь задач, как на олимпиаде. Решать можно в любом порядке — номера задач в шапке.</p>
+    <h3>Какие бывают задачи</h3>
+    <ul>
+      <li><b>Только ответ</b> (задачи 1, 2, 3 и 7). Даны тесты. Посчитай ответ на каждый — программой или в уме — и впиши в таблицу.</li>
+      <li><b>Программа</b> (задачи 4, 5, 6). Напиши программу на Python. Кнопка «Проверить на тестах» запустит её на открытых тестах и на закрытых — их ты не видишь, как на олимпиаде. Ответы на открытые тесты можно вписать и руками.</li>
+    </ul>
+    <h3>Как работать вдвоём</h3>
+    <ul>
+      <li>Один — <b>за пультом</b>: набирает код и ответы. Второй — <b>штурман</b>: читает условие, считает на бумаге, ищет ошибки.</li>
+      <li>Решили задачу — поменяйтесь местами.</li>
+      <li>После первой проверки откроется <b>разбор</b> задачи. Сначала попробуйте сами — разбор никуда не денется.</li>
+    </ul>
+    <p class="tusk">Ctrl+Enter — запустить программу. Код и ответы сохраняются в этом браузере.</p>
+    <div class="ryad"><button type="button" id="k-start">Начать</button><button type="button" class="vtor" id="k-zanovo">Новая смена / начать заново</button></div>
+  </section>
+
+  <section id="zadacha" hidden>
+    <div class="dve">
+      <div>
+        <h2 id="z-zagolovok"></h2>
+        <div id="z-uslovie"></div>
+        <div class="blok">
+          <h3>Тесты</h3>
+          <div id="z-testy"></div>
+          <div class="ryad"><button type="button" id="k-proverit-otvety">Проверить ответы</button></div>
+          <div class="soobshchenie" id="z-itog-otvetov"></div>
+        </div>
+      </div>
+      <div>
+        <div class="blok">
+          <h3>Программа</h3>
+          <textarea class="kod" id="z-kod" spellcheck="false" aria-label="Код на Python"></textarea>
+          <div class="ryad"><button type="button" id="k-zapusk">▶ Запустить</button><span class="tusk">ввод для запуска:</span></div>
+          <textarea class="vvod-ruchnoj" id="z-vvod" spellcheck="false" aria-label="Что программа прочитает через input()"></textarea>
+          <pre class="vyvod" id="z-vyvod" aria-label="Вывод программы"></pre>
+          <div id="z-progon" hidden>
+            <div class="ryad"><button type="button" id="k-progon">Проверить на тестах</button></div>
+            <div id="z-progon-itog"></div>
+          </div>
+        </div>
+        <div class="ryad"><button type="button" class="vtor" id="k-razbor" disabled>Разбор откроется после первой проверки</button></div>
+        <div class="razbor" id="z-razbor" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="itog" hidden>
+    <h2>Итог тренировки</h2>
+    <div id="itog-tablica"></div>
+    <p>Завтра на олимпиаде: сначала прочитайте <b>все</b> задачи, начните с самой понятной.</p>
+    <div class="ryad"><button type="button" class="vtor" id="k-zanovo-2">Новая смена / начать заново</button></div>
+  </section>
+</main>
+
+<script src="../../lib/skulpt/skulpt.min.js"></script>
+<script src="../../lib/skulpt/skulpt-stdlib.js"></script>
+<script src="../../lib/menu-ekranov/menu-ekranov.js"></script>
+<script src="../../lib/slova/slova.js"></script>
+<script src="tekst.js?v=20261204"></script>
+<script src="python-progon.js?v=20261204"></script>
+<script src="prilozhenie.js?v=20261204"></script>
+</body>
+</html>
