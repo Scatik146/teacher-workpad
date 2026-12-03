@@ -8,16 +8,15 @@
 - Предмет `prog` в каталоге, папка `7-klass/prog-vsosh-trenirovka/` (04.12 01:5x).
 
 ## Файлы
+Урок собран по шаблону `lib/prog-urok/` (задание ii-komanda 048, 04.12): приложение, раздатка, прогон Python и стиль — общие; здесь — только данные урока.
+
 | файл | что |
 |---|---|
-| `index.html` | приложение ученика: заставка, задачи 1–7, итог; Ctrl+Alt+M — меню экранов |
-| `prilozhenie.js` | экраны, ответы, проверка плана переливаний, разборы |
-| `python-progon.js` | запуск Python (Skulpt, `lib/skulpt/`) с вводом теста, прогон на тестах, понятные ошибки |
-| `tekst.js` | условия, разборы, тесты — **собраны программой**, руками не править: ii-komanda `…/2026-12-05-7-prog-vsosh-trenirovka/sobrat_prilozhenie.py <эта папка>` |
-| `razdatka.html`, `razdatka.js` | раздатка для печати: условия с тестами и пустой графой ответа, разборы (флажками — что печатать) |
-| `list-uchitelya.html` | лист учителя: решения и ответы под спойлером (копия `trenirovka-vsosh-7-8.html` из черновика) |
+| `index.html`, `razdatka.html`, `tekst.js` | страницы и данные (условия, разборы, тесты) — **собраны программой**, руками не править: `python3 tools/sobrat-prog-urok.py ../ii-komanda/komanda/chernoviki/teacher-workpad/2026-12-05-7-prog-vsosh-trenirovka 7-klass/prog-vsosh-trenirovka` (источник: `urok.md`, `zadachi-bez-reshenij.md`, `razbory.md`, `testy_uroka.py`) |
+| `proverki.js` | особый тип задачи 7 «plan» — проверка плана переливаний |
 | `drakon-list-kod.md` | ДРАКОН-лист к проверке плана переливаний |
-| `stil.css` | стиль приложения и раздатки |
+| `proba.json` | случаи задачи 7 для `lib/prog-urok/proba.py` (лишний ход, пустой и неверный ход, мало ходов) |
+| `list-uchitelya.html` | лист учителя: решения и ответы под спойлером (копия `trenirovka-vsosh-7-8.html` из черновика) |
 
 ## Тесты
 - Задачи 1–3 — по 10 открытых тестов (`testy.json` черновика), задача 7 — 5 тестов; наименьшее число переливаний посчитано поиском по слоям (2, 6, 8, 8, 8).

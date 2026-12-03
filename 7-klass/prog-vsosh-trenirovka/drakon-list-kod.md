@@ -1,6 +1,6 @@
 # ДРАКОН-лист: проверка плана переливаний (задача 7)
 
-Слова `hod` и `proveritPlan` из `prilozhenie.js`. Правило — ii-komanda `pravila/KOD-PO-GRAFOVSKI.md`, п. 4.
+Слова `hod` и `proveritPlan` из `proverki.js` (особый тип задачи урока; ядро — `lib/prog-urok/`). Правило — ii-komanda `pravila/KOD-PO-GRAFOVSKI.md`, п. 4.
 
 ## Действия
 

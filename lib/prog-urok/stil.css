@@ -1,8 +1,8 @@
 /* Тренировка ВсОШ, 7 кл. — общий стиль приложения и раздатки */
-@font-face { font-family: "PT Serif"; src: url("../../lib/drakon-graf/fonts/PT_Serif-Web-Regular.ttf"); }
-@font-face { font-family: "PT Serif"; font-weight: bold; src: url("../../lib/drakon-graf/fonts/PT_Serif-Web-Bold.ttf"); }
-@font-face { font-family: "PT Serif"; font-style: italic; src: url("../../lib/drakon-graf/fonts/PT_Serif-Web-Italic.ttf"); }
-@font-face { font-family: "PT Mono"; src: url("../../lib/drakon-graf/fonts/PTM55FT.ttf"); }
+@font-face { font-family: "PT Serif"; src: url("../drakon-graf/fonts/PT_Serif-Web-Regular.ttf"); }
+@font-face { font-family: "PT Serif"; font-weight: bold; src: url("../drakon-graf/fonts/PT_Serif-Web-Bold.ttf"); }
+@font-face { font-family: "PT Serif"; font-style: italic; src: url("../drakon-graf/fonts/PT_Serif-Web-Italic.ttf"); }
+@font-face { font-family: "PT Mono"; src: url("../drakon-graf/fonts/PTM55FT.ttf"); }
 
 * { box-sizing: border-box; }
 html, body { margin: 0; background: #fffdf7; color: #1d1d1b; font-family: "PT Serif", Georgia, serif; font-size: 17px; line-height: 1.45; }

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>{{zagolovok}}</title>
+<link rel="stylesheet" href="{{lib}}/prog-urok/stil.css?v={{v}}">
+</head>
+<body>
+<header class="shapka">
+  <span class="nazv">{{shapka}}</span>
+  <nav class="shkala" id="shkala" aria-label="Задачи"></nav>
+</header>
+
+<main class="stol">
+  <section class="zastavka" id="zastavka">
+{{zastavka}}
+    <div class="ryad"><button type="button" id="k-start">Начать</button><button type="button" class="vtor" id="k-zanovo">Новая смена / начать заново</button></div>
+  </section>
+
+  <section id="zadacha" hidden>
+    <div class="dve">
+      <div>
+        <h2 id="z-zagolovok"></h2>
+        <div id="z-uslovie"></div>
+        <div class="blok">
+          <h3>Тесты</h3>
+          <div id="z-testy"></div>
+          <div class="ryad"><button type="button" id="k-proverit-otvety">Проверить ответы</button></div>
+          <div class="soobshchenie" id="z-itog-otvetov"></div>
+        </div>
+      </div>
+      <div>
+        <div class="blok">
+          <h3>Программа</h3>
+          <textarea class="kod" id="z-kod" spellcheck="false" aria-label="Код на Python"></textarea>
+          <div class="ryad"><button type="button" id="k-zapusk">▶ Запустить</button><span class="tusk">ввод для запуска:</span></div>
+          <textarea class="vvod-ruchnoj" id="z-vvod" spellcheck="false" aria-label="Что программа прочитает через input()"></textarea>
+          <pre class="vyvod" id="z-vyvod" aria-label="Вывод программы"></pre>
+          <div id="z-progon" hidden>
+            <div class="ryad"><button type="button" id="k-progon">Проверить на тестах</button></div>
+            <div id="z-progon-itog"></div>
+          </div>
+        </div>
+        <div class="ryad"><button type="button" class="vtor" id="k-razbor" disabled>Разбор откроется после первой проверки</button></div>
+        <div class="razbor" id="z-razbor" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="itog" hidden>
+    <h2>Итог тренировки</h2>
+    <div id="itog-tablica"></div>
+{{itog}}
+    <div class="ryad"><button type="button" class="vtor" id="k-zanovo-2">Новая смена / начать заново</button></div>
+  </section>
+</main>
+
+<script src="{{lib}}/skulpt/skulpt.min.js"></script>
+<script src="{{lib}}/skulpt/skulpt-stdlib.js"></script>
+<script src="{{lib}}/menu-ekranov/menu-ekranov.js"></script>
+<script src="{{lib}}/slova/slova.js"></script>
+<script src="tekst.js?v={{v}}"></script>
+{{svoi}}<script src="{{lib}}/prog-urok/python-progon.js?v={{v}}"></script>
+<script src="{{lib}}/prog-urok/prilozhenie.js?v={{v}}"></script>
+</body>
+</html>
