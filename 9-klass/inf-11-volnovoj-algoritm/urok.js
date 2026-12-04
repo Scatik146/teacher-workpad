@@ -100,20 +100,21 @@ function pravayaKolonka(z, n) {
   p.appendChild(ol); p.appendChild(sozdat('h3', '', 'Калькулятор')); p.appendChild(k); G.kalkulyator(k);
   return p;
 }
-// shapkaZadachi: заголовок и подсказка задачи
-function shapkaZadachi(lev, n, z) {
+// shapkaZadachi: заголовок слева; условие и подсказка — в правой колонке, чтобы лабиринт влез по высоте
+function shapkaZadachi(lev, prav, n, z) {
   lev.appendChild(sozdat('h2', '', n === 1 ? 'Задача 1 — тренажёр: каждый шаг делаешь сам' : 'Задача ' + n));
-  abzac(lev, 'Старт ' + z.start + '. ' + T.vopros, '');
-  abzac(lev, n === 1 ? 'Щёлкай по комнатам и вписывай числа — программа проверит каждый шаг. Застрял — «Шаг» сделает его за тебя.'
-    : 'Лабиринт — твой лист: выбери инструмент и щёлкай по комнатам (число, кружок, ластик).', 'podskazka');
+  prav.insertBefore(sozdat('p', 'podskazka', n === 1 ? 'Щёлкай по комнатам и вписывай числа — программа проверит каждый шаг. Застрял — «Шаг» сделает его за тебя.'
+    : 'Лабиринт — твой лист: выбери инструмент и щёлкай по комнатам (число, кружок, ластик).'), prav.firstChild);
+  prav.insertBefore(sozdat('p', 'uslovie', 'Старт ' + z.start + '. ' + T.vopros), prav.firstChild);
 }
 // postroitZadachu: экран задачи n — лабиринт слева, ответы и калькулятор справа
 function postroitZadachu(n) {
   var z = D.zadachi[n - 1], lev = sozdat('div', 'lev'), obertka = sozdat('div', 'zad');
   var tekst = sozdat('div', 'gs-trtekst'), knopki = sozdat('div', 'knopki-shagov'), mesto = sozdat('div');
-  shapkaZadachi(lev, n, z);
+  var prav = pravayaKolonka(z, n);
+  shapkaZadachi(lev, prav, n, z);
   if (n === 1) { lev.appendChild(tekst); lev.appendChild(knopki); }
-  lev.appendChild(mesto); obertka.appendChild(lev); obertka.appendChild(pravayaKolonka(z, n)); el('z' + n).appendChild(obertka);
+  lev.appendChild(mesto); obertka.appendChild(lev); obertka.appendChild(prav); el('z' + n).appendChild(obertka);
   if (n === 1) G.trenazherVolny(knopki, tekst, z, G.pokazat(mesto, z, { instrumenty: false }));
   else G.pokazat(mesto, z, { klyuch: 'inf11-z' + n, instrumenty: true });
 }

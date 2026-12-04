@@ -26,5 +26,9 @@ button.glav{background:#1f5fbf;border-color:#1f5fbf;color:#fff;font-weight:bold}
 #itog-tablica td,#itog-tablica th{border:1px solid #c9d2de;padding:6px 14px}
 .niz{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;padding:8px 18px;background:#eef2f7;border-top:1px solid #d5dde8}
 #drakon-shema{max-width:900px}
-.ris-dva{display:grid;gap:12px}
-#primer-set .gs-risunok svg,.zad .gs-risunok svg{max-height:66vh;max-width:640px}
+/* лабиринт и граф квадратные: сторона — по высоте экрана, чтобы влезали целиком (учитель 05.12 00:26: «Не вмещается») */
+.ris-dva{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+.ris-dva svg{max-height:none}
+.zad{grid-template-columns:minmax(0,1fr) 320px}
+#primer-set .gs-risunok svg{width:min(100%,calc(100vh - 350px));height:auto;max-height:none}
+.zad .gs-risunok svg{width:min(100%,calc(100vh - 275px));height:auto;max-height:none}
