@@ -28,17 +28,6 @@ function sohranit() {
 function abzac(roditel, tekst, klass) {
   roditel.appendChild(sozdat('p', klass, tekst));
 }
-// vydelit: подсветить выбранную вкладку
-function vydelit(knopki, i) {
-  knopki.forEach((b, j) => b.classList.toggle('vybrana', i === j));
-}
-// vkladki: кнопки-вкладки; щелчок — vybrat(номер); сразу открыта первая
-function vkladki(roditel, imena, vybrat) {
-  var knopki = imena.map((imya, i) => Slova.knopka(imya, () => { vydelit(knopki, i); vybrat(i); }, ''));
-  roditel.innerHTML = '';
-  knopki.forEach(b => roditel.appendChild(b));
-  knopki[0].click();
-}
 // komnata: ответ ученика «д 6», «D6» → «Д6» (латинские буквы-двойники — в русские)
 function komnata(t) {
   return String(t).toUpperCase().replace(/\s/g, '').replace(/[A-Z]/g, b => LATINICA[b] || b);
@@ -60,7 +49,7 @@ function postroitObyasnenie() {
 // postroitPrimer: граф 4×4 и лабиринт 6×6 с вкладками и шаговиком «Шаг / Назад / Сначала»
 function postroitPrimer() {
   var grafy = [D.graf4, D.labirint6];
-  vkladki(el('v-primer'), T.primer, i => {
+  G.vkladki(el('v-primer'), T.primer, i => {
     var v = G.pokazat(el('primer-set'), grafy[i], { instrumenty: false });
     el('t-primer').textContent = i ? T.labirint6 + ' ' + T.vopros : T.graf;
     G.shagovik(el('primer-knopki'), el('primer-tekst'), G.shagiVolny(grafy[i]), v).pokazat();
@@ -68,37 +57,9 @@ function postroitPrimer() {
 }
 
 /* ---------- задачи ---------- */
-// otmetka: «✓ верно», «✗ неверно» или пусто
-function otmetka(klyuch) {
-  return S.verno[klyuch] === undefined ? '' : S.verno[klyuch] ? '✓ верно' : '✗ неверно';
-}
-// pokazatOtmetku: надпись и цвет отметки ответа
-function pokazatOtmetku(znak, klyuch) {
-  znak.textContent = otmetka(klyuch);
-  znak.className = 'znak ' + (S.verno[klyuch] === undefined ? '' : S.verno[klyuch] ? 'da' : 'net');
-}
-// proveritOtvet: ответ ученика против ответа из json; запомнить
-function proveritOtvet(z, klyuch, k, inp, znak) {
-  S.otvety[klyuch] = inp.value.trim(); S.verno[klyuch] = verno(z, k, inp.value.trim());
-  pokazatOtmetku(znak, klyuch); sohranit();
-}
-// stroka: вопрос, поле ответа, «Проверить», отметка
-function stroka(z, n, q) {
-  var klyuch = n + '-' + q.k, li = sozdat('li', 'vopros'), inp = sozdat('input'), znak = sozdat('span', 'znak'), str = sozdat('div', 'vvod');
-  var proverit = () => proveritOtvet(z, klyuch, q.k, inp, znak);
-  inp.inputMode = q.k === 'sunduk' ? 'text' : 'numeric'; inp.value = S.otvety[klyuch] || ''; inp.setAttribute('aria-label', q.tekst(z));
-  inp.onkeydown = e => { if (e.key === 'Enter') proverit(); };
-  [inp, Slova.knopka('Проверить', proverit, ''), znak].forEach(e => str.appendChild(e));
-  li.appendChild(sozdat('span', 'vtekst', q.tekst(z))); li.appendChild(str); pokazatOtmetku(znak, klyuch);
-  return li;
-}
-// pravayaKolonka: два ответа и калькулятор на 4 действия
+// pravayaKolonka: два ответа (верный — из json) и калькулятор на 4 действия — слова модуля
 function pravayaKolonka(z, n) {
-  var p = sozdat('div', 'prav'), ol = sozdat('ol', 'voprosy'), k = sozdat('div');
-  p.appendChild(sozdat('h3', '', 'Ответы'));
-  T.voprosy.forEach(q => ol.appendChild(stroka(z, n, q)));
-  p.appendChild(ol); p.appendChild(sozdat('h3', '', 'Калькулятор')); p.appendChild(k); G.kalkulyator(k);
-  return p;
+  return G.kolonkaOtvetov(T.voprosy.map(q => G.strokaOtveta(S, n + '-' + q.k, q.tekst(z), t => verno(z, q.k, t), sohranit, q.k !== 'sunduk')));
 }
 // shapkaZadachi: заголовок слева; условие и подсказка — в правой колонке, чтобы лабиринт влез по высоте
 function shapkaZadachi(lev, prav, n, z) {
@@ -120,20 +81,9 @@ function postroitZadachu(n) {
 }
 
 /* ---------- итог ---------- */
-// yachejkaItoga: ✓, ✗ или — по ответу ученика
-function yachejkaItoga(k) {
-  return sozdat('td', S.verno[k] ? 'da' : 'net', S.verno[k] ? '✓' : S.otvety[k] ? '✗' : '—');
-}
-// postroitItog: таблица ответов и число верных
+// postroitItog: таблица ответов и число верных — слово модуля
 function postroitItog() {
-  var tab = el('itog-tablica'), sh = sozdat('tr'), klyuchi = [];
-  tab.innerHTML = '';
-  ['Задача'].concat(T.voprosy.map(q => q.imya)).forEach(t => sh.appendChild(sozdat('th', '', t))); tab.appendChild(sh);
-  D.zadachi.forEach((z, i) => {
-    var tr = sozdat('tr'); tr.appendChild(sozdat('td', '', String(i + 1)));
-    T.voprosy.forEach(q => { klyuchi.push((i + 1) + '-' + q.k); tr.appendChild(yachejkaItoga((i + 1) + '-' + q.k)); }); tab.appendChild(tr);
-  });
-  el('itog-tekst').textContent = 'Верных ответов: ' + klyuchi.filter(k => S.verno[k]).length + ' из ' + klyuchi.length + '.';
+  G.itogUroka(el('itog-tablica'), el('itog-tekst'), S, D.zadachi.length, T.voprosy);
 }
 
 /* ---------- экраны ---------- */

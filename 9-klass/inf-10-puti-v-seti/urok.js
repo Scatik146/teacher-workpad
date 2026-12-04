@@ -35,17 +35,6 @@ function nuzhnyj(z, k) {
 function abzac(roditel, tekst, klass) {
   roditel.appendChild(sozdat('p', klass, tekst));
 }
-// vydelit: подсветить выбранную вкладку
-function vydelit(knopki, i) {
-  knopki.forEach((b, j) => b.classList.toggle('vybrana', i === j));
-}
-// vkladki: кнопки-вкладки; щелчок — vybrat(номер); сразу открыта первая
-function vkladki(roditel, imena, vybrat) {
-  var knopki = imena.map((imya, i) => Slova.knopka(imya, () => { vydelit(knopki, i); vybrat(i); }, ''));
-  roditel.innerHTML = '';
-  knopki.forEach(b => roditel.appendChild(b));
-  knopki[0].click();
-}
 // imyaVoprosa: надпись вкладки — «Обычный», «Без Ж», «Через К»
 function imyaVoprosa(z, q) {
   return q.k === 'vse' ? 'Обычный' : q.k === 'bez' ? 'Без ' + z.otvety.bez[0] : 'Через ' + z.otvety.cherez[0];
@@ -70,42 +59,14 @@ function postroitObyasnenie() {
 function postroitPrimer() {
   var v = G.pokazat(el('primer-set'), D.primer, { instrumenty: false });
   el('t-primer').textContent = T.primer;
-  vkladki(el('v-primer'), T.voprosy.map(q => imyaVoprosa(D.primer, q)), i =>
+  G.vkladki(el('v-primer'), T.voprosy.map(q => imyaVoprosa(D.primer, q)), i =>
     G.shagovik(el('primer-knopki'), el('primer-tekst'), G.shagiPutej(D.primer, vopros(D.primer, T.voprosy[i].k)), v).pokazat());
 }
 
 /* ---------- задачи ---------- */
-// otmetka: «✓ верно», «✗ неверно» или пусто
-function otmetka(klyuch) {
-  return S.verno[klyuch] === undefined ? '' : S.verno[klyuch] ? '✓ верно' : '✗ неверно';
-}
-// pokazatOtmetku: надпись и цвет отметки ответа
-function pokazatOtmetku(znak, klyuch) {
-  znak.textContent = otmetka(klyuch);
-  znak.className = 'znak ' + (S.verno[klyuch] === undefined ? '' : S.verno[klyuch] ? 'da' : 'net');
-}
-// proveritOtvet: ответ ученика против ответа из json; запомнить
-function proveritOtvet(z, klyuch, k, inp, znak) {
-  S.otvety[klyuch] = inp.value.trim(); S.verno[klyuch] = Number(inp.value.trim()) === nuzhnyj(z, k);
-  pokazatOtmetku(znak, klyuch); sohranit();
-}
-// stroka: вопрос, поле ответа, «Проверить», отметка
-function stroka(z, n, q) {
-  var klyuch = n + '-' + q.k, li = sozdat('li', 'vopros'), inp = sozdat('input'), znak = sozdat('span', 'znak'), str = sozdat('div', 'vvod');
-  var proverit = () => proveritOtvet(z, klyuch, q.k, inp, znak);
-  inp.inputMode = 'numeric'; inp.value = S.otvety[klyuch] || ''; inp.setAttribute('aria-label', q.tekst(z));
-  inp.onkeydown = e => { if (e.key === 'Enter') proverit(); };
-  [inp, Slova.knopka('Проверить', proverit, ''), znak].forEach(e => str.appendChild(e));
-  li.appendChild(sozdat('span', 'vtekst', q.tekst(z))); li.appendChild(str); pokazatOtmetku(znak, klyuch);
-  return li;
-}
-// pravayaKolonka: три ответа и калькулятор на 4 действия
+// pravayaKolonka: три ответа (верный — из json) и калькулятор на 4 действия — слова модуля
 function pravayaKolonka(z, n) {
-  var p = sozdat('div', 'prav'), ol = sozdat('ol', 'voprosy'), k = sozdat('div');
-  p.appendChild(sozdat('h3', '', 'Ответы'));
-  T.voprosy.forEach(q => ol.appendChild(stroka(z, n, q)));
-  p.appendChild(ol); p.appendChild(sozdat('h3', '', 'Калькулятор')); p.appendChild(k); G.kalkulyator(k);
-  return p;
+  return G.kolonkaOtvetov(T.voprosy.map(q => G.strokaOtveta(S, n + '-' + q.k, q.tekst(z), t => Number(t) === nuzhnyj(z, q.k), sohranit, true)));
 }
 // trenazher: задача 1 — тренажёр по выбранному вопросу (учитель 04.12 22:53–22:54)
 function trenazher(z, mesto, tekst, knopki) {
@@ -129,24 +90,13 @@ function postroitZadachu(n) {
   shapkaZadachi(lev, n); lev.appendChild(vk);
   if (n === 1) { lev.appendChild(tekst); lev.appendChild(knopki); }
   lev.appendChild(mesto); obertka.appendChild(lev); obertka.appendChild(pravayaKolonka(z, n)); el('z' + n).appendChild(obertka);
-  vkladki(vk, T.voprosy.map(q => imyaVoprosa(z, q)), n === 1 ? trenazher(z, mesto, tekst, knopki) : instrument(z, n, mesto));
+  G.vkladki(vk, T.voprosy.map(q => imyaVoprosa(z, q)), n === 1 ? trenazher(z, mesto, tekst, knopki) : instrument(z, n, mesto));
 }
 
 /* ---------- итог ---------- */
-// yachejkaItoga: ✓, ✗ или — по ответу ученика
-function yachejkaItoga(k) {
-  return sozdat('td', S.verno[k] ? 'da' : 'net', S.verno[k] ? '✓' : S.otvety[k] ? '✗' : '—');
-}
-// postroitItog: таблица ответов и число верных
+// postroitItog: таблица ответов и число верных — слово модуля
 function postroitItog() {
-  var tab = el('itog-tablica'), sh = sozdat('tr'), klyuchi = [];
-  tab.innerHTML = '';
-  ['Задача'].concat(T.voprosy.map(q => q.imya)).forEach(t => sh.appendChild(sozdat('th', '', t))); tab.appendChild(sh);
-  D.zadachi.forEach((z, i) => {
-    var tr = sozdat('tr'); tr.appendChild(sozdat('td', '', String(i + 1)));
-    T.voprosy.forEach(q => { klyuchi.push((i + 1) + '-' + q.k); tr.appendChild(yachejkaItoga((i + 1) + '-' + q.k)); }); tab.appendChild(tr);
-  });
-  el('itog-tekst').textContent = 'Верных ответов: ' + klyuchi.filter(k => S.verno[k]).length + ' из ' + klyuchi.length + '.';
+  G.itogUroka(el('itog-tablica'), el('itog-tekst'), S, D.zadachi.length, T.voprosy);
 }
 
 /* ---------- экраны ---------- */
