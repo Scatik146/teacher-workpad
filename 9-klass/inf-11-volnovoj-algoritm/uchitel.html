@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Волновой алгоритм — лист учителя с ответами</title>
+<style>
+@page{size:A4 portrait;margin:12mm}
+body{font:12pt/1.4 "Segoe UI",Arial,sans-serif;margin:0 auto;max-width:186mm}
+h1{font-size:16pt;margin:0 0 2mm}
+h2{font-size:13pt;margin:4mm 0 1mm}
+table{border-collapse:collapse;margin:2mm 0}
+td,th{border:1px solid #888;padding:1.5mm 4mm;text-align:center}
+svg{width:100%;height:auto;display:block;max-width:100mm}
+.podpis{font-size:10.5pt;margin:1mm 0}
+.risunki{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.zadacha{break-inside:avoid}
+.pechat{position:fixed;top:8px;right:8px}
+@media print{.pechat{display:none}}
+</style>
+</head>
+<body>
+<button class="pechat" type="button" onclick="print()">Печать</button>
+<h1>Волновой алгоритм — ответы (лист учителя)</h1>
+<p class="podpis">Ответы — из volna.json и zadachi2.json черновика (расстояния сверены вторым способом — Беллман — Форд); рисунки — числа волны в каждой комнате.</p>
+<table id="tablica"></table>
+<div class="risunki" id="risunki"></div>
+<script src="../../lib/grafy-seti/grafy-seti.js"></script>
+<script src="dannye.js"></script>
+<script>
+(function () {
+  'use strict';
+  var D = window.DANNYE_URKA, G = window.GrafySeti;
+  function el(id) { return document.getElementById(id); }
+  function yachejka(tr, teg, tekst) { var e = document.createElement(teg); e.textContent = tekst; tr.appendChild(e); }
+  function konec(g) { var sh = G.shagiVolny(g); return sh[sh.length - 1].sost; }
+  var t = el('tablica'), sh = document.createElement('tr');
+  var vse = [['Пример: лабиринт 6×6', D.labirint6]].concat(D.zadachi.map(function (z, i) { return ['Задача ' + (i + 1), z]; }));
+  ['', 'Старт', 'Сундук', 'Шагов'].forEach(function (x) { yachejka(sh, 'th', x); }); t.appendChild(sh);
+  vse.forEach(function (p) {
+    var z = p[1], tr = document.createElement('tr');
+    [p[0], z.start, z.sunduk, z.shagov].forEach(function (x) { yachejka(tr, 'td', String(x)); });
+    t.appendChild(tr);
+  });
+  vse.forEach(function (p) {
+    var d = document.createElement('div'); d.className = 'zadacha';
+    d.innerHTML = '<h2>' + p[0] + ' — ' + p[1].sunduk + ', ' + p[1].shagov + '</h2>' + G.svgVolny(p[1], konec(p[1]));
+    el('risunki').appendChild(d);
+  });
+})();
+</script>
+</body>
+</html>

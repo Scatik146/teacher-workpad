@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Волновой алгоритм — раздатка (A4)</title>
+<style>
+@page{size:A4 portrait;margin:12mm}
+body{font:12pt/1.4 "Segoe UI",Arial,sans-serif;color:#000;margin:0 auto;max-width:186mm}
+h1{font-size:17pt;margin:0 0 2mm}
+h2{font-size:14pt;margin:4mm 0 2mm}
+h3{font-size:12pt;margin:3mm 0 1mm}
+.list{page-break-after:always;break-after:page}
+.list:last-child{page-break-after:auto;break-after:auto}
+svg{width:100%;height:auto;display:block}
+.ris-mal{display:grid;grid-template-columns:1fr 1fr;gap:4mm;align-items:start}
+.lab svg{max-width:105mm;margin:0 auto}
+.podpis{font-size:10.5pt;margin:0 0 1mm}
+.zadacha{border:1px solid #999;border-radius:3mm;padding:2mm 3mm;margin-bottom:4mm;break-inside:avoid}
+.zadacha ol{margin:1mm 0 0;padding-left:6mm}
+.zadacha li{margin:1.5mm 0}
+.linija{display:inline-block;min-width:25mm;border-bottom:1px solid #000;margin-left:3mm}
+.pechat{position:fixed;top:8px;right:8px}
+@media print{.pechat{display:none}}
+</style>
+</head>
+<body>
+<button class="pechat" type="button" onclick="print()">Печать</button>
+
+<div class="list">
+  <h1 id="nazvanie"></h1>
+  <p class="podpis" id="podzagolovok"></p>
+  <p>Имя: <span class="linija" style="min-width:70mm"></span> Класс: <span class="linija"></span></p>
+  <h2>Разбор</h2>
+  <div id="razbor"></div>
+  <h2>Пример 1: граф 4×4</h2>
+  <div class="ris-mal"><div id="graf-pusto"></div><div id="graf-otvet"></div></div>
+</div>
+
+<div class="list">
+  <h2>Пример 2: лабиринт 6×6</h2>
+  <p class="podpis" id="lab-podpis"></p>
+  <div class="ris-mal lab"><div id="lab-pusto"></div><div id="lab-otvet"></div></div>
+  <h2>Инструкция по шагам (ДРАКОН-схема)</h2>
+  <div id="shema"></div>
+</div>
+
+<div class="list" id="list-z12"><h2>Задачи</h2></div>
+<div class="list" id="list-z3"><h2>Задачи (продолжение)</h2></div>
+
+<script src="../../lib/drakonwidget/drakonwidget.js"></script>
+<script src="../../lib/drakon-shema/drakon-shema.js"></script>
+<script src="../../lib/grafy-seti/grafy-seti.js"></script>
+<script src="dannye.js"></script>
+<script src="tekst.js"></script>
+<script>
+(function () {
+  'use strict';
+  var D = window.DANNYE_URKA, T = window.TEKST_URKA, G = window.GrafySeti;
+  function el(id) { return document.getElementById(id); }
+  function dobavit(roditel, teg, tekst, klass) { var e = document.createElement(teg); if (klass) e.className = klass; e.textContent = tekst; roditel.appendChild(e); return e; }
+  function konec(g) { var sh = G.shagiVolny(g); return sh[sh.length - 1].sost; }
+  function risunok(id, g, otvet, podpis) {
+    var m = el(id); if (podpis) dobavit(m, 'p', podpis, 'podpis');
+    m.insertAdjacentHTML('beforeend', G.svgVolny(g, otvet ? konec(g) : null));
+  }
+  function razbor() {
+    var r = el('razbor');
+    T.obyasnenie.concat([T.graf, T.labirint, T.shahmaty]).forEach(function (a) { dobavit(r, 'p', a); });
+    dobavit(dobavit(r, 'p', ''), 'b', T.vopros);
+  }
+  function zadacha(roditel, z, n) {
+    var b = dobavit(roditel, 'div', '', 'zadacha lab'); dobavit(b, 'h3', 'Задача ' + n + '. Старт ' + z.start);
+    b.insertAdjacentHTML('beforeend', G.svgVolny(z));
+    var ol = dobavit(b, 'ol', '');
+    T.voprosy.forEach(function (q) { var li = dobavit(ol, 'li', q.tekst(z)); dobavit(li, 'span', '', 'linija'); });
+  }
+  el('nazvanie').textContent = T.nazvanie; el('podzagolovok').textContent = T.podzagolovok;
+  razbor();
+  risunok('graf-pusto', D.graf4, false, 'Старт ' + D.graf4.start + '.');
+  risunok('graf-otvet', D.graf4, true, 'После волны: числа — шаги от старта.');
+  el('lab-podpis').textContent = T.labirint6 + ' ' + T.vopros;
+  risunok('lab-pusto', D.labirint6, false);
+  risunok('lab-otvet', D.labirint6, true, 'Ответ: сундук ' + D.labirint6.sunduk + ', ' + D.labirint6.shagov + ' ' + G.slovoShag(D.labirint6.shagov) + '.');
+  DrakonShema.pokazat(el('shema'), T.shema);
+  D.zadachi.forEach(function (z, i) { zadacha(el(i < 2 ? 'list-z12' : 'list-z3'), z, i + 1); });
+})();
+</script>
+</body>
+</html>
