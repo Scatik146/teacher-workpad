@@ -1,15 +1,24 @@
 # Запуск из корня сайта: python3 lib/grafy-seti/proba-strelki.py "$PWD/9-klass/<урок>/index.html" (headless Chrome)
-# Проверка: у каждой стрелки на экранах есть наконечник, и он в своём (не скрытом) рисунке
-import sys, os
+# Проверка: у каждой стрелки каждого рисунка есть треугольник-наконечник, и он виден (снимок с ним ≠ снимок без него).
+# Учитель 04.12 23:26–23:28: «Нет стрелок!» — наконечники-marker не рисовались, теперь это треугольники.
+import sys
 from playwright.sync_api import sync_playwright
-with sync_playwright() as p:
-    b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); s = b.new_page(viewport={'width':1366,'height':768})
-    s.goto('file://' + sys.argv[1]); s.evaluate('localStorage.clear()'); s.reload()
-    js = """() => { let bed = 0, vse = 0;
-      document.querySelectorAll('svg line[marker-end]').forEach(l => { vse++;
-        const id = l.getAttribute('marker-end').slice(5, -1), m = document.getElementById(id);
-        if (!m || m.closest('svg') !== l.closest('svg')) bed++; });
-      const ids = [...document.querySelectorAll('marker')].map(m => m.id);
-      return [vse, bed, ids.length - new Set(ids).size]; }"""
-    r = s.evaluate(js); print('стрелок', r[0], '| без своего наконечника', r[1], '| повторов id', r[2]); b.close()
-    sys.exit(1 if r[1] or r[2] else 0)
+
+# schet: число стрелок (без линий для щелчка) и треугольников в каждом рисунке страницы
+SCHET = """() => [...document.querySelectorAll('svg')].map(s =>
+  [s.querySelectorAll('line:not(.gs-udar)').length, s.querySelectorAll('polygon').length])"""
+
+# vidno: на первом видимом рисунке снимок меняется, если спрятать треугольники
+def vidno(s):
+    svg = s.locator('svg:visible').first
+    a = svg.screenshot()
+    s.evaluate("document.querySelectorAll('svg polygon').forEach(p => p.style.display = 'none')")
+    return a != svg.screenshot()
+
+if __name__ == '__main__':
+    with sync_playwright() as p:
+        b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); s = b.new_page(viewport={'width': 1366, 'height': 768})
+        s.goto('file://' + sys.argv[1]); s.evaluate('localStorage.clear()'); s.reload(); s.click('#k-nachat')
+        r = s.evaluate(SCHET); bed = [x for x in r if x[0] != x[1]]; v = vidno(s); b.close()
+    print('рисунков', len(r), '| стрелок', sum(x[0] for x in r), '| без наконечника', len(bed), '| наконечники видны:', 'да' if v else 'НЕТ')
+    sys.exit(1 if bed or not v else 0)
