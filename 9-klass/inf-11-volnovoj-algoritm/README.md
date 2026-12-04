@@ -2,7 +2,7 @@
 
 - **Курс:** Информатика, 9 класс; серия «Графы и деревья» — урок 2 из 4 (+5 — контрольная), задание ii-komanda `komanda/zadaniya/049-grafy-derevya-9-seriya.md`
 - **Строка плана:** № 11 — [plan/na-dele/inf-9.md](../../plan/na-dele/inf-9.md) (учитель 05.12: «№ 11 → inf-11-volnovoj-algoritm»)
-- **Флаг:** ✏️ на приёмке
+- **Флаг:** ✅ готово — принято учителем 05.12 00:31 («Принимаю, идем дальше»; «Публикуем»)
 - **Источник:** ii-komanda `komanda/chernoviki/teacher-workpad/9-grafy-derevya/` — `razbory.md` («Экран 2», «Задачи экрана 2»), `volna.json`, `zadachi2.json`, `volna.py`. Тексты — `tekst.js` (без пересказа), данные и ответы — `dannye.js` (собирает `urok2_dannye.py`, руками не править).
 
 ## Что есть
