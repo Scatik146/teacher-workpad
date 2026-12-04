@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Пути в сети — лист учителя с ответами</title>
+<style>
+@page{size:A4 portrait;margin:12mm}
+body{font:12pt/1.4 "Segoe UI",Arial,sans-serif;margin:0 auto;max-width:186mm}
+h1{font-size:16pt;margin:0 0 2mm}
+h2{font-size:13pt;margin:4mm 0 1mm}
+table{border-collapse:collapse;margin:2mm 0}
+td,th{border:1px solid #888;padding:1.5mm 4mm;text-align:center}
+svg{width:100%;height:auto;display:block}
+.podpis{font-size:10.5pt;margin:1mm 0}
+.zadacha{break-inside:avoid}
+.pechat{position:fixed;top:8px;right:8px}
+@media print{.pechat{display:none}}
+</style>
+</head>
+<body>
+<button class="pechat" type="button" onclick="print()">Печать</button>
+<h1>Пути в сети — ответы (лист учителя)</h1>
+<p class="podpis">Ответы — из zadachi1.json черновика (сверены с перебором); рисунки — числа обычного счёта у каждого города.</p>
+<table id="tablica"></table>
+<div id="risunki"></div>
+<script src="../../lib/grafy-seti/grafy-seti.js"></script>
+<script src="dannye.js"></script>
+<script>
+(function () {
+  'use strict';
+  var D = window.DANNYE_URKA, G = window.GrafySeti;
+  function el(id) { return document.getElementById(id); }
+  function yachejka(tr, teg, tekst) { var e = document.createElement(teg); e.textContent = tekst; tr.appendChild(e); }
+  function konec(z) { var sh = G.shagiPutej(z, { vid: 'vse' }); return sh[sh.length - 1].sost; }
+  var t = el('tablica'), sh = document.createElement('tr');
+  ['', 'Исток → сток', 'Все пути', 'Без города', 'Через город'].forEach(function (x) { yachejka(sh, 'th', x); }); t.appendChild(sh);
+  [['Пример', D.primer]].concat(D.zadachi.map(function (z, i) { return ['Задача ' + (i + 1), z]; })).forEach(function (p) {
+    var z = p[1], o = z.otvety, tr = document.createElement('tr');
+    [p[0], z.uzly[0] + ' → ' + z.uzly.slice(-1), o.vse, o.bez[0] + ': ' + o.bez[1], o.cherez[0] + ': ' + o.cherez[1]].forEach(function (x) { yachejka(tr, 'td', String(x)); });
+    t.appendChild(tr);
+  });
+  D.zadachi.forEach(function (z, i) {
+    var d = document.createElement('div'); d.className = 'zadacha';
+    d.innerHTML = '<h2>Задача ' + (i + 1) + ' — обычный счёт, ответ ' + z.otvety.vse + '</h2>' + G.svg(z, konec(z));
+    el('risunki').appendChild(d);
+  });
+})();
+</script>
+</body>
+</html>

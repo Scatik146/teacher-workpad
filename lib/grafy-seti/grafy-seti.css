@@ -1,0 +1,23 @@
+/* Графы и сети — вид общего модуля (lib/grafy-seti) */
+.gs{position:relative}
+.gs-panel{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.gs-panel button,.gs-shag,.gs-nazad,.gs-snachala,.gs-proverit{font:inherit;cursor:pointer;border:1px solid #b9c6d6;background:#f4f7fb;border-radius:8px;padding:6px 12px}
+.gs-panel button.gs-vybran{background:#1f5fbf;border-color:#1f5fbf;color:#fff}
+.gs-panel .gs-steret{margin-left:auto}
+.gs-shag{background:#2e9a6b;border-color:#2e9a6b;color:#fff;font-weight:bold}
+button:disabled{opacity:.45;cursor:default}
+.gs-risunok{position:relative}
+.gs-risunok svg{width:100%;height:auto;max-height:62vh;display:block;user-select:none}
+.gs-risunok [data-u],.gs-risunok .gs-udar{cursor:pointer}
+.gs-vvod{position:absolute;width:56px;font:bold 16px sans-serif;text-align:center;border:2px solid #1f5fbf;border-radius:6px}
+.gs-trvvod{display:inline-flex;align-items:center;gap:6px;margin-left:10px}
+.gs-trvvod input{font:bold 18px sans-serif;width:5em;text-align:center}
+.gs-trtekst{min-height:2.6em;margin:6px 0;padding:6px 10px;border-radius:8px;background:#f4f7fb}
+.gs-trtekst.gs-da{background:#e3f5ea}
+.gs-trtekst.gs-net{background:#fdecea}
+.gs-kalk{display:inline-block;padding:8px;border:1px solid #c9d2de;border-radius:10px;background:#fafbfd}
+.gs-kekran{display:block;width:100%;box-sizing:border-box;font:20px monospace;text-align:right;margin-bottom:6px;padding:4px 6px}
+.gs-kklav{display:grid;grid-template-columns:repeat(4,44px);gap:4px}
+.gs-kklav button{font:18px sans-serif;height:40px;cursor:pointer;border:1px solid #c9d2de;border-radius:6px;background:#fff}
+.gs-kklav .gs-kravno{background:#1f5fbf;color:#fff}
+@media print{.gs-panel,.gs-shag,.gs-nazad,.gs-snachala,.gs-kalk{display:none}}

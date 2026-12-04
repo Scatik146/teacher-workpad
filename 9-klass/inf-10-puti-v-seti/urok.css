@@ -1,0 +1,28 @@
+/* Урок «Пути в сети» — вид экранов (сеть, тренажёр, калькулятор — lib/grafy-seti/grafy-seti.css) */
+body{margin:0;font:17px/1.45 "Segoe UI",Arial,sans-serif;color:#1d2738;background:#fbfcfe}
+.shapka{display:flex;justify-content:space-between;align-items:center;padding:6px 18px;background:#2e9a6b;color:#fff}
+.shapka h1{margin:0;font-size:20px}
+.ekran{padding:10px 18px 70px;max-width:1340px;margin:0 auto}
+.centr{max-width:760px;margin:8vh auto;text-align:center}
+button{font:inherit;cursor:pointer;border:1px solid #b9c6d6;background:#f4f7fb;border-radius:8px;padding:6px 14px}
+button.glav{background:#1f5fbf;border-color:#1f5fbf;color:#fff;font-weight:bold}
+.dva{display:grid;grid-template-columns:minmax(320px,1fr) 1.3fr;gap:20px;align-items:start}
+.ris svg{width:100%;height:auto}
+.zvezda{color:#6b5b00;background:#fff8d6;padding:6px 10px;border-radius:8px}
+.vkladki{display:flex;gap:6px;margin:6px 0}
+.vkladki button.vybrana{background:#2e9a6b;border-color:#2e9a6b;color:#fff}
+.knopki-shagov{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0}
+.zad{display:grid;grid-template-columns:1fr 300px;gap:18px;align-items:start}
+.zad h2{margin:4px 0;font-size:20px}
+.podskazka{margin:2px 0;color:#475569;font-size:15px}
+.prav h3{margin:6px 0 4px;font-size:16px}
+.voprosy{padding-left:20px;margin:0}
+.vopros{margin-bottom:10px}
+.vvod{display:flex;gap:6px;align-items:center;margin-top:3px}
+.vvod input{width:5em;font:bold 17px sans-serif;text-align:center}
+.znak.da,td.da{color:#1e7a46;font-weight:bold}
+.znak.net,td.net{color:#b3261e;font-weight:bold}
+#itog-tablica{margin:10px auto;border-collapse:collapse}
+#itog-tablica td,#itog-tablica th{border:1px solid #c9d2de;padding:6px 14px}
+.niz{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;padding:8px 18px;background:#eef2f7;border-top:1px solid #d5dde8}
+#drakon-shema{max-width:900px}
