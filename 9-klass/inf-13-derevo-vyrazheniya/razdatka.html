@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Дерево выражения — раздатка (A4)</title>
+<link rel="stylesheet" href="../../lib/grafy-seti/grafy-seti.css">
+<style>
+@page{size:A4 portrait;margin:12mm}
+body{font:12pt/1.4 "Segoe UI",Arial,sans-serif;color:#000;margin:0 auto;max-width:186mm}
+h1{font-size:17pt;margin:0 0 2mm}
+h2{font-size:14pt;margin:4mm 0 2mm}
+h3{font-size:12pt;margin:0 0 1.5mm}
+p{margin:1mm 0}
+ol,ul{margin:1mm 0;padding-left:6mm}
+.list{page-break-after:always;break-after:page}
+.list:last-child{page-break-after:auto;break-after:auto}
+svg{display:block;max-width:100%;height:auto}
+.zapis svg{width:100%}
+.derevo svg{max-height:75mm;width:auto;margin:0 auto}
+.podpis{font-size:10.5pt;margin:0 0 1mm}
+.mono{font-family:monospace;font-size:11pt}
+.stakany{display:grid;grid-template-columns:repeat(9,1fr);gap:1mm 2mm}
+.stakany svg{width:100%}
+.stakany div{text-align:center;font-size:9pt}
+.zadacha{border:1px solid #999;border-radius:3mm;padding:2mm 3mm;margin-bottom:4mm;break-inside:avoid}
+.zadacha .zapis svg{width:auto;max-height:32mm;max-width:100%}
+.mesto{height:150mm;border:1px dashed #aaa;border-radius:2mm;margin:2mm 0;color:#888;font-size:10pt;padding:1mm 2mm}
+.zadacha ol{margin:1.5mm 0 0}
+.zadacha li{margin:2mm 0}
+.linija{display:inline-block;min-width:22mm;border-bottom:1px solid #000;margin-left:3mm}
+.dlinnaya{min-width:120mm}
+.formula-derevo svg{width:100%}
+.pechat{position:fixed;top:8px;right:8px}
+@media print{.pechat{display:none}}
+</style>
+</head>
+<body>
+<button class="pechat" type="button" onclick="print()">Печать</button>
+
+<div class="list">
+  <h1 id="nazvanie"></h1>
+  <p class="podpis" id="podzagolovok"></p>
+  <p>Имя: <span class="linija" style="min-width:70mm"></span> Класс: <span class="linija"></span></p>
+  <h2>Разбор</h2>
+  <div id="razbor"></div>
+  <h2 id="primer-zag"></h2>
+  <div class="zapis" id="primer-zapis"></div>
+  <div class="derevo" id="primer-derevo"></div>
+  <div class="mono" id="primer-zapisi"></div>
+</div>
+
+<div class="list">
+  <h2>Польская запись и стек</h2>
+  <div id="stek-tekst"></div>
+  <p class="mono" id="stek-polsk"></p>
+  <div class="stakany" id="stakany"></div>
+</div>
+
+<div class="list">
+  <h2>Инструкция по шагам (ДРАКОН-схема)</h2>
+  <div id="shema"></div>
+</div>
+
+<div class="list" id="list-z1"><h2>Задачи</h2></div>
+<div class="list" id="list-z2"></div>
+<div class="list" id="list-z3"></div>
+<div class="list" id="list-z4"></div>
+
+<div class="list">
+  <h2 id="esli-zag"></h2>
+  <p class="mono" id="esli-formula"></p>
+  <p class="podpis" id="esli-podpis"></p>
+  <div class="formula-derevo" id="esli-derevo"></div>
+  <ol id="esli-shagi"></ol>
+  <p id="esli-chitat"></p>
+  <h3 id="esli-drakon-zag"></h3>
+  <p class="podpis" id="esli-svyaz"></p>
+  <div id="esli-shema"></div>
+</div>
+
+<script src="../../lib/drakonwidget/drakonwidget.js"></script>
+<script src="../../lib/drakon-shema/drakon-shema.js"></script>
+<script src="../../lib/grafy-seti/grafy-seti.js"></script>
+<script src="../../lib/grafy-seti/derevo-vyrazheniya.js"></script>
+<script src="dannye.js"></script>
+<script src="tekst.js"></script>
+<script>
+(function () {
+  'use strict';
+  var D = window.DANNYE_URKA, T = window.TEKST_URKA, G = window.GrafySeti;
+  function el(id) { return document.getElementById(id); }
+  function dobavit(roditel, teg, tekst, klass) { var e = document.createElement(teg); if (klass) e.className = klass; e.textContent = tekst; roditel.appendChild(e); return e; }
+  function zhirno(roditel, p) { var a = dobavit(roditel, 'p', ''); if (p[0]) dobavit(a, 'b', p[0] + ' '); a.appendChild(document.createTextNode(p[1])); }
+  function vse(z) { var s = G.shagiSkobok(z); return Object.assign(s[s.length - 1].sost, { karta: G.polnayaKarta(z), svet: [] }); }
+  function zapisi(roditel, z) {
+    [['Польская', z.polsk], ['Функциональная', z.funkc], ['LCR', G.lcrUzla(z.derevo)], ['Значение', z.otvet]].forEach(function (p) {
+      var a = dobavit(roditel, 'p', ''); dobavit(a, 'b', p[0] + ': '); a.appendChild(document.createTextNode(String(p[1]))); });
+  }
+  function stakany() {
+    D.primer.stek.forEach(function (s, i) {
+      var b = dobavit(el('stakany'), 'div', '');
+      b.insertAdjacentHTML('beforeend', G.svgStakana(s.stek, G.glubinaSteka(D.primer)));
+      dobavit(b, 'div', (i + 1) + ') ' + s.tok);
+    });
+  }
+  function zadacha(roditel, z, n) {
+    var b = dobavit(roditel, 'div', '', 'zadacha'), ol;
+    dobavit(b, 'h3', 'Задача ' + n + '. Пронумеруй скобки и действия, построй дерево, запиши выражение тремя способами и найди значение.');
+    dobavit(b, 'div', '', 'zapis').innerHTML = G.svgZapisi(z, G.pustoeDereva());
+    dobavit(b, 'div', 'Дерево:', 'mesto');
+    ol = dobavit(b, 'ol', '');
+    [['Польская:', 'dlinnaya'], ['Функциональная:', 'dlinnaya'], ['Значение:', '']].forEach(function (p) {
+      var li = dobavit(ol, 'li', p[0]); dobavit(li, 'span', '', 'linija ' + p[1]); });
+  }
+  el('nazvanie').textContent = T.nazvanie; el('podzagolovok').textContent = T.podzagolovok;
+  T.obyasnenie.forEach(function (p) { zhirno(el('razbor'), p); });
+  el('primer-zag').textContent = T.primer;
+  el('primer-zapis').innerHTML = G.svgZapisi(D.primer, vse(D.primer));
+  el('primer-derevo').innerHTML = G.svgDereva(D.primer, vse(D.primer));
+  zapisi(el('primer-zapisi'), D.primer);
+  T.stek.forEach(function (p) { zhirno(el('stek-tekst'), p); });
+  el('stek-polsk').textContent = 'Пример: ' + D.primer.polsk;
+  stakany();
+  DrakonShema.pokazat(el('shema'), T.shema);
+  D.zadachi.forEach(function (z, i) { zadacha(el('list-z' + (i + 1)), z, i + 1); });
+  el('esli-zag').textContent = T.esli.zagolovok;
+  el('esli-formula').textContent = Object.keys(D.tablica.yachejki).map(function (k) { return k + ' = ' + D.tablica.yachejki[k]; }).join(', ') + '; в E2: ' + D.tablica.formula;
+  el('esli-podpis').textContent = T.esli.derevo;
+  el('esli-derevo').innerHTML = G.svgFormuly(D.tablica.derevo);
+  D.tablica.shagi.forEach(function (s) { dobavit(el('esli-shagi'), 'li', s.replace(/>=/g, '≥')); });
+  el('esli-chitat').textContent = 'В ячейке — «' + D.tablica.otvet + '». ' + T.esli.chitat;
+  el('esli-drakon-zag').textContent = T.esliDrakon.zagolovok; el('esli-svyaz').textContent = T.esliDrakon.svyaz;
+  DrakonShema.pokazat(el('esli-shema'), T.esliDrakon.shema);
+})();
+</script>
+</body>
+</html>

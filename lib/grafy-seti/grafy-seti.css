@@ -39,3 +39,17 @@ button:disabled{opacity:.45;cursor:default}
 .gs-matr td{color:#a40}
 .gs-besk{font-weight:bold}
 @media print{.gs-panel,.gs-shag,.gs-nazad,.gs-snachala,.gs-kalk{display:none}}
+/* Дерево выражения (урок 4): запись «как на доске», дерево, строки записей, стакан-стек */
+.gs-dv-zapis svg,.gs-dv-derevo svg{display:block;width:auto;max-width:100%;height:auto;user-select:none}
+.gs-dv-zapis svg{max-height:92px}
+.gs-dv-derevo svg{max-height:min(330px,calc(100vh - 480px))}
+.gs-zapis text,.gs-derevo text{pointer-events:none}
+.gs-zapis .gs-tok,.gs-derevo .gs-uz{cursor:pointer}
+.gs-dv-str{font:15px/1.4 monospace;margin:1px 0;word-break:break-word}
+.gs-dv-vvod{width:4em;font:bold 16px sans-serif;text-align:center}
+.gs-st{display:flex;flex-direction:column;gap:6px}
+.gs-st-str{font:bold 20px monospace;letter-spacing:.5px}
+.gs-st-str .gs-st-tek{background:#ffe08a;border-radius:4px;padding:0 3px}
+.gs-st-str .gs-st-bylo{color:#9aa8ba}
+.gs-st-ris svg{height:min(300px,calc(100vh - 380px));width:auto;display:block}
+.gs-formula svg{display:block;width:100%;height:auto;max-height:calc(100vh - 470px)}

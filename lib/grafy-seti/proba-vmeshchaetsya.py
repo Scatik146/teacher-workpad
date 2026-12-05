@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 
 OKNA = [(1366, 768), (1280, 720)]
 SHIRINA_A4, VYSOTA_A4 = 703, 1031   # 186 × 273 мм при 96 точках на дюйм (поля 12 мм)
-RISUNKI = '.gs-risunok svg, .gs-dk svg, .gs-dt, .gs-matr, .ris svg'
+RISUNKI = '.gs-risunok svg, .gs-dk svg, .gs-dt, .gs-matr, .ris svg, .gs-dv svg, .gs-st svg, .gs-dv-str'   # урок 4: запись, дерево, строки записей, стакан
 
 # VYLEZLO: рисунки видимого экрана, которые ниже нижней панели или правее окна
 VYLEZLO = """(sel) => { const niz = document.querySelector('.niz').getBoundingClientRect().top, w = innerWidth;

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Дерево выражения — лист учителя с ответами</title>
+<link rel="stylesheet" href="../../lib/grafy-seti/grafy-seti.css">
+<style>
+@page{size:A4 portrait;margin:12mm}
+body{font:12pt/1.4 "Segoe UI",Arial,sans-serif;margin:0 auto;max-width:186mm}
+h1{font-size:16pt;margin:0 0 2mm}
+h2{font-size:13pt;margin:4mm 0 1mm}
+.otvety{border-collapse:collapse;margin:2mm 0;font-size:10pt}
+.otvety td,.otvety th{border:1px solid #888;padding:1.2mm 2mm;text-align:left}
+.otvety td:nth-child(2){text-align:center;font-weight:bold}
+.podpis{font-size:10.5pt;margin:1mm 0}
+.vyr{break-inside:avoid}
+svg{display:block;max-width:100%;height:auto}
+.zapis svg{width:auto;max-height:30mm;max-width:100%}
+.derevo svg{max-height:62mm;width:auto;margin:0 auto}
+.pechat{position:fixed;top:8px;right:8px}
+@media print{.pechat{display:none}}
+</style>
+</head>
+<body>
+<button class="pechat" type="button" onclick="print()">Печать</button>
+<h1>Дерево выражения — ответы (лист учителя)</h1>
+<p class="podpis">Выражения и ответы — razbory.md («Экран 4»; задачи одобрены 04.12 22:35). Номера скобок, порядок действий, дерево и записи построены программой (derevo.py черновика; значение посчитано трижды: по дереву, по польской записи и обычным счётом).</p>
+<table class="otvety" id="tablica"></table>
+<div id="vyrazheniya"></div>
+<script src="../../lib/grafy-seti/grafy-seti.js"></script>
+<script src="../../lib/grafy-seti/derevo-vyrazheniya.js"></script>
+<script src="dannye.js"></script>
+<script src="tekst.js"></script>
+<script>
+(function () {
+  'use strict';
+  var D = window.DANNYE_URKA, G = window.GrafySeti;
+  function el(id) { return document.getElementById(id); }
+  function dobavit(roditel, teg, tekst, klass) { var e = document.createElement(teg); if (klass) e.className = klass; e.textContent = tekst; roditel.appendChild(e); return e; }
+  function vse(z) { var s = G.shagiSkobok(z); return Object.assign(s[s.length - 1].sost, { karta: G.polnayaKarta(z), svet: [] }); }
+  var spisok = [['Пример', D.primer]].concat(D.zadachi.map(function (z, i) { return ['Задача ' + (i + 1), z]; }));
+  var t = el('tablica'), sh = dobavit(t, 'tr', '');
+  ['', 'Значение', 'Польская', 'Функциональная'].forEach(function (x) { dobavit(sh, 'th', x); });
+  spisok.forEach(function (p) {
+    var tr = dobavit(t, 'tr', '');
+    [p[0], p[1].otvet, p[1].polsk, p[1].funkc].forEach(function (x) { dobavit(tr, 'td', String(x)); });
+  });
+  spisok.forEach(function (p) {
+    var b = dobavit(el('vyrazheniya'), 'div', '', 'vyr');
+    dobavit(b, 'h2', p[0] + ': ' + p[1].zapis + ' = ' + p[1].otvet);
+    dobavit(b, 'div', '', 'zapis').innerHTML = G.svgZapisi(p[1], vse(p[1]));
+    dobavit(b, 'div', '', 'derevo').innerHTML = G.svgDereva(p[1], vse(p[1]));
+  });
+})();
+</script>
+</body>
+</html>

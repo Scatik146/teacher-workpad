@@ -24,6 +24,13 @@
 | `shagiDejkstry(g, vopros)`, `otvetDejkstry(g, vopros)` | способ учителя (razbory.md, Экран 3) для `{vid:'vse'|'bez'|'cherez', x}`: строка и обводка минимума — отдельные шаги; ДРАКОН-лист `drakon-list-dejkstra.md` |
 | `pokazatDejkstru(el, g, {ris, instrumenty, klyuch, strok})` | схема или таблица цен и таблица Дейкстры на экране; инструменты: число, кружок, зачеркнуть столбец, ластик, «∞» |
 | `trenazherDejkstry(knopki, tekst, g, vopros, v)` | тренажёр: ребёнок пишет каждую клетку и обводит минимум, программа объясняет ошибку; «Шаг» — за него |
+| **`derevo-vyrazheniya.js`** (урок 4; подключать после `grafy-seti.js`) | дерево выражения по полной скобочной записи; ДРАКОН-лист `drakon-list-derevo.md` |
+| `svgZapisi(z, s)` | запись «как на доске»: меньше номер — крупнее скобка, номер в нижнем индексе (+N, −N), номер действия в кружке; щелчок — `data-t` |
+| `svgDereva(z, s)`, `svgFormuly(f)`, `polnayaKarta(z)` | дерево выражения по карте `{путь: токен}` (пустое место — пунктиром; щелчок — `data-p`); дерево формулы таблицы (у функции веток столько, сколько данных) |
+| `shagiSkobok(z)`, `shagiDereva(z)`, `shagiZapisej(z)`, `shagiSteka(z)` | шаги для `shagovik`: номера скобок и действий; дерево сверху вниз; польская, функциональная, LCR; стакан по польской записи |
+| `pokazatDerevo(el, z, {instrumenty, klyuch})`, `pokazatStek(el, z)` | запись, дерево и строки записей на экране; инструменты: номер скобки, номер действия, «В дерево», ластик; стакан с пружинкой |
+| `trenazherDereva(knopki, tekst, z, v)` | тренажёр: ученик нумерует скобки и действия, ставит узлы дерева, обходит дерево для польской и функциональной; ошибка — объяснение; «Шаг» — за него |
+| `ravnyZapisi(otvet, nado)`, `normZapis` | сравнение записей ученика: пробелы и вид знаков (* / - , и × : − ;) не важны |
 | `imyaVershiny`, `imena`, `sosediVolny`, `slovoShag` | имена (буквы графа, шахматные комнаты), соседи по рёбрам, «шаг/шага/шагов» |
 
 Сеть: `{uzly:'АБВ…', dugi:['АБ', …], xy:{А:[колонка, строка]}}`; исток — первая буква, сток — последняя.
@@ -31,4 +38,4 @@
 
 Проверка: `node lib/grafy-seti/test.cjs [dannye.js урока …] --svg /tmp/gs-svg`, затем `python3 -I lib/grafy-seti/nalozheniya.py /tmp/gs-svg/*.svg` (копия проверки из черновика серии). ДРАКОН-лист главного слова — `drakon-list.md`. Наконечники стрелок в приложении — `proba-strelki.py` (у каждой стрелки свой наконечник в своём рисунке: общие из скрытого экрана Chrome не рисует, учитель 04.12 23:26 «Нет стрелок!»).
 
-Урок 2 (волна) — добавлен (`9-klass/inf-11-volnovoj-algoritm`). Урок 3 (Дейкстра) — добавлен (`9-klass/inf-12-dejkstra`); граф Дейкстры: `{uzly, xy, ves:{'АБ':6}, napravlen, start, cel, vid:'shema'|'tablica'|'oba'}`. Вмещается ли урок (1366×768, 1280×720, A4) — `proba-vmeshchaetsya.py <папка урока>`. Урок 4: свой алгоритм (дерево) добавлять сюда же словами `shagi…` и `trenazher…`; рисунок, отметки, шаговик и калькулятор — готовые. `proba-strelki.py` рёбра без направления (`gs-nenapr`) не считает: где стрелок нет, пишет «стрелок нет».
+Урок 2 (волна) — добавлен (`9-klass/inf-11-volnovoj-algoritm`). Урок 3 (Дейкстра) — добавлен (`9-klass/inf-12-dejkstra`); граф Дейкстры: `{uzly, xy, ves:{'АБ':6}, napravlen, start, cel, vid:'shema'|'tablica'|'oba'}`. Вмещается ли урок (1366×768, 1280×720, A4) — `proba-vmeshchaetsya.py <папка урока>`. Урок 4 (дерево выражения) — добавлен (`9-klass/inf-13-derevo-vyrazheniya`), слова — в `derevo-vyrazheniya.js`; выражение: `{tokeny, nomera, poryadok, derevo:{z, t, d, v}, polsk, funkc, zapis, otvet, stek}` (собирает `urok4_dannye.py` черновика). `proba-strelki.py` рёбра без направления (`gs-nenapr`) не считает: где стрелок нет, пишет «стрелок нет».
