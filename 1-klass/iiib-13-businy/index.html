@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ночная нить — урок «Бусины»</title>
+<link rel="stylesheet" href="../../lib/slova/govorun.css">
+<link rel="stylesheet" href="igra.css">
+</head>
+<body>
+
+<header class="shapka">
+  <h1 id="zagolovok">Ночная нить</h1>
+  <div class="shkala" id="shkala" aria-label="Задания экрана"></div>
+</header>
+
+<main id="ekran-zastavka" class="ekran ekran--zastavka">
+  <svg class="zastavka-nit" viewBox="0 0 600 260" aria-hidden="true">
+    <path class="nit-porvana" d="M20 60 Q150 140 270 110"/>
+    <path class="nit-porvana" d="M330 150 Q450 120 580 200"/>
+    <circle class="z-busina z1" cx="90" cy="92" r="20"/><rect class="z-busina z2" x="170" y="100" width="34" height="34" rx="6"/>
+    <polygon class="z-busina z3" points="300,170 322,206 278,206"/><circle class="z-busina z4" cx="380" cy="225" r="18"/>
+    <rect class="z-busina z5" x="430" y="120" width="32" height="32" rx="6"/><circle class="z-busina z6" cx="520" cy="170" r="20"/>
+    <polygon class="z-busina z7" points="230,200 250,232 210,232"/>
+  </svg>
+  <div class="zastavka-tekst">
+    <p class="zastavka-nazvanie">Ночная нить</p>
+    <button class="knopka knopka--bolshaya" id="knopka-poehali" type="button">Поехали!</button>
+    <button class="knopka knopka--tihaya" id="knopka-zanovo" type="button">Новая смена / начать заново</button>
+  </div>
+</main>
+
+<main id="ekran-igra" class="ekran ekran--igra" hidden>
+  <svg id="pole" class="pole" viewBox="0 0 1000 520" aria-label="Поле с бусинами">
+    <g id="sloj-pole"></g><g id="sloj-nit"></g><g id="sloj-verh"></g>
+  </svg>
+  <aside class="panel">
+    <section class="hranilishche" aria-label="Хранилище">
+      <p class="panel-zagolovok">Хранилище</p>
+      <div class="lampy" id="lampy"></div>
+      <p class="zvezdy" id="zvezdy"></p>
+    </section>
+    <div class="zolotaya" id="zolotaya" hidden>
+      <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="zolotaya-busina" cx="50" cy="50" r="34"/><circle class="busina-dyrka" cx="50" cy="50" r="6"/></svg>
+      <p class="zolotaya-klavishi"><kbd>Ctrl</kbd> + <kbd>И</kbd></p>
+    </div>
+    <section class="legenda" id="legenda" hidden aria-label="Цвета и слова">
+      <ul class="legenda-spisok" id="legenda-spisok"></ul>
+    </section>
+  </aside>
+  <div class="otdyh" id="otdyh" hidden>
+    <p class="otdyh-tekst">Глаза отдыхают: посмотри вдаль</p>
+    <div class="ogonki" id="ogonki"></div>
+    <button class="knopka knopka--bolshaya" id="knopka-dalshe" type="button" hidden>Дальше</button>
+  </div>
+</main>
+
+<main id="ekran-final" class="ekran ekran--final" hidden>
+  <svg class="final-nit" viewBox="0 0 600 120" aria-hidden="true">
+    <path class="nit-celaya" d="M20 40 Q300 130 580 40"/>
+    <circle class="z-busina z1" cx="90" cy="62" r="20"/><rect class="z-busina z2" x="160" y="68" width="34" height="34" rx="6"/>
+    <polygon class="z-busina z3" points="250,68 272,104 228,104"/><circle class="z-busina z4" cx="320" cy="86" r="20"/>
+    <rect class="z-busina z5" x="378" y="66" width="34" height="34" rx="6"/><polygon class="z-busina z6" points="470,56 492,92 448,92"/>
+    <circle class="z-busina z7" cx="530" cy="56" r="20"/>
+  </svg>
+  <p class="zastavka-nazvanie">Нить связана!</p>
+  <p class="final-fakt" id="final-fakt"></p>
+  <p class="final-zvezdy" id="final-zvezdy"></p>
+  <button class="knopka knopka--bolshaya" id="knopka-master" type="button">★ Задания мастера</button>
+</main>
+
+<footer class="govorun">
+  <svg class="govorun-ptica" viewBox="0 0 100 100" aria-hidden="true">
+    <circle class="ptica-krug" cx="50" cy="50" r="47"/>
+    <ellipse class="ptica-telo" cx="46" cy="62" rx="22" ry="24"/>
+    <circle class="ptica-telo" cx="52" cy="34" r="17"/>
+    <ellipse class="ptica-krylo" cx="38" cy="64" rx="11" ry="16"/>
+    <path class="ptica-klyuv" d="M66 30 L82 37 L66 44 Z"/>
+    <circle class="ptica-glaz" cx="57" cy="30" r="6"/><circle class="ptica-zrachok" cx="59" cy="30" r="3"/>
+  </svg>
+  <p class="govorun-tekst" id="govorun-tekst"></p>
+  <button class="govorun-povtor" id="govorun-povtor" type="button" title="Повторить">🔊</button>
+</footer>
+
+<script src="../../lib/menu-ekranov/menu-ekranov.js"></script>
+<script src="../../lib/slova/slova.js"></script>
+<script src="../../lib/slova/govorun.js"></script>
+<script src="tekst.js?v=202612061930"></script>
+<script src="busy.js?v=202612061930"></script>
+<script src="kakaya.js?v=202612061930"></script>
+<script src="ryad.js?v=202612061930"></script>
+<script src="lovushka.js?v=202612061930"></script>
+<script src="igra.js?v=202612061930"></script>
+</body>
+</html>
