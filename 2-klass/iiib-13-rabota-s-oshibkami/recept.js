@@ -271,11 +271,11 @@ function vybratOtvet(otvet) {
   return t;
 }
 
-// otvetit: персонаж отвечает: Печкин — на панели, остальные — в ленте
+// otvetit: персонаж отвечает в ленте; Печкин — ещё и на панели
 function otvetit(id, kto, otvet) {
   var t = vybratOtvet(otvet);
   if (kto === 'pechkin') { skazat(t); }
-  if (kto !== 'pechkin') { setTimeout(function () { vLentu(id, kto, t, true); sohranit(); }, 400); }
+  setTimeout(function () { vLentu(id, kto, t, true); sohranit(); }, 400);
   return t;
 }
 
