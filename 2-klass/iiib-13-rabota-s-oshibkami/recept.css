@@ -1,0 +1,119 @@
+/* Рецепт рассеянного — оформление по образцу урока 11 (ostrov.css). Цвета и размеры — переменными. */
+@font-face { font-family: "Nunito"; src: url("../../lib/fonts/nunito/Nunito-VariableFont_wght.ttf"); font-weight: 200 1000; font-display: swap; }
+
+:root {
+  --fon: #fbf3e6;
+  --panel: #1f6f8b;
+  --list: #ffffff;
+  --tekst: #1d2738;
+  --tihij: #5b6678;
+  --akcent: #f2a541;
+  --zelenyj: #2e9a6b;
+  --zelenyj-fon: #e3f6ec;
+  --zheltyj-fon: #fff3d1;
+  --krasnyj-fon: #fdecec;
+  --rasseyannyj: #d9822b;
+  --shef: #2e9a6b;
+  --pechkin: #1f6f8b;
+  --ya: #6a4fb3;
+  --radius: 14px;
+  --shrift: "Nunito", "Segoe UI", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fon); color: var(--tekst); font: 20px/1.35 var(--shrift); min-height: 100vh; }
+h2, h3 { margin: 0 0 10px; color: var(--panel); }
+h3 { font-size: 18px; }
+button { font: inherit; cursor: pointer; }
+button:disabled { cursor: default; opacity: .45; }
+[hidden] { display: none !important; }
+
+/* Панель Печкина */
+.panel { display: flex; align-items: center; gap: 12px; padding: 8px 16px; background: var(--panel); color: #fff; position: sticky; top: 0; z-index: 5; }
+.p-imya { margin: 0; font-weight: 800; font-size: 15px; }
+.p-rech { flex: 1; margin: 0; background: #fff; color: var(--tekst); border-radius: var(--radius); padding: 6px 14px; min-height: 2.4em; display: flex; align-items: center; }
+.p-schet { margin: 0; font-weight: 800; white-space: nowrap; font-size: 17px; }
+.golos { background: none; border: 2px solid rgba(255, 255, 255, .6); border-radius: 10px; color: #fff; font-size: 22px; padding: 2px 8px; }
+
+/* Значок на панели — конверт с маркой (не рисуем персонажа мультфильма) */
+.pechkin { position: relative; width: 58px; height: 42px; flex: none; }
+.p-konvert { position: absolute; inset: 0; background: #fff8ec; border-radius: 6px; border: 2px solid #f2d3a0; }
+.p-klapan { position: absolute; left: 0; top: 0; border-left: 29px solid transparent; border-right: 29px solid transparent; border-top: 22px solid #f2d3a0; }
+.p-marka { position: absolute; right: 4px; bottom: 4px; width: 12px; height: 14px; background: var(--akcent); border: 2px dotted #fff; }
+
+main { max-width: 1240px; margin: 0 auto; padding: 12px 16px 0; }
+.ekran { background: var(--list); border-radius: var(--radius); padding: 16px 18px; box-shadow: 0 4px 18px rgba(31, 111, 139, .12); }
+
+.glav { background: var(--zelenyj); color: #fff; border: none; border-radius: 12px; padding: 10px 24px; font-weight: 800; margin: 10px 10px 0 0; }
+.glav.malaya { padding: 6px 14px; margin: 0; }
+.tihaya { background: none; border: 1px solid #c9d2de; color: var(--tihij); border-radius: 12px; padding: 8px 16px; margin: 10px 10px 0 0; font-size: 16px; }
+.tihaya.zvezda { border-color: var(--akcent); color: #9a5b12; font-weight: 800; }
+
+/* Конверт до открытия */
+.konvert { text-align: center; padding: 40px 10px; }
+.konvert-znak { display: block; font-size: 110px; line-height: 1; color: var(--rasseyannyj); }
+.konvert-tekst { font-size: 24px; font-weight: 800; }
+
+/* Рабочая часть: редактор слева, чат справа */
+.rabota { display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; }
+.redaktor { display: flex; flex-direction: column; gap: 8px; }
+.stroka { display: flex; align-items: center; gap: 8px; padding: 4px 8px; border-radius: 10px; background: var(--krasnyj-fon); border: 2px solid transparent; }
+.stroka.verno { background: var(--zelenyj-fon); border-color: var(--zelenyj); }
+.stroka.ne-mesto { background: var(--zheltyj-fon); border-color: var(--akcent); }
+.stroka.mig { animation: mig .4s ease-in-out 4 alternate; }
+@keyframes mig { to { border-color: var(--rasseyannyj); background: #ffe0c2; } }
+.nomer { width: 1.4em; text-align: right; font-weight: 800; color: var(--tihij); }
+.stroka-pole { flex: 1; font: 24px/1.3 var(--shrift); padding: 4px 8px; border: 1px solid #c9d2de; border-radius: 8px; background: #fff; }
+.strelki { display: flex; flex-direction: column; gap: 2px; }
+.strelka { font-size: 13px; line-height: 1; padding: 3px 8px; border: 1px solid #c9d2de; border-radius: 6px; background: #f4f6fa; }
+
+/* Ответ рассеянному */
+.otvet-blok { margin-top: 12px; padding: 10px; border: 2px dashed var(--ya); border-radius: var(--radius); }
+.obrazec { margin: 0 0 6px; font-size: 24px; font-weight: 800; color: var(--ya); }
+.otvet-pole { width: 100%; font: 26px/1.3 var(--shrift); padding: 6px 10px; border: 2px solid var(--ya); border-radius: 10px; }
+
+/* Чат */
+.chat { display: flex; flex-direction: column; min-height: 0; }
+.lenta { height: 230px; overflow-y: auto; padding: 8px; border: 1px solid #e1e6ee; border-radius: 10px; background: #fafbfd; font-size: 18px; }
+.soobshchenie { margin: 0 0 6px; padding: 4px 10px; border-left: 5px solid; border-radius: 6px; background: #fff; }
+.soobshchenie .imya { font-weight: 800; }
+.kto-rasseyannyj { border-color: var(--rasseyannyj); } .kto-rasseyannyj .imya { color: var(--rasseyannyj); }
+.kto-shef { border-color: var(--shef); } .kto-shef .imya { color: var(--shef); }
+.kto-pechkin { border-color: var(--pechkin); } .kto-pechkin .imya { color: var(--pechkin); }
+.kto-ya { border-color: var(--ya); background: #f4f0fc; } .kto-ya .imya { color: var(--ya); }
+.bystrye { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.bystraya { font-size: 16px; padding: 4px 10px; border-radius: 16px; border: 2px solid; background: #fff; }
+.bystraya.kto-shef { border-color: var(--shef); }
+.bystraya.kto-pechkin { border-color: var(--pechkin); }
+.svoj { display: flex; gap: 6px; }
+.svoj-pole { flex: 1; font: 18px var(--shrift); padding: 6px 10px; border: 1px solid #c9d2de; border-radius: 10px; }
+
+/* Экранная клавиатура — показывает нажатое */
+.klaviatura { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 0 12px; user-select: none; }
+.ryad { display: flex; gap: 4px; }
+.klavisha { width: 40px; height: 38px; border-radius: 7px; background: #eef2f7; border: 1px solid #c9d2de; box-shadow: 0 2px 0 #c9d2de; display: flex; align-items: center; justify-content: center; font-size: 16px; color: var(--tihij); }
+.klavisha.mercaet { animation: mercaet 1.2s ease-in-out infinite; }
+@keyframes mercaet { 50% { background: #ffe3a8; border-color: var(--akcent); } }
+.klavisha.nazhata { background: var(--akcent); color: #fff; transform: translateY(2px); box-shadow: none; }
+
+/* Слои поверх экрана */
+.sloj { position: fixed; inset: 0; background: rgba(29, 39, 56, .55); display: flex; align-items: center; justify-content: center; z-index: 10; }
+.okoshko { background: var(--list); border-radius: var(--radius); padding: 24px 28px; max-width: 560px; text-align: center; }
+.okoshko.shirokoe { max-width: 760px; text-align: left; }
+.pauza-tekst { font-size: 26px; font-weight: 800; color: var(--panel); }
+.pauza-vremya { font-size: 40px; font-weight: 800; }
+.nabl-vopros { font-size: 24px; font-weight: 800; }
+.nabl-varianty { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.variant { font-size: 20px; padding: 8px 18px; border-radius: 12px; border: 2px solid var(--akcent); background: #fff8ec; }
+.final-tekst { font-size: 26px; font-weight: 800; color: var(--zelenyj); margin-top: 0; }
+.final-ton { font-size: 20px; }
+.bonus-zadanie { margin: 10px 0 4px; font-size: 18px; }
+.bonus-pole { width: 100%; font: 22px var(--shrift); padding: 6px 10px; border: 2px solid #c9d2de; border-radius: 10px; }
+.bonus-pole.verno { border-color: var(--zelenyj); background: var(--zelenyj-fon); }
+
+/* Страница учителя */
+.uchitel main { max-width: 900px; margin: 16px auto; }
+.u-tablica { border-collapse: collapse; width: 100%; font-size: 17px; }
+.u-tablica th, .u-tablica td { border: 1px solid #c9d2de; padding: 4px 8px; text-align: left; vertical-align: top; }
+.u-prilozhenie { background: var(--zelenyj-fon); }
+.uchitel li { margin-bottom: 4px; font-size: 18px; }

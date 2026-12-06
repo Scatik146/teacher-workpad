@@ -118,7 +118,8 @@ const SHAPKA_DANNYE = {
           { id: 'p24', podpis: 'П-24 полиграфия «детская книга»: бумажная заготовка — продукт урока', gde: 'teacher-workpad 2-klass/iiib-12-oformlenie-teksta/otkrytka.html (проведён 30.11: набрали 6/6, оформили 3/6)' },
           { id: 'p25', podpis: 'П-25 тёмная тема: экран как ночная панель, яркие линии, цвет — состояние; киберпанк — неон и моноширинный шрифт', gde: 'teacher-workpad 1-klass/iiib-12-soedinyaem-liniej/igra.css; 9-klass/iiib-11-emulyator-chat-bota/igra.css (оба урока проведены 30.11)' },
           { id: 'p26', podpis: 'П-26 несколько концовок по скрытому счётчику: проходят все, концовка разная, числа группы', gde: 'teacher-workpad 9-klass/iiib-11-emulyator-chat-bota (проведён 30.11)' },
-          { id: 'p27', podpis: 'П-27 ДРАКОН-схема — пульт программы: меняешь блок — программа работает по схеме, проверка запуском', gde: 'teacher-workpad 9-klass/iiib-11-emulyator-chat-bota (проведён 30.11)' }
+          { id: 'p27', podpis: 'П-27 ДРАКОН-схема — пульт программы: меняешь блок — программа работает по схеме, проверка запуском', gde: 'teacher-workpad 9-klass/iiib-11-emulyator-chat-bota (проведён 30.11)' },
+          { id: 'p28', podpis: 'П-28 Чат с игровыми персонажами: кнопки быстрых реплик меняются по шагу + свой вопрос; у каждого персонажа свой цвет и роль', gde: 'teacher-workpad 2-klass/iiib-13-rabota-s-oshibkami (урок 07.12, до проведения — 0)' }
         ] }
     ] },
     { nomer: 8, nazvanie: 'Артефакты (предварительно)', polya: [

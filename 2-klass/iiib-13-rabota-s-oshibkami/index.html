@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Рецепт рассеянного — Работа с ошибками</title>
+<link rel="stylesheet" href="recept.css?v=2026-12-06-1">
+</head>
+<body>
+
+<header class="panel">
+  <div class="pechkin" aria-hidden="true">
+    <span class="p-konvert"></span><span class="p-klapan"></span><span class="p-marka"></span>
+  </div>
+  <p class="p-imya">Печкин</p>
+  <p class="p-rech" id="rech" aria-live="polite"></p>
+  <p class="p-schet" id="schet"></p>
+  <button type="button" class="golos" id="k-golos" aria-pressed="false" title="Говорить вслух">🔇</button>
+</header>
+
+<main id="ekrany">
+  <!-- Экраны писем строит recept.js по TEKST.PISMA: konvert → redaktor + chat -->
+</main>
+
+<div class="klaviatura" id="klaviatura" aria-hidden="true"></div>
+
+<!-- Микропауза между письмами 1 и 2 -->
+<section class="sloj" id="sloj-pauza" hidden>
+  <div class="okoshko">
+    <p class="pauza-tekst" id="pauza-tekst"></p>
+    <p class="pauza-vremya" id="pauza-vremya"></p>
+    <button type="button" class="glav" id="k-pauza-dalshe" hidden></button>
+  </div>
+</section>
+
+<!-- ★ Тайное наблюдение Печкина -->
+<section class="sloj" id="sloj-nablyudenie" hidden>
+  <div class="okoshko">
+    <p class="nabl-vopros" id="nabl-vopros"></p>
+    <div class="nabl-varianty" id="nabl-varianty"></div>
+    <button type="button" class="tihaya" id="k-nabl-zakryt">Закрыть</button>
+  </div>
+</section>
+
+<!-- Финал и полочка для быстрых -->
+<section class="sloj" id="sloj-final" hidden>
+  <div class="okoshko shirokoe">
+    <p class="final-tekst" id="final-tekst"></p>
+    <p class="final-ton" id="final-ton"></p>
+    <h2 id="polochka-zagolovok"></h2>
+    <p class="bonus-zadanie" id="kopir-zadanie"></p>
+    <input type="text" class="bonus-pole" id="kopir-pole" autocomplete="off" spellcheck="false">
+    <p class="bonus-zadanie" id="vyrez-zadanie"></p>
+    <input type="text" class="bonus-pole" id="vyrez-pole" autocomplete="off" spellcheck="false">
+    <button type="button" class="tihaya" id="k-novaya-final"></button>
+  </div>
+</section>
+
+<script src="../../lib/menu-ekranov/menu-ekranov.js"></script>
+<script src="../../lib/slova/slova.js"></script>
+<script src="tekst.js?v=2026-12-06-1"></script>
+<script src="recept.js?v=2026-12-06-1"></script>
+</body>
+</html>
