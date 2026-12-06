@@ -367,13 +367,28 @@ function sterNeTo(id, i, bylo, tip) {
   return huzhe;
 }
 
+// shutkaStroki: шутка Печкина на этот вариант строки или ''
+function shutkaStroki(id, i, tekst) {
+  var najdeno = '';
+  (pismo(id).stroki[S.nomera[id][i]].shutki || []).forEach(function (sh) { if (norm(sh.tekst) === norm(tekst)) { najdeno = sh.otvet; } });
+  return najdeno;
+}
+
+// rechVernoj: строка стала верной — шутка Печкина в чате, иначе «позеленела» или «и так верная»
+function rechVernoj(id, i, tekst) {
+  var shutka = shutkaStroki(id, i, tekst), bezOshibki = pismo(id).stroki[S.nomera[id][i]].oshibka === tekst;
+  if (shutka) { otvetit(id, 'pechkin', shutka); }
+  if (!shutka) { skazat(bezOshibki ? TEKST.PECHKIN.netOshibki : TEKST.PECHKIN.zelenaya); }
+  return shutka;
+}
+
 // vvod: ученик поменял строку i — запомнить, отметить, проверить письмо
 function vvod(id, i, pole, uzel, e) {
   var bylo = S.stroki[id][i];
   S.stroki[id][i] = pole.value;
   var sterNe = sterNeTo(id, i, bylo, e.inputType || '');
   var sost = otmetitStroku(id, i, uzel);
-  if (!sterNe && sost === 'verno') { skazat(pismo(id).stroki[S.nomera[id][i]].oshibka === pole.value ? TEKST.PECHKIN.netOshibki : TEKST.PECHKIN.zelenaya); }
+  if (!sterNe && sost === 'verno') { rechVernoj(id, i, pole.value); }
   if (!sterNe && sost === 'mesto') { skazat(TEKST.PECHKIN.neMesto); }
   return proveritPismo(id);
 }
