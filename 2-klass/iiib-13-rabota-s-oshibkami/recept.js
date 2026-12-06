@@ -8,7 +8,7 @@
          otkryto: { pismo1: true }, stroki: { pismo1: ['…'] }, nomera: { pismo2: [0, 2, 1, …] },
          gotovo: { pismo1: true }, chat: { pismo1: [['shef', '…']] },
          otmen: 0, sterNeTo: 0, otvet: '', otpravleno: false, golos: false,
-         nabl: 0, kopir: false, vyrez: false, pauza: false }
+         podpis: '', otneseno: false, nabl: 0, kopir: false, vyrez: false, teleg: false, pauza: false }
    В памяти страницы (не сохраняется): ISTORIYA — снимки для Ctrl + Z, PROMAHI — промахи набора.
 */
 'use strict';
@@ -68,7 +68,7 @@ function peremeshat(spisok) {
 function novoeSostoyanie() {
   return { ekran: 'pismo1', otkryto: {}, stroki: {}, nomera: {}, gotovo: {}, chat: {},
     otmen: 0, sterNeTo: 0, otvet: '', otpravleno: false, golos: false,
-    nabl: 0, kopir: false, vyrez: false, pauza: false };
+    podpis: '', otneseno: false, nabl: 0, kopir: false, vyrez: false, teleg: false, pauza: false };
 }
 
 // sohranit: сохранить состояние в память браузера
@@ -435,18 +435,26 @@ function proveritPismo(id) {
 // pismoIspravleno: письмо исправлено — благодарность, «Дальше» или ответ рассеянному
 function pismoIspravleno(id) {
   S.gotovo[id] = true;
-  repliki(id, id === 'pismo3' ? [['rasseyannyj', pismo(id).vopros]] : pismo(id).gotovo);
-  skazat(id === 'pismo3' ? TEKST.PECHKIN.vopros : TEKST.PECHKIN.pismoGotovo);
+  if (id === 'pismo3') { repliki(id, [['rasseyannyj', pismo(id).vopros]]); }
+  if (id !== 'pismo3' && id !== 'pismo4') { repliki(id, pismo(id).gotovo); }
+  skazat(rechPosle(id));
   pokazatKonec(id);
   return id;
 }
 
+// rechPosle: что говорит Печкин, когда письмо исправлено
+function rechPosle(id) {
+  var r = { pismo3: TEKST.PECHKIN.vopros, pismo4: TEKST.PECHKIN.podpis };
+  return r[id] || TEKST.PECHKIN.pismoGotovo;
+}
+
 // pokazatKonec: показать то, что открывается после исправления письма
 function pokazatKonec(id) {
-  var gotovo = !!S.gotovo[id];
-  Slova.el('dalshe-' + id).hidden = !gotovo || id === 'pismo3';
+  var gotovo = !!S.gotovo[id], dalshe = gotovo && id !== 'pismo4' && (id !== 'pismo3' || S.otpravleno);
+  Slova.el('dalshe-' + id).hidden = !dalshe;
   if (id === 'pismo2') { Slova.el('nabl-' + id).hidden = !gotovo; }
   if (id === 'pismo3') { Slova.el('otvet-blok').hidden = !gotovo; }
+  if (id === 'pismo4') { Slova.el('podpis-blok').hidden = !gotovo; }
   return gotovo;
 }
 
@@ -485,13 +493,51 @@ function zapretVstavki(pole) {
   return pole;
 }
 
-// otpravit: ответ уходит рассеянному — финал
+// otpravit: ответ уходит рассеянному — дальше конверт
 function otpravit() {
   S.otpravleno = true;
   vLentu('pismo3', 'ya', S.otvet, true);
   repliki('pismo3', TEKST.PISMA[2].gotovo);
-  setTimeout(pokazatFinal, 1400);
+  Slova.el('k-otpravit').hidden = true;
+  skazat(TEKST.PECHKIN.otpravleno);
+  pokazatKonec('pismo3');
   return sohranit();
+}
+
+/* ---------- средний слой: подпись на конверте (экран 4) ---------- */
+
+// podpisVerna: подпись — хотя бы две русские буквы
+function podpisVerna(t) {
+  return /[а-яё].*[а-яё]/i.test(t);
+}
+
+// podpisat: ученик пишет имя — кнопка «Отдать Печкину»
+function podpisat(pole) {
+  var da = podpisVerna(pole.value), k = Slova.el('k-otdat');
+  if (da && k.hidden) { skazat(TEKST.PECHKIN.podpisDa); }
+  S.podpis = pole.value;
+  k.hidden = !da;
+  return sohranit();
+}
+
+// otdat: конверт — Печкину; благодарности и финал
+function otdat() {
+  S.otneseno = true;
+  Slova.el('k-otdat').hidden = true;
+  repliki('pismo4', pismo('pismo4').gotovo);
+  setTimeout(pokazatFinal, 2000);
+  return sohranit();
+}
+
+// blokPodpisi: подпись именем без вставки (только конверт)
+function blokPodpisi() {
+  var b = Slova.sozdat('div', 'otvet-blok', ''), pole = Slova.sozdat('input', 'otvet-pole', '');
+  b.id = 'podpis-blok'; b.hidden = true; pole.id = 'podpis-pole'; pole.autocomplete = 'off'; pole.spellcheck = false;
+  pole.addEventListener('input', function () { podpisat(pole); });
+  zapretVstavki(pole);
+  var k = Slova.knopka(TEKST.UI.otdat, otdat, 'glav'); k.id = 'k-otdat'; k.hidden = true;
+  b.append(Slova.sozdat('p', 'obrazec', pismo('pismo4').podpis), pole, k);
+  return b;
 }
 
 /* ---------- верхний слой: экран письма ---------- */
@@ -549,6 +595,7 @@ function rabota(P) {
   var red = Slova.sozdat('div', 'redaktor', ''); red.id = 'redaktor-' + P.id;
   levo.append(Slova.sozdat('h2', '', P.zagolovok), red);
   if (P.id === 'pismo3') { levo.append(blokOtveta()); }
+  if (P.id === 'pismo4') { levo.append(blokPodpisi()); }
   levo.append(knopkiKonca(P));
   r.append(levo, blokChata(P));
   return r;
@@ -568,7 +615,7 @@ function otkrytPismo(id) {
   nachatStroki(id);
   pokazatPismo(id);
   repliki(id, pismo(id).nachalo);
-  skazat({ pismo1: TEKST.PECHKIN.otkryto, pismo2: TEKST.PECHKIN.pismo2, pismo3: TEKST.PECHKIN.pismo3 }[id]);
+  skazat({ pismo1: TEKST.PECHKIN.otkryto, pismo2: TEKST.PECHKIN.pismo2, pismo3: TEKST.PECHKIN.pismo3, pismo4: TEKST.PECHKIN.pismo4 }[id]);
   return sohranit();
 }
 
@@ -589,6 +636,8 @@ function pokazatEkran(id) {
   Slova.pokazatOdin(idEkranovPisem(), 'e-' + id);
   pokazatPismo(id);
   if (id === 'pismo3') { Slova.el('otvet-pole').value = S.otvet; nabor(Slova.el('otvet-pole')); }
+  if (id === 'pismo3' && S.otpravleno) { Slova.el('k-otpravit').hidden = true; }
+  if (id === 'pismo4') { Slova.el('podpis-pole').value = S.podpis; Slova.el('k-otdat').hidden = S.otneseno || !podpisVerna(S.podpis); }
   schet();
   return sohranit();
 }
@@ -671,6 +720,13 @@ function bonusVyrez(pole) {
   return da;
 }
 
+// bonusTeleg: ★ телеграмма — пробелы расставлены верно
+function bonusTeleg(pole) {
+  var da = norm(pole.value) === norm(TEKST.TELEGRAMMA.verno);
+  if (da && !S.teleg) { S.teleg = true; skazat(TEKST.TELEGRAMMA.da); pole.classList.add('verno'); sohranit(); }
+  return da;
+}
+
 // pokazatFinal: финал — тон по скрытому счётчику и полочка для быстрых
 function pokazatFinal() {
   Slova.el('sloj-final').hidden = false;
@@ -687,6 +743,9 @@ function podpisiFinala() {
   Slova.el('vyrez-zadanie').textContent = TEKST.UI.vyrezatZadanie;
   Slova.el('kopir-pole').value = TEKST.UI.kopirovatNachalo;
   Slova.el('vyrez-pole').value = TEKST.UI.vyrezatNachalo;
+  Slova.el('teleg-zagolovok').textContent = TEKST.TELEGRAMMA.knopka;
+  Slova.el('teleg-zadanie').textContent = TEKST.TELEGRAMMA.zadanie;
+  Slova.el('teleg-pole').value = TEKST.TELEGRAMMA.nachalo;
   Slova.el('k-novaya-final').textContent = TEKST.UI.novaya;
   return true;
 }
@@ -728,6 +787,7 @@ function zapolnitPismo(p) {
   var v = vernyeStroki(p);
   S.otkryto[p] = true; S.gotovo[p] = true;
   S.stroki[p] = v.stroki; S.nomera[p] = v.nomera;
+  if (p === 'pismo3') { S.otpravleno = true; S.otvet = TEKST.PISMA[2].otvet; }
   return p;
 }
 
@@ -755,6 +815,7 @@ function privyazatKnopki() {
   Slova.el('k-nabl-zakryt').addEventListener('click', function () { Slova.el('sloj-nablyudenie').hidden = true; });
   Slova.el('kopir-pole').addEventListener('input', function (e) { bonusKopir(e.target); });
   Slova.el('vyrez-pole').addEventListener('input', function (e) { bonusVyrez(e.target); });
+  Slova.el('teleg-pole').addEventListener('input', function (e) { bonusTeleg(e.target); });
   Slova.el('k-novaya-final').addEventListener('click', novayaSmena);
   return true;
 }
@@ -784,9 +845,9 @@ function nachat() {
   S = Slova.zapustitPrilozhenie({
     klyuch: KLYUCH, nachalnoe: novoeSostoyanie, goditsya: goditsya,
     postroit: postroitVse, knopki: function (s) { S = s; privyazatKnopki(); }, menu: menu,
-    pokazat: function (s) { S = s; pokazatEkran(s.ekran); skazat(S.otpravleno ? TEKST.PECHKIN.final : TEKST.PECHKIN.privet); }
+    pokazat: function (s) { S = s; pokazatEkran(s.ekran); skazat(S.otneseno ? TEKST.PECHKIN.final : TEKST.PECHKIN.privet); }
   });
-  if (S.otpravleno) { pokazatFinal(); }
+  if (S.otneseno) { pokazatFinal(); }
   return S;
 }
 
