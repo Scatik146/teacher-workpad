@@ -9,7 +9,7 @@ var E = window.Slova.el;
 /* Данные. Что идёт после экрана; главные экраны (лампы хранилища); сколько заданий на экране. */
 var POSLE = { kakaya: 'odinakovye', odinakovye: 'ryad', ryad: 'lovushka', lovushka: 'zapis', zapis: 'final' };
 var GLAVNYE = ['kakaya', 'odinakovye', 'ryad', 'lovushka', 'zapis'];
-var ZADANIJ = 6, ZOLOTAYA_POSLE = 3, PAUZA = 1800;
+var ZOLOTAYA_POSLE = 3, PAUZA = 1800;
 var ZAPRET_CTRL = ['KeyB', 'KeyS', 'KeyZ', 'KeyI', 'KeyU'];
 /* S — состояние урока (localStorage): ekran; uroven[ekran] — сколько заданий решено; gotovo[ekran];
    zvezdy — золотых бусин; zolotaya[ekran] — золотая бусина экрана поймана; uzory — сохранённые записи узоров. */
@@ -65,11 +65,17 @@ function uroven(id) {
   return u;
 }
 
+// zadanij: сколько заданий на экране (из TEKST)
+function zadanij(id) {
+  var n = T[id] && T[id].zadaniya ? T[id].zadaniya.length : 0;
+  return n;
+}
+
 // narisovatShkalu: точки заданий экрана в шапке (без очков и сравнения с другими)
 function narisovatShkalu(id) {
   var shkala = window.Busy.ochistit(E('shkala'));
   var i;
-  for (i = 0; id !== 'master' && i < ZADANIJ; i++) { shkala.appendChild(window.Slova.sozdat('span', i < uroven(id) ? 'shag shag--est' : 'shag', '')); }
+  for (i = 0; id !== 'master' && i < zadanij(id); i++) { shkala.appendChild(window.Slova.sozdat('span', i < uroven(id) ? 'shag shag--est' : 'shag', '')); }
   return shkala;
 }
 
@@ -93,7 +99,7 @@ function nachatZadanie() {
   var s = sloi();
   Object.keys(s).forEach(k => window.Busy.ochistit(s[k]));
   window.Busy.nit(s.nit);
-  if (S.ekran !== 'master' && uroven(S.ekran) >= ZADANIJ) { S.uroven[S.ekran] = 0; }
+  if (S.ekran !== 'master' && uroven(S.ekran) >= zadanij(S.ekran)) { S.uroven[S.ekran] = 0; }
   modul(S.ekran).nachat(S.ekran, uroven(S.ekran));
   narisovatShkalu(S.ekran);
   zapustitZastryal();
@@ -126,7 +132,7 @@ function resheno(fraza) {
   if (fraza !== false) { skazat(fraza || pohvala()); }
   S.uroven[S.ekran] = uroven(S.ekran) + 1;
   sohranit(); narisovatShkalu(S.ekran);
-  if (S.ekran !== 'master' && uroven(S.ekran) >= ZADANIJ) { tajmery.dalshe = setTimeout(ekranProjden, PAUZA); }
+  if (S.ekran !== 'master' && uroven(S.ekran) >= zadanij(S.ekran)) { tajmery.dalshe = setTimeout(ekranProjden, PAUZA); }
   else { tajmery.dalshe = setTimeout(() => { nachatZadanie(); pokazatZolotuyu(); }, PAUZA); }
   return uroven(S.ekran);
 }
@@ -249,7 +255,7 @@ function privyazatKnopki() {
 // zapolnitEkran: меню учителя перескочило экран — он считается пройденным
 function zapolnitEkran(id) {
   S.gotovo[id] = true;
-  S.uroven[id] = ZADANIJ;
+  S.uroven[id] = zadanij(id);
   return id;
 }
 

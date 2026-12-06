@@ -29,7 +29,9 @@ window.TEKST = {
     { cvet: 'fyva', forma: 'zvezda', pochemu: 'бусин-звёздочек у нас не бывает' },
     { cvet: 'jcuken', forma: 'serdce', pochemu: 'бусин-сердечек у нас не бывает' },
     { cvet: 'prol', forma: 'zvezda', pochemu: 'бусин-звёздочек у нас не бывает' },
-    { cvet: 'belyj', forma: 'treug', pochemu: 'белых бусин у нас не бывает' }
+    { cvet: 'belyj', forma: 'treug', pochemu: 'белых бусин у нас не бывает' },
+    { cvet: 'dzhe', forma: 'serdce', pochemu: 'бусин-сердечек у нас не бывает' },
+    { cvet: 'chyubs', forma: 'zvezda', pochemu: 'бусин-звёздочек у нас не бывает' }
   ],
   belyj: '#f4f7ff',
 
@@ -40,7 +42,7 @@ window.TEKST = {
     KeyZ: 'я', KeyX: 'ч', KeyC: 'с', KeyV: 'м', KeyB: 'и', KeyN: 'т', KeyM: 'ь', Comma: 'б', Period: 'ю'
   },
 
-  /* Экраны по порядку урока; tip — какой модуль играет экран. */
+  /* Экраны по порядку урока, по 7 заданий (учитель 06.12 21:26: «добавь ещё по одному среднему заданию»); tip — какой модуль играет экран. */
   ekrany: [
     { id: 'zastavka', nazvanie: 'Заставка' },
     { id: 'kakaya', nazvanie: '1. Какая это бусина?', tip: 'Kakaya' },
@@ -52,15 +54,18 @@ window.TEKST = {
     { id: 'master', nazvanie: '★ Мастер бусин', tip: 'Ryad' }
   ],
 
-  /* Экран 1. migaet — бусины мигают, нажми их буквы по порядку (как «Саймон»); opisanie — найди по описанию. */
+  /* Экран 1. migaet — бусины мигают, нажми их буквы по порядку (как «Саймон»); opisanie — найди по описанию.
+     Усложнение (учитель 06.12 21:25): цепочка длиннее, мигание быстрее (mig, мс), поле больше;
+     pohozhie — на поле мало цветов, бусины похожи (тот же цвет — другая форма, та же форма — другой цвет). */
   kakaya: {
     zadaniya: [
-      { tip: 'migaet', pole: 6, dlina: 2 },
-      { tip: 'opisanie', pole: 6, skolko: 1 },
-      { tip: 'migaet', pole: 7, dlina: 3 },
-      { tip: 'opisanie', pole: 8, skolko: 2 },
-      { tip: 'migaet', pole: 8, dlina: 4 },
-      { tip: 'opisanie', pole: 9, skolko: 3 }
+      { tip: 'migaet', pole: 8, dlina: 3, mig: 650 },
+      { tip: 'opisanie', pole: 9, skolko: 2 },
+      { tip: 'migaet', pole: 9, dlina: 4, mig: 560 },
+      { tip: 'opisanie', pole: 10, skolko: 3 },
+      { tip: 'opisanie', pole: 10, skolko: 3, pohozhie: true },
+      { tip: 'migaet', pole: 10, dlina: 5, mig: 500, pohozhie: true },
+      { tip: 'opisanie', pole: 12, skolko: 4, pohozhie: true }
     ],
     migaet: 'Смотри, какие бусины мигнут. Потом нажми их буквы — по порядку.',
     opisanie: 'Найди {opisanie} бусину. Нажми её букву.',
@@ -72,13 +77,15 @@ window.TEKST = {
 
   /* Экран 2. para / troe — найди одинаковые (цвет и форма совпадают); tretya — сделай третью такую же. */
   odinakovye: {
+    /* Усложнение: поле больше; pohozhie — вокруг одинаковых бусины того же цвета или той же формы. */
     zadaniya: [
-      { tip: 'para', pole: 8, skolko: 2 },
       { tip: 'para', pole: 9, skolko: 2 },
+      { tip: 'para', pole: 10, skolko: 2, pohozhie: true },
       { tip: 'tretya' },
-      { tip: 'troe', pole: 10, skolko: 3 },
+      { tip: 'para', pole: 12, skolko: 2 },
+      { tip: 'troe', pole: 12, skolko: 3, pohozhie: true },
       { tip: 'tretya' },
-      { tip: 'troe', pole: 12, skolko: 3 }
+      { tip: 'troe', pole: 15, skolko: 3, pohozhie: true }
     ],
     para: 'Две бусины одинаковые: цвет и форма совпадают. Найди их и нажми их буквы.',
     troe: 'Тут три одинаковые бусины. Найди все три.',
@@ -89,15 +96,18 @@ window.TEKST = {
     gotovo: 'Второй кусок нити собран!'
   },
 
-  /* Экран 3. Ряд — образец по порядку (cvet, forma); pokazano — сколько бусин видно, dobavit — сколько добавить. */
+  /* Экран 3. Ряд — образец по порядку (cvet, forma); pokazano — сколько бусин видно, dobavit — сколько добавить;
+     lishnih — чужих бусин в палитре. Усложнение: повтор длиннее, видно меньше (ряд обрывается посреди повтора),
+     добавлять больше, чужих больше и они похожи на свои. */
   ryad: {
     zadaniya: [
-      { obrazec: [['fyva', 'krug'], ['prol', 'krug']], pokazano: 6, dobavit: 4 },
-      { obrazec: [['jcuken', 'kvadrat'], ['jcuken', 'kvadrat'], ['dzhe', 'kvadrat']], pokazano: 6, dobavit: 3 },
-      { obrazec: [['mitya', 'krug'], ['mitya', 'kvadrat'], ['mitya', 'treug']], pokazano: 6, dobavit: 3 },
-      { obrazec: [['prol', 'krug'], ['prol', 'krug'], ['chyubs', 'krug'], ['chyubs', 'krug']], pokazano: 8, dobavit: 4 },
-      { obrazec: [['gshch', 'treug'], ['dzhe', 'krug'], ['dzhe', 'krug']], pokazano: 6, dobavit: 3 },
-      { obrazec: [['fyva', 'krug'], ['jcuken', 'kvadrat'], ['prol', 'treug'], ['prol', 'treug']], pokazano: 8, dobavit: 4 }
+      { obrazec: [['fyva', 'krug'], ['prol', 'krug']], pokazano: 4, dobavit: 4, lishnih: 2 },
+      { obrazec: [['jcuken', 'kvadrat'], ['jcuken', 'kvadrat'], ['dzhe', 'kvadrat']], pokazano: 6, dobavit: 4, lishnih: 3 },
+      { obrazec: [['mitya', 'krug'], ['mitya', 'kvadrat'], ['mitya', 'treug']], pokazano: 5, dobavit: 5, lishnih: 3 },
+      { obrazec: [['dzhe', 'kvadrat'], ['gshch', 'krug'], ['gshch', 'krug']], pokazano: 6, dobavit: 5, lishnih: 3 },
+      { obrazec: [['prol', 'krug'], ['prol', 'krug'], ['chyubs', 'treug'], ['chyubs', 'treug']], pokazano: 6, dobavit: 6, lishnih: 3 },
+      { obrazec: [['gshch', 'treug'], ['dzhe', 'krug'], ['fyva', 'kvadrat'], ['dzhe', 'krug']], pokazano: 6, dobavit: 6, lishnih: 4 },
+      { obrazec: [['fyva', 'krug'], ['fyva', 'krug'], ['jcuken', 'kvadrat'], ['jcuken', 'treug'], ['prol', 'treug']], pokazano: 7, dobavit: 5, lishnih: 4 }
     ],
     lishnih: 2,
     nachalo: 'Продолжи ряд. Что повторяется? Нажимай буквы бусин.',
@@ -109,13 +119,15 @@ window.TEKST = {
 
   /* Экран 4. Волна — сколько бусин падает, сколько из них выдумок, сколько секунд падает бусина. */
   lovushka: {
+    /* Усложнение: бусин больше, выдумок больше, падают быстрее (не быстрее 4 с — первоклассник ищет букву). */
     zadaniya: [
-      { busin: 4, vydumok: 1, sekund: 7 },
-      { busin: 5, vydumok: 1, sekund: 7 },
-      { busin: 5, vydumok: 2, sekund: 6 },
+      { busin: 5, vydumok: 1, sekund: 6.5 },
       { busin: 6, vydumok: 2, sekund: 6 },
       { busin: 6, vydumok: 2, sekund: 5.5 },
-      { busin: 7, vydumok: 3, sekund: 5 }
+      { busin: 7, vydumok: 2, sekund: 5.5 },
+      { busin: 7, vydumok: 3, sekund: 5 },
+      { busin: 8, vydumok: 3, sekund: 4.5 },
+      { busin: 9, vydumok: 4, sekund: 4 }
     ],
     nachalo: 'Лови только наши бусины: нажми букву, пока бусина падает. Бусин, которых у нас не бывает, не лови!',
     pojmal: 'Поймал!',
@@ -131,15 +143,17 @@ window.TEKST = {
      nanizhi — вставленная буква становится бусиной на нити; zapishi — бусины узора видны все, буквы вставить в клетки и сохранить Ctrl+S. */
   zapis: {
     zadaniya: [
-      { tip: 'nanizhi', slovo: 'БУСЫ', propuski: [1] },
-      { tip: 'zapishi', slovo: 'РЯД', propuski: [1] },
-      { tip: 'nanizhi', slovo: 'НИТКА', propuski: [1, 3] },
+      /* Усложнение: пропусков больше, пропущена и первая буква, слова длиннее. */
+      { tip: 'nanizhi', slovo: 'БУСЫ', propuski: [1, 3] },
+      { tip: 'zapishi', slovo: 'РЯД', propuski: [0, 2] },
       { tip: 'zapishi', slovo: 'ЛАМПА', propuski: [1, 3] },
-      { tip: 'nanizhi', slovo: 'УЗОР', propuski: [1, 3] },
-      { tip: 'zapishi', slovo: 'БУСИНА', propuski: [1, 3, 5] }
+      { tip: 'nanizhi', slovo: 'НИТКА', propuski: [0, 2, 4] },
+      { tip: 'zapishi', slovo: 'УЗОР', propuski: [0, 1, 3] },
+      { tip: 'nanizhi', slovo: 'ЖЕМЧУГ', propuski: [0, 3, 5] },
+      { tip: 'zapishi', slovo: 'ХРАНИЛИЩЕ', propuski: [0, 3, 6, 8] }
     ],
-    /* Слова мастера: пропуски выбирает программа (не первая буква). Буквы — только из мемослов (нет Ё). */
-    slovaMastera: ['КОТ', 'ДОМ', 'СОК', 'ЛЕС', 'НОС', 'МИР', 'СЫР', 'ЛУК', 'ЛУНА', 'ЗИМА', 'РЫБА', 'НИТЬ', 'ЗВЕЗДА', 'ЛИСА', 'ШАРФ', 'ЮБКА'],
+    /* Слова мастера: пропуски выбирает программа — до половины букв, первая тоже. Буквы — только из мемослов (нет Ё). */
+    slovaMastera: ['КОТ', 'ДОМ', 'СОК', 'ЛЕС', 'НОС', 'МИР', 'СЫР', 'ЛУК', 'ЛУНА', 'ЗИМА', 'РЫБА', 'НИТЬ', 'ЗВЕЗДА', 'ЛИСА', 'ШАРФ', 'ЮБКА', 'ЛАМПА', 'БУСИНА', 'ПОДАРОК', 'ЖИРАФ', 'КОЛЬЦО', 'ЯБЛОКО'],
     nanizhi: 'Слово «{slovo}». Вставь пропущенные буквы — каждая станет бусиной.',
     zapishi: 'Этот узор — слово «{slovo}». Вставь пропущенные буквы. Цвет бусины подскажет: справа — её слово-подсказка.',
     sohrani: 'Слово записано! Сохрани узор в хранилище: зажми Ctrl и нажми S.',

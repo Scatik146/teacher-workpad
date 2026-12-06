@@ -32,10 +32,17 @@ function ostanovit() {
   return K;
 }
 
-// postavitPole: бусины на поле, щелчок — выбор
+// mig: сколько длится одно мигание в задании (мс)
+function mig() {
+  var ms = K.zad && K.zad.mig ? K.zad.mig : MIG;
+  return ms;
+}
+
+// postavitPole: бусины на поле, щелчок — выбор; на большом поле бусины мельче
 function postavitPole(busy) {
   var mesta = B.pozicii(busy.length);
-  K.busy = busy.map((b, i) => ({ b: b, g: B.narisovat(window.Igra.sloi().pole, b, mesta[i].x, mesta[i].y, R, true), vzyata: false }));
+  var r = busy.length > 10 ? 33 : R;
+  K.busy = busy.map((b, i) => ({ b: b, g: B.narisovat(window.Igra.sloi().pole, b, mesta[i].x, mesta[i].y, r, true), vzyata: false }));
   K.busy.forEach((x, i) => x.g.addEventListener('click', () => vybrat(i)));
   return K.busy;
 }
@@ -65,8 +72,8 @@ function sluchajnyeNomera(n) {
 // migatPoOcheredi: мигнуть бусинами cel по очереди, потом ждать нажатий
 function migatPoOcheredi() {
   K.zhdat = true; K.nomer = 0;
-  K.cel.forEach((n, i) => pozzhe(() => B.klass(K.busy[n].g, 'busina--migaet', MIG - 100), 900 + i * MIG));
-  pozzhe(() => { K.zhdat = false; zhdatPovtor(); }, 900 + K.cel.length * MIG);
+  K.cel.forEach((n, i) => pozzhe(() => B.klass(K.busy[n].g, 'busina--migaet', mig() - 100), 900 + i * mig()));
+  pozzhe(() => { K.zhdat = false; zhdatPovtor(); }, 900 + K.cel.length * mig());
   return K.cel;
 }
 
@@ -80,14 +87,14 @@ function zhdatPovtor() {
 // migatOstavshiesya: давно нет верного нажатия — ещё не нажатые бусины мигают ещё раз (нажимать можно и во время мигания)
 function migatOstavshiesya() {
   var ostalis = K.zad && K.zad.tip === 'migaet' ? K.cel.slice(K.nomer) : [];
-  ostalis.forEach((n, i) => pozzhe(() => B.klass(K.busy[n].g, 'busina--migaet', MIG - 100), i * MIG));
-  if (ostalis.length) { pozzhe(zhdatPovtor, ostalis.length * MIG); }
+  ostalis.forEach((n, i) => pozzhe(() => B.klass(K.busy[n].g, 'busina--migaet', mig() - 100), i * mig()));
+  if (ostalis.length) { pozzhe(zhdatPovtor, ostalis.length * mig()); }
   return ostalis;
 }
 
 // nachatMigaet: задание «повтори мигание»
 function nachatMigaet(zad) {
-  postavitPole(B.raznye(zad.pole, []));
+  postavitPole(B.raznye(zad.pole, [], zad.pohozhie));
   K.cel = sluchajnyeNomera(zad.dlina);
   skazat(T.kakaya.migaet, migatPoOcheredi);
   return K.cel;
@@ -102,24 +109,25 @@ function skazatOpisanie() {
 
 // nachatOpisanie: задание «найди по описанию»
 function nachatOpisanie(zad) {
-  postavitPole(B.raznye(zad.pole, []));
+  postavitPole(B.raznye(zad.pole, [], zad.pohozhie));
   K.cel = sluchajnyeNomera(zad.skolko);
   skazatOpisanie();
   return K.cel;
 }
 
-// vidSZapasomBukv: вид бусины, у мемослова которого не меньше 4 букв (хватит на 3 одинаковые)
-function vidSZapasomBukv() {
-  var v = B.sluchajnoe(B.vseVidy().filter(x => B.cvetGruppy(x[0]).slovo.length >= 4));
+// vidSZapasomBukv: вид бусины, у мемослова которого хватит букв на skolko одинаковых и 2 другие формы того же цвета
+function vidSZapasomBukv(skolko) {
+  var v = B.sluchajnoe(B.vseVidy().filter(x => B.cvetGruppy(x[0]).slovo.length >= skolko + 2));
   return v;
 }
 
 // nachatOdinakovye: задание «найди одинаковые» — skolko бусин одного вида среди разных
 function nachatOdinakovye(zad) {
   var zanyato = [];
-  var vid = vidSZapasomBukv();
+  var vid = vidSZapasomBukv(zad.skolko);
   var odin = [0, 1, 2].slice(0, zad.skolko).map(() => B.busina(vid[0], vid[1], zanyato));
-  var drugie = B.peremeshat(B.vseVidy().filter(v => v[0] !== vid[0] || v[1] !== vid[1])).slice(0, zad.pole - zad.skolko);
+  var vidy = zad.pohozhie ? B.vidyPohozhie(zad.pole, [vid[0]]) : B.peremeshat(B.vseVidy());
+  var drugie = vidy.filter(v => v[0] !== vid[0] || v[1] !== vid[1]).slice(0, zad.pole - zad.skolko);
   postavitPole(B.peremeshat(odin.concat(drugie.map(v => B.busina(v[0], v[1], zanyato)))));
   K.cel = K.busy.map((x, i) => i).filter(i => B.odinakovye(K.busy[i].b, odin[0]));
   skazat(zad.tip === 'para' ? T.odinakovye.para : T.odinakovye.troe);

@@ -42,16 +42,17 @@ function bezPovtorov(vidy) {
 }
 
 // vidyPalitry: виды образца и lishnih чужих, вперемешку
-function vidyPalitry(obrazec) {
+function vidyPalitry(obrazec, lishnih) {
   var svoi = bezPovtorov(obrazec);
-  var chuzhie = B.peremeshat(B.vseVidy().filter(v => svoi.every(s => s.join('/') !== v.join('/')))).slice(0, T.ryad.lishnih);
+  var chuzhie = B.peremeshat(B.vseVidy().filter(v => svoi.every(s => s.join('/') !== v.join('/')))).slice(0, lishnih);
   return B.peremeshat(svoi.concat(chuzhie));
 }
 
 // postavitPalitru: палитра внизу — бусины с бирками; щелчок — выбор
 function postavitPalitru(vidy) {
   var zanyato = [];
-  Q.palitra = vidy.map((v, i) => ({ b: B.busina(v[0], v[1], zanyato), x: 500 - (vidy.length - 1) * 65 + i * 130 }));
+  var shag = Math.min(130, 860 / Math.max(1, vidy.length - 1));
+  Q.palitra = vidy.map((v, i) => ({ b: B.busina(v[0], v[1], zanyato), x: 500 - (vidy.length - 1) * shag / 2 + i * shag }));
   Q.palitra.forEach(p => { p.g = B.narisovat(sloj(), p.b, p.x, Y_PALITRA, R, true); p.g.addEventListener('click', () => vybratRyad(p)); });
   return Q.palitra;
 }
@@ -62,7 +63,7 @@ function nachatRyad(zad) {
   var i;
   for (i = 0; i < zad.pokazano; i++) { B.narisovat(sloj(), vidBusiny(zad.obrazec[i % zad.obrazec.length]), xMesta(i, n), Y_RYAD, R, false); }
   for (i = zad.pokazano; i < n; i++) { Q.sloty.push(B.svg('circle', { 'class': 'slot', cx: xMesta(i, n), cy: Y_RYAD, r: R }, sloj())); }
-  postavitPalitru(vidyPalitry(zad.obrazec));
+  postavitPalitru(vidyPalitry(zad.obrazec, zad.lishnih || T.ryad.lishnih));
   skazat(T.ryad.nachalo);
   return Q.sloty;
 }
@@ -201,11 +202,11 @@ function obrazecMastera(dlina) {
   return o;
 }
 
-// slovoMastera: случайное слово мастера с 1–2 пропусками (не первая буква)
+// slovoMastera: случайное слово мастера — пропущено до половины букв (первая тоже может)
 function slovoMastera(tip) {
   var slovo = B.sluchajnoe(T.zapis.slovaMastera);
-  var mesta = slovo.split('').map((b, i) => i).filter(i => i > 0);
-  var propuski = B.peremeshat(mesta).slice(0, slovo.length > 3 ? 2 : 1).sort((a, b) => a - b);
+  var mesta = slovo.split('').map((b, i) => i);
+  var propuski = B.peremeshat(mesta).slice(0, Math.max(2, Math.floor(slovo.length / 2))).sort((a, b) => a - b);
   return { tip: tip, slovo: slovo, propuski: propuski };
 }
 

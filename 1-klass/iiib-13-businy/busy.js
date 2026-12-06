@@ -119,9 +119,18 @@ function vseVidy() {
   return v;
 }
 
-// raznye: n бусин разных видов с разными буквами
-function raznye(n, zanyato) {
-  var b = peremeshat(vseVidy()).slice(0, n).map(v => busina(v[0], v[1], zanyato));
+// vidyPohozhie: виды из немногих цветов (все формы) — бусины похожи друг на друга; nado — цвета, которые взять обязательно
+function vidyPohozhie(n, nado) {
+  var cveta = nado.concat(peremeshat(T.cveta.map(c => c.id).filter(c => nado.indexOf(c) < 0))).slice(0, Math.max(nado.length, Math.ceil(n / 3)));
+  var vidy = [];
+  cveta.forEach(c => T.formy.forEach(f => vidy.push([c, f.id])));
+  return peremeshat(vidy);
+}
+
+// raznye: n бусин разных видов с разными буквами; pohozhie — из немногих цветов
+function raznye(n, zanyato, pohozhie) {
+  var vidy = pohozhie ? vidyPohozhie(n, []) : peremeshat(vseVidy());
+  var b = vidy.slice(0, n).map(v => busina(v[0], v[1], zanyato));
   return b;
 }
 
@@ -171,5 +180,5 @@ function nanizat(sloj, b, nomer) {
 
 return { svg: svg, ochistit: ochistit, narisovat: narisovat, bukvaKlavishi: bukvaKlavishi, gruppaBukvy: gruppaBukvy,
   sluchajnoe: sluchajnoe, peremeshat: peremeshat, busina: busina, raznye: raznye, vseVidy: vseVidy, odinakovye: odinakovye,
-  opisanie: opisanie, pozicii: pozicii, klass: klass, nit: nit, nanizat: nanizat, cvetZalivki: cvetZalivki, cvetGruppy: cvetGruppy };
+  opisanie: opisanie, vidyPohozhie: vidyPohozhie, pozicii: pozicii, klass: klass, nit: nit, nanizat: nanizat, cvetZalivki: cvetZalivki, cvetGruppy: cvetGruppy };
 })();
