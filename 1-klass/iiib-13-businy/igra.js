@@ -100,20 +100,21 @@ function nachatZadanie() {
   return S.ekran;
 }
 
-// pokazatZolotuyu: после третьего задания главного экрана — золотая бусина ждёт Ctrl+B (П-11)
+// pokazatZolotuyu: после третьего задания главного экрана — золотая бусина ждёт Ctrl+B (П-11); подпись на панели, не голосом
 function pokazatZolotuyu() {
   var nado = GLAVNYE.indexOf(S.ekran) >= 0 && uroven(S.ekran) === ZOLOTAYA_POSLE && !S.zolotaya[S.ekran];
-  if (nado) { zolotayaZhdet = true; E('zolotaya').hidden = false; skazat(T.zolotaya.poyavilas); }
+  if (nado) { zolotayaZhdet = true; E('zolotaya').hidden = false; E('zolotaya-klavishi').hidden = false; E('zolotaya-podpis').textContent = T.zolotaya.poyavilas; }
   return nado;
 }
 
-// pojmatZolotuyu: Ctrl+B — золотая бусина стала жирной, звёздочка
+// pojmatZolotuyu: Ctrl+B — золотая бусина засияла, звёздочка (подпись на панели, Говорун не перебивается)
 function pojmatZolotuyu() {
   if (zolotayaZhdet) {
     zolotayaZhdet = false; S.zolotaya[S.ekran] = true; S.zvezdy = S.zvezdy + 1;
-    sohranit(); window.Busy.klass(E('zolotaya'), 'zolotaya--zhirnaya', 1500);
-    setTimeout(() => { E('zolotaya').hidden = true; }, 1500);
-    window.Govorun.radost(); skazat(T.zolotaya.pojmana); narisovatHranilishche();
+    sohranit(); window.Busy.klass(E('zolotaya'), 'zolotaya--zhirnaya', 2500);
+    E('zolotaya-podpis').textContent = T.zolotaya.pojmana; E('zolotaya-klavishi').hidden = true;
+    setTimeout(() => { E('zolotaya').hidden = true; }, 2500);
+    window.Govorun.radost(); narisovatHranilishche();
   }
   return S.zvezdy;
 }

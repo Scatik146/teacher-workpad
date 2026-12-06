@@ -5,7 +5,8 @@ window.Lovushka = (function () {
 'use strict';
 var T = window.TEKST;
 var B = window.Busy;
-var KOLONKI = [180, 340, 500, 660, 820], VERH = 40, PADENIE = 330, R = 38, KADR = 40, PAUZA = 900;
+/* ZAPAS — запасной запуск: если реплику Говоруна перебили и «после реплики» не пришло, волна всё равно пойдёт. */
+var KOLONKI = [180, 340, 500, 660, 820], VERH = 40, PADENIE = 330, R = 38, KADR = 40, PAUZA = 900, ZAPAS = 15000;
 /* L — волна: zad; ochered — бусины, которые ещё упадут; tek — падающая {b, g, x, start}; nanizano; nomer — номер запуска
    (ответ Говоруна после смены экрана не запускает старую волну). */
 var L = { zad: null, ochered: [], tek: null, nanizano: 0, nomer: 0 };
@@ -49,8 +50,9 @@ function dalshe(ms) {
 
 // pustit: следующая бусина падает; бусин нет — волна пройдена
 function pustit() {
-  var b = L.ochered.shift();
-  if (b) { L.tek = { b: b, x: B.sluchajnoe(KOLONKI), start: Date.now() }; L.tek.g = B.narisovat(window.Igra.sloi().pole, b, L.tek.x, VERH, R, true); tajmery.kadr = setInterval(kadr, KADR); }
+  var b = L.tek ? null : L.ochered.shift();
+  if (L.tek) { b = L.tek.b; }
+  else if (b) { L.tek = { b: b, x: B.sluchajnoe(KOLONKI), start: Date.now() }; L.tek.g = B.narisovat(window.Igra.sloi().pole, b, L.tek.x, VERH, R, true); tajmery.kadr = setInterval(kadr, KADR); }
   else { L.tek = null; window.Igra.resheno(); }
   return b;
 }
@@ -95,6 +97,7 @@ function pojmalVydumku() {
   var nomer = L.nomer;
   L.ochered.push(b);
   skazat(T.lovushka.vydumka.replace('{pochemu}', b.pochemu), () => { if (nomer === L.nomer) { dalshe(PAUZA); } });
+  dalshe(ZAPAS);
   return b;
 }
 
@@ -125,6 +128,7 @@ function nachat(ekran, nomer) {
   L.zad = T[ekran].zadaniya[nomer]; L.ochered = volna(L.zad); L.nanizano = 0;
   zapusk = L.nomer;
   skazat(nomer === 0 ? T.lovushka.nachalo : T.lovushka.podskazka, () => { if (zapusk === L.nomer) { dalshe(300); } });
+  dalshe(ZAPAS);
   return L.zad;
 }
 
