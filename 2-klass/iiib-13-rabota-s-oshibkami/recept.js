@@ -122,9 +122,11 @@ function cel(id, i) {
   return pismo(id).stroki[S.nomera[id][i]].verno;
 }
 
-// slovaVerny: слова строки i совпадают с её собственным верным текстом (место не важно)
+// slovaVerny: слова строки i совпадают с её верным текстом или вариантом takzhe (место не важно)
 function slovaVerny(id, i) {
-  return norm(S.stroki[id][i]) === norm(cel(id, i));
+  var s = pismo(id).stroki[S.nomera[id][i]], t = norm(S.stroki[id][i]), da = t === norm(s.verno);
+  (s.takzhe || []).forEach(function (v) { if (t === norm(v)) { da = true; } });
+  return da;
 }
 
 // naMeste: строка i стоит на своём месте
