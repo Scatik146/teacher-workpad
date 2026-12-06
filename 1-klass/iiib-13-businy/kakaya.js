@@ -6,9 +6,10 @@ window.Kakaya = (function () {
 'use strict';
 var T = window.TEKST;
 var B = window.Busy;
-var R = 40, MIG = 650;
+/* POVTOR — через сколько без верного нажатия оставшиеся бусины «повтори мигание» мигают ещё раз (учитель 06.12 21:10). */
+var R = 40, MIG = 650, POVTOR = 6000;
 /* K — задание: zad; busy [{b, g, vzyata}]; cel — номера нужных бусин по порядку; nomer — сколько найдено;
-   zhdat — идёт показ (нажатия не считаем); nanizano — бусин на нити; kraski [{b, g}], seraya — для tretya. */
+   zhdat — идёт показ (нажатия не считаем); povtor — часы повторного мигания; nanizano — бусин на нити; kraski [{b, g}], seraya — для tretya. */
 var K = { zad: null, busy: [], cel: [], nomer: 0, zhdat: false, nanizano: 0, kraski: [], seraya: null, obrazec: null };
 var tajmery = [];
 
@@ -27,7 +28,7 @@ function pozzhe(dejstvie, ms) {
 // ostanovit: остановить показ и таймеры экрана
 function ostanovit() {
   tajmery.forEach(t => clearTimeout(t));
-  tajmery = [];
+  tajmery = []; clearTimeout(K.povtor);
   return K;
 }
 
@@ -65,8 +66,23 @@ function sluchajnyeNomera(n) {
 function migatPoOcheredi() {
   K.zhdat = true; K.nomer = 0;
   K.cel.forEach((n, i) => pozzhe(() => B.klass(K.busy[n].g, 'busina--migaet', MIG - 100), 900 + i * MIG));
-  pozzhe(() => { K.zhdat = false; }, 900 + K.cel.length * MIG);
+  pozzhe(() => { K.zhdat = false; zhdatPovtor(); }, 900 + K.cel.length * MIG);
   return K.cel;
+}
+
+// zhdatPovtor: заново завести часы повторного мигания
+function zhdatPovtor() {
+  clearTimeout(K.povtor);
+  K.povtor = setTimeout(migatOstavshiesya, POVTOR);
+  return K.povtor;
+}
+
+// migatOstavshiesya: давно нет верного нажатия — ещё не нажатые бусины мигают ещё раз (нажимать можно и во время мигания)
+function migatOstavshiesya() {
+  var ostalis = K.zad && K.zad.tip === 'migaet' ? K.cel.slice(K.nomer) : [];
+  ostalis.forEach((n, i) => pozzhe(() => B.klass(K.busy[n].g, 'busina--migaet', MIG - 100), i * MIG));
+  if (ostalis.length) { pozzhe(zhdatPovtor, ostalis.length * MIG); }
+  return ostalis;
 }
 
 // nachatMigaet: задание «повтори мигание»
@@ -190,7 +206,7 @@ function pokrasit(cvet) {
 function oshibkaMigaet() {
   K.busy.forEach(x => { x.vzyata = false; x.g.classList.remove('busina--vzyata'); });
   B.ochistit(window.Igra.sloi().nit); B.nit(window.Igra.sloi().nit);
-  K.nanizano = 0; K.zhdat = true;
+  K.nanizano = 0; K.zhdat = true; clearTimeout(K.povtor);
   skazat(T.kakaya.migaetNeverno, migatPoOcheredi);
   return K.cel;
 }
@@ -199,8 +215,9 @@ function oshibkaMigaet() {
 function vybratPoPoryadku(i) {
   var verno = i === K.cel[K.nomer];
   if (verno) { nanizat(i); K.nomer = K.nomer + 1; }
-  if (verno && K.nomer >= K.cel.length) { window.Igra.resheno(); }
+  if (verno && K.nomer >= K.cel.length) { clearTimeout(K.povtor); window.Igra.resheno(); }
   else if (verno && K.zad.tip === 'opisanie') { skazatOpisanie(); }
+  else if (verno) { zhdatPovtor(); }
   else if (!verno) { B.klass(K.busy[i].g, 'busina--net', 500); if (K.zad.tip === 'migaet') { oshibkaMigaet(); } else { skazat(T.kakaya.neverno); } }
   return verno;
 }
@@ -235,16 +252,16 @@ function ctrl(kod) {
   return kod;
 }
 
-// podskazka: застрял — подсказка экрана; в «повтори мигание» — мигание ещё раз
+// podskazka: застрял — подсказка экрана; в «повтори мигание» — оставшиеся мигают ещё раз
 function podskazka() {
-  skazat(T[K.ekran].podskazka, K.zad.tip === 'migaet' ? migatPoOcheredi : null);
+  skazat(T[K.ekran].podskazka, K.zad.tip === 'migaet' ? migatOstavshiesya : null);
   return K.ekran;
 }
 
 // nachat: задание nomer экрана ekran
 function nachat(ekran, nomer) {
   ostanovit();
-  K = { ekran: ekran, zad: T[ekran].zadaniya[nomer], busy: [], cel: [], nomer: 0, zhdat: false, nanizano: 0, kraski: [], seraya: null, obrazec: null, tyanu: null };
+  K = { ekran: ekran, zad: T[ekran].zadaniya[nomer], busy: [], cel: [], nomer: 0, zhdat: false, nanizano: 0, kraski: [], seraya: null, obrazec: null, tyanu: null, povtor: null };
   ({ migaet: nachatMigaet, opisanie: nachatOpisanie, para: nachatOdinakovye, troe: nachatOdinakovye, tretya: nachatTretya })[K.zad.tip](K.zad);
   return K.zad;
 }

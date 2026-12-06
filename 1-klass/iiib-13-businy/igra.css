@@ -83,6 +83,9 @@ body.svetlo::after { display: none; }
 .zapis-bukva--tek { fill: var(--solnce); animation: mig 1s ease-in-out infinite; }
 .zapis-bukva--est { fill: var(--verno); }
 .kletka rect { fill: #1b2238; stroke: var(--seryj); stroke-width: 3; }
+.kletka--dano rect { fill: #0f1424; stroke-dasharray: 4 4; }
+.kletka--dano .kletka-bukva { fill: var(--seryj); }
+.kletka--tek rect { stroke: var(--solnce); stroke-width: 5; animation: mig 1s ease-in-out infinite; }
 .kletka-bukva { fill: var(--chernila); font-size: 40px; font-weight: 900; text-anchor: middle; }
 .legenda { width: 100%; }
 .legenda[hidden] { display: none; }

@@ -1,7 +1,7 @@
 /* ===== «Ночная нить», экраны 3 и 5 и ★ мастер: «Продолжи ряд» и «Узор-запись» =====
    ryad — продолжи ряд буквами палитры (П-8: ошибся — посмотри на ряд заново, обвожу повтор);
-   nanizhi — набери запись, каждая буква — бусина цвета своего мемослова; Ctrl+Z — отменить бусину;
-   zapishi — запиши узор буквами (буква из мемослова цвета), Ctrl+Z — стереть букву, Ctrl+S — сохранить в хранилище.
+   nanizhi — слово с пропусками: вставленная буква становится бусиной цвета своего мемослова; Ctrl+Z — отменить;
+   zapishi — узор-слово: бусины видны, вставить пропущенные буквы в клетки, Ctrl+Z — стереть, Ctrl+S — сохранить в хранилище.
    Мастер (для быстрых, П-11) — ряды и записи без конца, задания придумывает программа. Код по-фортовски. */
 window.Ryad = (function () {
 'use strict';
@@ -9,8 +9,8 @@ var T = window.TEKST;
 var B = window.Busy;
 var SHAG = 82, R = 34, Y_RYAD = 150, Y_PALITRA = 340;
 /* Q — задание: zad; tip ('ryad' | 'nanizhi' | 'zapishi'); shag — сколько уже сделано; oshibok;
-   palitra [{b, g}]; sloty — пустые места ряда; bukvy — что набрано; gotovo — узор записан, ждём Ctrl+S. */
-var Q = { zad: null, tip: '', shag: 0, oshibok: 0, palitra: [], sloty: [], bukvy: [], uzly: [], gotovo: false };
+   palitra [{b, g}]; sloty — пустые места ряда; slovo — буквы слова; mesta — номера пропусков; gotovo — слово вписано, ждём Ctrl+S. */
+var Q = { zad: null, tip: '', shag: 0, oshibok: 0, palitra: [], sloty: [], slovo: [], mesta: [], uzly: [], sdelano: [], gotovo: false };
 
 // skazat: реплика Говоруна
 function skazat(tekst, posle) {
@@ -100,44 +100,65 @@ function vybratRyad(p) {
   return verno;
 }
 
-// nachatNanizhi: задание «набери запись» — буквы записи сверху, бусины появляются в ряд
-function nachatNanizhi(zad) {
-  var n = zad.zapis.length;
-  Q.bukvy = zad.zapis.toLowerCase().split('').filter(b => b !== ' ');
-  var mesta = zad.zapis.split('').map((b, i) => (b === ' ' ? -1 : i)).filter(i => i >= 0);
-  Q.uzly = mesta.map(i => B.svg('text', { 'class': 'zapis-bukva', x: 500 - (n - 1) * 32 + i * 64, y: 110 }, sloj()));
-  Q.uzly.forEach((u, i) => { u.textContent = Q.bukvy[i].toUpperCase(); });
-  Q.uzly[0].classList.add('zapis-bukva--tek');
-  skazat(T.zapis.nanizhi);
-  return Q.bukvy;
+// businaBukvy: бусина буквы — цвет её мемослова, круглая
+function businaBukvy(b) {
+  var busina = { cvet: B.gruppaBukvy(b), forma: 'krug', bukva: b };
+  return busina;
 }
 
-// otmetitTekushchuyu: подсветить букву записи, которую набирать дальше
+// nachatSlovo: слово задания — буквы, пропуски, Говорун называет слово
+function nachatSlovo(zad) {
+  Q.slovo = zad.slovo.toLowerCase().split('');
+  Q.mesta = zad.propuski.slice();
+  skazat(T.zapis[zad.tip].replace('{slovo}', zad.slovo));
+  return Q.slovo;
+}
+
+// nachatNanizhi: слово с пропусками сверху; бусины его букв — в ряд, на месте пропуска — пустое место
+function nachatNanizhi(zad) {
+  var n = nachatSlovo(zad).length;
+  Q.uzly = Q.slovo.map((b, i) => B.svg('text', { 'class': 'zapis-bukva', x: xMesta(i, n), y: 110 }, sloj()));
+  Q.uzly.forEach((u, i) => { u.textContent = Q.mesta.indexOf(i) >= 0 ? '_' : Q.slovo[i].toUpperCase(); });
+  Q.slovo.forEach((b, i) => { if (Q.mesta.indexOf(i) < 0) { B.narisovat(sloj(), businaBukvy(b), xMesta(i, n), 290, 32, false); } });
+  Q.mesta.forEach(i => B.svg('circle', { 'class': 'slot', cx: xMesta(i, n), cy: 290, r: 32 }, sloj()));
+  otmetitTekushchuyu();
+  return Q.mesta;
+}
+
+// otmetitTekushchuyu: подсветить пропуск, который заполнять дальше
 function otmetitTekushchuyu() {
-  Q.uzly.forEach((u, i) => { u.classList.toggle('zapis-bukva--tek', i === Q.shag); u.classList.toggle('zapis-bukva--est', i < Q.shag); });
+  var imya = Q.tip === 'nanizhi' ? 'zapis-bukva--tek' : 'kletka--tek';
+  Q.uzly.forEach((u, i) => u.classList.toggle(imya, i === Q.mesta[Q.shag]));
   return Q.shag;
 }
 
-// bukvaNanizhi: набрал букву записи — бусина её цвета в ряд
+// nuzhnaBukva: какую букву вставить в текущий пропуск
+function nuzhnaBukva() {
+  var b = Q.slovo[Q.mesta[Q.shag]];
+  return b;
+}
+
+// bukvaNanizhi: вставил букву в пропуск — она встаёт в слово и становится бусиной
 function bukvaNanizhi(b) {
-  var verno = b === Q.bukvy[Q.shag];
-  var busina = { cvet: B.gruppaBukvy(b), forma: 'krug', bukva: b };
-  if (verno) { Q.sdelano.push(B.narisovat(sloj(), busina, xMesta(Q.shag, Q.bukvy.length), 290, 32, false)); B.klass(Q.sdelano[Q.shag], 'busina--nanizana', 600); Q.shag = Q.shag + 1; otmetitTekushchuyu(); }
-  else { B.klass(Q.uzly[Q.shag], 'busina--net', 500); skazat(T.zapis.neverno); }
-  if (verno && Q.shag === Q.bukvy.length) { window.Igra.resheno(); }
+  var verno = b === nuzhnaBukva();
+  var i = Q.mesta[Q.shag];
+  if (verno) { Q.uzly[i].textContent = b.toUpperCase(); Q.uzly[i].classList.add('zapis-bukva--est'); Q.sdelano.push(B.klass(B.narisovat(sloj(), businaBukvy(b), xMesta(i, Q.slovo.length), 290, 32, false), 'busina--nanizana', 600)); Q.shag = Q.shag + 1; otmetitTekushchuyu(); }
+  else { B.klass(Q.uzly[i], 'busina--net', 500); skazat(T.zapis.neverno.replace('{slovo}', Q.slovo.join('').toUpperCase())); }
+  if (verno && Q.shag === Q.mesta.length) { window.Igra.resheno(); }
   return verno;
 }
 
-// nachatZapishi: задание «запиши узор» — бусины узора и пустые клетки для букв
+// nachatZapishi: бусины узора-слова видны все; под ними клетки — буквы слова, пропуски пустые
 function nachatZapishi(zad) {
-  var n = zad.uzor.length;
-  zad.uzor.forEach((c, i) => B.narisovat(sloj(), { cvet: c, forma: 'krug', bukva: '' }, xMesta(i, n), 150, R, false));
-  Q.uzly = zad.uzor.map((c, i) => kletka(xMesta(i, n)));
-  skazat(T.zapis.zapishi);
+  var n = nachatSlovo(zad).length;
+  Q.slovo.forEach((b, i) => B.narisovat(sloj(), businaBukvy(b), xMesta(i, n), 150, R, false));
+  Q.uzly = Q.slovo.map((b, i) => kletka(xMesta(i, n)));
+  Q.uzly.forEach((k, i) => { if (Q.mesta.indexOf(i) < 0) { k.querySelector('text').textContent = Q.slovo[i].toUpperCase(); k.classList.add('kletka--dano'); } });
+  otmetitTekushchuyu();
   return Q.uzly;
 }
 
-// kletka: пустая клетка для буквы под бусиной узора
+// kletka: клетка для буквы под бусиной узора
 function kletka(x) {
   var g = B.svg('g', { 'class': 'kletka' }, sloj());
   B.svg('rect', { x: x - 30, y: 205, width: 60, height: 62, rx: 10 }, g);
@@ -145,28 +166,30 @@ function kletka(x) {
   return g;
 }
 
-// bukvaZapishi: набрал букву — годится буква из мемослова цвета бусины
+// bukvaZapishi: вставил букву в клетку-пропуск; все пропуски заполнены — сохранить Ctrl+S
 function bukvaZapishi(b) {
-  var verno = !Q.gotovo && B.gruppaBukvy(b) === Q.zad.uzor[Q.shag];
-  if (verno) { Q.uzly[Q.shag].querySelector('text').textContent = b.toUpperCase(); Q.bukvy.push(b); Q.shag = Q.shag + 1; }
-  else if (!Q.gotovo) { B.klass(Q.uzly[Q.shag], 'busina--net', 500); skazat(T.zapis.nevernoCvet); }
-  if (verno && Q.shag === Q.zad.uzor.length) { Q.gotovo = true; skazat(T.zapis.sohrani); }
+  var verno = !Q.gotovo && b === nuzhnaBukva();
+  if (verno) { Q.uzly[Q.mesta[Q.shag]].querySelector('text').textContent = b.toUpperCase(); Q.shag = Q.shag + 1; otmetitTekushchuyu(); }
+  else if (!Q.gotovo) { B.klass(Q.uzly[Q.mesta[Q.shag]], 'busina--net', 500); skazat(T.zapis.neverno.replace('{slovo}', Q.slovo.join('').toUpperCase())); }
+  if (verno && Q.shag === Q.mesta.length) { Q.gotovo = true; skazat(T.zapis.sohrani); }
   return verno;
 }
 
-// otmenit: Ctrl+Z — убрать последнюю бусину или букву
+// otmenit: Ctrl+Z — убрать последнюю вставленную букву (и её бусину)
 function otmenit() {
   var mozhno = Q.shag > 0 && (Q.tip === 'nanizhi' || Q.tip === 'zapishi');
+  var i = mozhno ? Q.mesta[Q.shag - 1] : -1;
   if (mozhno) { Q.shag = Q.shag - 1; Q.gotovo = false; skazat(T.zapis.otmena); }
-  if (mozhno && Q.tip === 'nanizhi') { Q.sdelano.pop().remove(); otmetitTekushchuyu(); }
-  if (mozhno && Q.tip === 'zapishi') { Q.bukvy.pop(); Q.uzly[Q.shag].querySelector('text').textContent = ''; }
+  if (mozhno && Q.tip === 'nanizhi') { Q.sdelano.pop().remove(); Q.uzly[i].textContent = '_'; Q.uzly[i].classList.remove('zapis-bukva--est'); }
+  if (mozhno && Q.tip === 'zapishi') { Q.uzly[i].querySelector('text').textContent = ''; }
+  otmetitTekushchuyu();
   return mozhno;
 }
 
-// sohranitUzor: Ctrl+S — записанный узор уходит в хранилище, задание решено
+// sohranitUzor: Ctrl+S — записанное слово-узор уходит в хранилище, задание решено
 function sohranitUzor() {
   var mozhno = Q.tip === 'zapishi' && Q.gotovo;
-  if (mozhno) { Q.gotovo = false; window.Igra.sohranitUzor(Q.bukvy.join('').toUpperCase()); window.Igra.resheno(T.zapis.sohraneno); }
+  if (mozhno) { Q.gotovo = false; window.Igra.sohranitUzor(Q.slovo.join('').toUpperCase()); window.Igra.resheno(T.zapis.sohraneno); }
   return mozhno;
 }
 
@@ -178,17 +201,18 @@ function obrazecMastera(dlina) {
   return o;
 }
 
-// uzorMastera: узор из 7 бусин — повтор из 3 бусин 2–3 цветов
-function uzorMastera() {
-  var cveta = B.peremeshat(T.cveta.map(c => c.id)).slice(0, 3);
-  var povtor = [cveta[0], cveta[1], B.sluchajnoe(cveta)];
-  return [0, 1, 2, 3, 4, 5, 6].map(i => povtor[i % 3]);
+// slovoMastera: случайное слово мастера с 1–2 пропусками (не первая буква)
+function slovoMastera(tip) {
+  var slovo = B.sluchajnoe(T.zapis.slovaMastera);
+  var mesta = slovo.split('').map((b, i) => i).filter(i => i > 0);
+  var propuski = B.peremeshat(mesta).slice(0, slovo.length > 3 ? 2 : 1).sort((a, b) => a - b);
+  return { tip: tip, slovo: slovo, propuski: propuski };
 }
 
-// zadanieMastera: задание мастера nomer — чётное: ряд, нечётное: запиши узор
+// zadanieMastera: задание мастера nomer — ряд, слово-бусины, ряд, слово-узор…
 function zadanieMastera(nomer) {
   var dlina = 2 + Math.floor(Math.random() * 3);
-  var z = { tip: 'zapishi', uzor: uzorMastera() };
+  var z = slovoMastera(nomer % 4 === 1 ? 'nanizhi' : 'zapishi');
   if (nomer % 2 === 0) { z = { tip: 'ryad', obrazec: obrazecMastera(dlina), pokazano: dlina * 2, dobavit: Math.min(dlina + 1, 12 - dlina * 2) }; }
   return z;
 }
@@ -204,8 +228,8 @@ function postroitLegendu() {
 function bukva(b) {
   var p = Q.palitra.filter(x => x.b.bukva === b)[0];
   if (Q.tip === 'ryad' && p) { vybratRyad(p); }
-  else if (Q.tip === 'nanizhi' && Q.shag < Q.bukvy.length) { bukvaNanizhi(b); }
-  else if (Q.tip === 'zapishi' && Q.shag <= Q.zad.uzor.length) { bukvaZapishi(b); }
+  else if (Q.tip === 'nanizhi' && Q.shag < Q.mesta.length) { bukvaNanizhi(b); }
+  else if (Q.tip === 'zapishi' && Q.shag < Q.mesta.length) { bukvaZapishi(b); }
   return b;
 }
 
@@ -225,7 +249,7 @@ function podskazka() {
 // nachat: задание nomer экрана ekran (у мастера задание придумывает программа)
 function nachat(ekran, nomer) {
   var zad = ekran === 'master' ? zadanieMastera(nomer) : T[ekran].zadaniya[nomer];
-  Q = { zad: zad, tip: zad.tip || 'ryad', shag: 0, oshibok: 0, palitra: [], sloty: [], bukvy: [], uzly: [], sdelano: [], gotovo: false };
+  Q = { zad: zad, tip: zad.tip || 'ryad', shag: 0, oshibok: 0, palitra: [], sloty: [], slovo: [], mesta: [], uzly: [], sdelano: [], gotovo: false };
   postroitLegendu();
   ({ ryad: nachatRyad, nanizhi: nachatNanizhi, zapishi: nachatZapishi })[Q.tip](zad);
   return zad;
