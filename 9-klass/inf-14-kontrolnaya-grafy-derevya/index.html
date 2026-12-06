@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Контрольная «Графы и деревья» — 9 класс</title>
+<link rel="stylesheet" href="../../lib/grafy-seti/grafy-seti.css">
+<link rel="stylesheet" href="urok.css">
+</head>
+<body>
+<header class="shapka"><h1>Контрольная «Графы и деревья»</h1><nav class="vkladki" id="vkladki" hidden></nav></header>
+
+<section class="ekran" id="start">
+  <div class="centr">
+    <h2>Контрольная работа «Графы и деревья»</h2>
+    <p id="podzagolovok"></p>
+    <ul class="pravila" id="start-pravila"></ul>
+    <div id="start-vvod">
+      <p><label>Фамилия и имя: <input id="fio" autocomplete="off"></label></p>
+      <p class="varianty" id="varianty"></p>
+      <p><button type="button" class="glav" id="k-nachat">Начать</button></p>
+    </div>
+    <div id="start-idet" hidden>
+      <p>Работа идёт: <b id="start-kto"></b></p>
+      <p><button type="button" class="glav" id="k-prodolzhit">Продолжить</button></p>
+    </div>
+    <p><label>Кодовое слово: <input id="slovo" type="password" autocomplete="off"></label>
+       <button type="button" id="k-zanovo">Новая смена / начать заново</button></p>
+    <p class="net" id="start-soobshchenie"></p>
+  </div>
+</section>
+
+<section class="ekran" id="z1" hidden></section>
+<section class="ekran" id="z2" hidden></section>
+<section class="ekran" id="z3" hidden></section>
+<section class="ekran" id="z4" hidden></section>
+
+<section class="ekran" id="itog" hidden>
+  <div class="centr">
+    <h2>Итог</h2>
+    <p id="itog-kto"></p>
+    <table id="itog-tablica"></table>
+    <p id="itog-summa"></p>
+    <p><button type="button" class="glav" id="k-zavershit">Завершить работу</button>
+       <button type="button" id="k-tochno" hidden>Точно завершить? Задачи больше не сдать</button></p>
+  </div>
+</section>
+
+<script src="../../lib/menu-ekranov/menu-ekranov.js"></script>
+<script src="../../lib/slova/slova.js"></script>
+<script src="../../lib/grafy-seti/grafy-seti.js"></script>
+<script src="../../lib/grafy-seti/derevo-vyrazheniya.js"></script>
+<script src="dannye.js"></script>
+<script src="tekst.js"></script>
+<script src="proverka.js"></script>
+<script src="urok.js"></script>
+</body>
+</html>

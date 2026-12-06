@@ -1,0 +1,24 @@
+/* Контрольная «Графы и деревья» — печать (razdatka.html) и ключ учителя (uchitel.html), A4 книжная */
+@page{size:A4 portrait;margin:12mm}
+body{font:12pt/1.4 "Segoe UI",Arial,sans-serif;color:#000;margin:0 auto;max-width:186mm}
+h1{font-size:17pt;margin:0 0 2mm}
+h2{font-size:14pt;margin:0 0 2mm}
+h3{font-size:12pt;margin:0 0 1.5mm}
+p{margin:1mm 0}
+svg{display:block;max-width:100%;height:auto;margin:0 auto}
+.vhod{margin:20mm auto;text-align:center}
+.variant{break-after:page}
+.variant:last-child{break-after:auto}
+.zadacha{border:1px solid #999;border-radius:3mm;padding:2mm 3mm;margin-bottom:3mm;break-inside:avoid}
+.z1 svg{max-height:62mm;width:auto}
+.z2 svg{max-height:78mm;width:auto}
+.z3 .gs-dk-matr,.z3 table{font-size:10pt}
+.z4 svg{max-height:30mm;width:auto}
+.zapis{font:bold 15pt "Segoe UI",Arial,sans-serif;letter-spacing:.5pt}
+.otvet{margin-top:2mm}
+.otvety{border-collapse:collapse;margin:2mm 0 4mm;font-size:10.5pt}
+.otvety td,.otvety th{border:1px solid #888;padding:1mm 2mm;vertical-align:top}
+.pravila{font-size:10.5pt;margin:0 0 4mm}
+.net{color:#b3261e;font-weight:bold}
+.pechat{position:fixed;top:8px;right:8px}
+@media print{.pechat,.vhod{display:none}}
