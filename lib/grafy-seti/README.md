@@ -21,6 +21,7 @@
 | `itogUroka(tab, tekst, S, zadach, voprosy)` | таблица «задача × вопрос» и «Верных ответов: N из M» |
 | `svgDejkstry(g, sost)`, `mestaVesov(g)`, `matricaVesov(g)` | граф с ценами рёбер (стрелки-треугольники; ненаправленный — `gs-nenapr`), место цены без перекрытий, таблица цен «строка — откуда, столбец — куда»; геометрия — как `dejkstra.py` |
 | `tablicaDejkstry(g, sost)`, `pustoeDejkstry(strok)` | таблица учителя: шапка — вершины, строки — шаги; обведено число и вершина в шапке (учитель 05.12 00:31), зачёркнутый столбец |
+| `tablicaSVyborom(g, vopros, vybor)` | таблица учителя в конце счёта; из равных минимумов строки обводится `vybor(строка, равные)` (контрольная inf-14: как обвёл ученик); без `vybor` — первый, как `shagiDejkstry` |
 | `shagiDejkstry(g, vopros)`, `otvetDejkstry(g, vopros)` | способ учителя (razbory.md, Экран 3) для `{vid:'vse'|'bez'|'cherez', x}`: строка и обводка минимума — отдельные шаги; ДРАКОН-лист `drakon-list-dejkstra.md` |
 | `pokazatDejkstru(el, g, {ris, instrumenty, klyuch, strok})` | схема или таблица цен и таблица Дейкстры на экране; инструменты: число, кружок, зачеркнуть столбец, ластик, «∞» |
 | `trenazherDejkstry(knopki, tekst, g, vopros, v)` | тренажёр: ребёнок пишет каждую клетку и обводит минимум, программа объясняет ошибку; «Шаг» — за него |

@@ -45,10 +45,13 @@ function mestaVolny(g, sost) {
 }
 
 /* ---------- задача 3: Дейкстра «через X» ---------- */
-// gotovayaTablica: клетки таблицы учителя в конце счёта {«строка-вершина»: текст}
-function gotovayaTablica(g) {
-  var sp = G.shagiDejkstry(g, g.vopros);
-  return sp[sp.length - 1].sost.kl;
+// kakObvel: из равных минимумов строки r — тот, что обвёл ученик (не обвёл — первый); учитель 05.12 22:06: «равные — любая»
+function kakObvel(sost) {
+  return (r, ravnye) => ravnye.filter(v => (sost.obv || []).indexOf(r + '-' + v) >= 0).concat(ravnye)[0];
+}
+// gotovayaTablica: клетки таблицы учителя в конце счёта {«строка-вершина»: текст}; равные минимумы — как у ученика
+function gotovayaTablica(g, sost) {
+  return G.tablicaSVyborom(g, g.vopros, kakObvel(sost || {})).kl;
 }
 // poKletkam: ключи клеток по строкам, в строке — по шапке
 function poKletkam(g, kl) {
@@ -57,7 +60,7 @@ function poKletkam(g, kl) {
 }
 // mestaDejkstry: каждая заполненная клетка таблицы учителя
 function mestaDejkstry(g, sost) {
-  var kl = gotovayaTablica(g);
+  var kl = gotovayaTablica(g, sost);
   return poKletkam(g, kl).map(k => mesto('строка ' + (Number(k.split('-')[0]) + 1) + ', столбец ' + k.split('-')[1],
     G.normBesk(kl[k]), G.normBesk(tekst(sost.kl[k]))));
 }
