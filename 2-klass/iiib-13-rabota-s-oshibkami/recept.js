@@ -264,11 +264,26 @@ function migat(id, n) {
   return stroka;
 }
 
-// otvetKnopki: ответ на кнопку быстрой реплики
+// vybratOtvet: ответ — строка или случайный из списка
+function vybratOtvet(otvet) {
+  var t = otvet;
+  if (Array.isArray(otvet)) { t = otvet[Math.floor(Math.random() * otvet.length)]; }
+  return t;
+}
+
+// otvetit: персонаж отвечает: Печкин — на панели, остальные — в ленте
+function otvetit(id, kto, otvet) {
+  var t = vybratOtvet(otvet);
+  if (kto === 'pechkin') { skazat(t); }
+  if (kto !== 'pechkin') { setTimeout(function () { vLentu(id, kto, t, true); sohranit(); }, 400); }
+  return t;
+}
+
+// otvetKnopki: ответ на кнопку быстрой реплики; «Тут не сходится?» — Печкин ищет строку
 function otvetKnopki(id, k) {
   vLentu(id, 'ya', k.tekst, true);
-  if (k.kto === 'pechkin') { tutNeShoditsya(id); }
-  if (k.kto !== 'pechkin') { setTimeout(function () { vLentu(id, k.kto, k.otvet, true); sohranit(); }, 400); }
+  if (k.otvet === 'tut') { tutNeShoditsya(id); }
+  if (k.otvet !== 'tut') { otvetit(id, k.kto, k.otvet); }
   return sohranit();
 }
 
@@ -297,8 +312,7 @@ function najtiKlyuch(vopros) {
 function sprosit(id, vopros) {
   var v = String(vopros || '').trim(), k = najtiKlyuch(v);
   if (v) { vLentu(id, 'ya', v, true); }
-  if (v && k && k.kto === 'pechkin') { skazat(k.otvet); }
-  if (v && k && k.kto !== 'pechkin') { setTimeout(function () { vLentu(id, k.kto, k.otvet, true); sohranit(); }, 400); }
+  if (v && k) { otvetit(id, k.kto, k.otvet); }
   if (v && !k) { skazat(TEKST.PECHKIN.nePonyal); }
   return sohranit();
 }
