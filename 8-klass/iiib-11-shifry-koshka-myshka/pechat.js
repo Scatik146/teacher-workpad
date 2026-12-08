@@ -3,7 +3,8 @@
    Очередь (образец элементов):
      { uzel: <текстовый узел>, tekst:'Узел 1…', i:0 }   — набрать строку
      { pauza: 1200, mesto: <элемент>, nachalo: 0 }       — мигающий курсор до начала
-     { posle: function () { … } }                        — сделать, когда всё перед этим допечатано */
+     { posle: function () { … } }                        — сделать, когда всё перед этим допечатано
+     { enter: true, mesto: <элемент>, podskazka: <элемент> } — курсор мигает, ждём Enter (учитель 09.12 00:55) */
 var PECHAT = { ochered: [], tajmer: 0, kursor: null, znakov: 1, takt: 16 };
 
 // kursorPechati: мигающий курсор █ (один на страницу)
@@ -43,6 +44,25 @@ function shagPauzy(z) {
   if (Date.now() - z.nachalo >= z.pauza) { PECHAT.ochered.shift(); }
 }
 
+// shagEnter: курсор мигает на месте и видна подсказка, пока не нажат Enter
+function shagEnter(z) {
+  if (!z.pokazano) { z.pokazano = true; z.mesto.appendChild(kursorPechati()); z.podskazka.hidden = false; }
+  if (z.nazhato) { z.podskazka.hidden = true; PECHAT.ochered.shift(); }
+}
+
+// nazhatEnter: Enter (или щелчок по подсказке) — отпустить ожидание в начале очереди
+function nazhatEnter() {
+  var z = PECHAT.ochered[0];
+  if (z && z.enter) { z.nazhato = true; }
+}
+
+// zhdatEnter: в очередь — ожидание Enter
+function zhdatEnter(mesto, podskazka) {
+  PECHAT.ochered.push({ enter: true, mesto: mesto, podskazka: podskazka, pokazano: false, nazhato: false });
+  podskazka.onclick = nazhatEnter;
+  if (!PECHAT.tajmer) { PECHAT.tajmer = setInterval(taktPechati, PECHAT.takt); }
+}
+
 // ostanovitPechat: очередь пуста — таймер стоп, курсор убрать
 function ostanovitPechat() {
   clearInterval(PECHAT.tajmer); PECHAT.tajmer = 0;
@@ -53,6 +73,7 @@ function ostanovitPechat() {
 function taktPechati() {
   var z = PECHAT.ochered[0];
   if (!z) { ostanovitPechat(); }
+  else if (z.enter) { shagEnter(z); }
   else if (z.pauza !== undefined) { shagPauzy(z); }
   else if (z.posle) { PECHAT.ochered.shift(); z.posle(); }
   else { shagTeksta(z); }
@@ -72,9 +93,12 @@ function dopechatat() {
   PECHAT.ochered = [];
   ochered.forEach(function (z) {
     if (z.uzel) { z.uzel.nodeValue = z.tekst; }
+    if (z.enter) { z.podskazka.hidden = true; }
     if (z.posle) { z.posle(); }
   });
   ostanovitPechat();
 }
 
-var Pechat = { napechatat: napechatat, dopechatat: dopechatat };
+var Pechat = { napechatat: napechatat, dopechatat: dopechatat, zhdatEnter: zhdatEnter, nazhatEnter: nazhatEnter };
+
+document.addEventListener('keydown', function (e) { if (e.key === 'Enter') { nazhatEnter(); } });

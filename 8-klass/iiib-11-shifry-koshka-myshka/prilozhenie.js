@@ -599,11 +599,14 @@ function pokazatStatus() {
   el('st-kot').textContent = ohota > 0 ? T.kot.ohotaStatus + ' · ' + Math.ceil(ohota / 1000) + ' с' : T.kot.spit;
 }
 
-// pechatVhoda: курсор, заголовок, строки загрузки по одной с паузой «проверки», сюжет; потом кнопки
+// pechatVhoda: курсор ждёт Enter; заголовок и загрузка построчно; сюжет — абзац за абзацем, каждый по Enter; потом кнопки
 function pechatVhoda(knopki) {
-  Pechat.napechatat(el('v-nazvanie'), null, 1500);
+  var enter = el('v-enter');
+  Pechat.zhdatEnter(el('v-nazvanie'), enter);
+  Pechat.napechatat(el('v-nazvanie'));
   Array.from(el('v-zagruzka').children).forEach(function (stroka) { Pechat.napechatat(stroka, null, 400); });
-  Pechat.napechatat(el('v-syuzhet'), function () { knopki.hidden = false; }, 600);
+  Array.from(el('v-syuzhet').children).forEach(function (abzac) { Pechat.zhdatEnter(abzac, enter); Pechat.napechatat(abzac); });
+  Pechat.napechatat(knopki, function () { knopki.hidden = false; });
 }
 
 // pokazatVhod: заставка, загрузка терминала, сюжет
@@ -706,7 +709,7 @@ function perejti(id) {
 }
 
 // novayaSmena: начать заново для следующего ученика
-function novayaSmena() { S = Slova.zanovo(KLYUCH, novoeSostoyanie); rezhim = 'komanda'; pokazatEkran(S.ekran); }
+function novayaSmena() { Pechat.dopechatat(); napechatano = { cel: 0, masterskaya: '' }; S = Slova.zanovo(KLYUCH, novoeSostoyanie); rezhim = 'komanda'; pokazatEkran(S.ekran); }
 
 /* ---------- запуск ---------- */
 
@@ -715,10 +718,16 @@ function zapolnitUzel(k) {
   return function () { T.uzly[k - 1].novye.forEach(function (id) { S.nauchen[id] = true; }); S.projden[k] = true; };
 }
 
+// voitiPoEnter: на заставке, когда всё допечатано, Enter — войти в бункер
+function voitiPoEnter(e) {
+  if (e.key === 'Enter' && S.ekran === 'vhod' && !el('v-knopki').hidden) { perejti('u1'); }
+}
+
 // privyazatKnopki: Enter в терминале, таймер строки состояния (s — загруженное состояние)
 function privyazatKnopki(s) {
   S = s;
   el('komanda').addEventListener('keydown', function (e) { if (e.key === 'Enter') { vvodStroki(); } });
+  document.addEventListener('keyup', voitiPoEnter);
   setInterval(pokazatStatus, 1000);
 }
 

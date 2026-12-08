@@ -26,6 +26,7 @@ button:disabled { opacity:.4; cursor:default; }
 input, select { font:inherit; background:#000; color:var(--zel); border:1px solid var(--zel2); border-radius:5px; padding:3px 6px; }
 input.otvet { font-size:24px; width:100%; max-width:420px; text-transform:uppercase; }
 .ryad { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:6px 0; }
+.ryad[hidden], .dve[hidden] { display:none; }
 .dve { display:grid; grid-template-columns:minmax(0, 11fr) minmax(0, 10fr); gap:14px; align-items:start; }
 #terminal { background:#000; border:2px solid var(--zel2); border-radius:10px; padding:10px 12px; height:430px; overflow-y:auto; box-shadow:0 0 18px rgba(57,255,122,.18) inset; white-space:pre-wrap; word-break:break-all; }
 #terminal .vvod { color:#c8ffd9; }
@@ -53,6 +54,7 @@ table.slovar td { border:1px solid var(--lin); padding:2px 6px; }
 ul { margin:4px 0; padding-left:22px; }
 .zagruzka { min-height:150px; }
 .kursor { animation:migat 1s steps(1) infinite; }
+.enter { cursor:pointer; }
 @keyframes migat { 50% { opacity:0; } }
 </style>
 </head>
@@ -69,6 +71,7 @@ ul { margin:4px 0; padding-left:22px; }
     <div class="ramka zagruzka" id="v-zagruzka"></div>
     <div class="ramka" id="v-syuzhet"></div>
     <div class="ryad" id="v-knopki"></div>
+    <p class="zhelt enter" id="v-enter" hidden>[ ENTER ] — дальше</p>
   </section>
 
   <section id="uzel" hidden>
@@ -106,7 +109,7 @@ ul { margin:4px 0; padding-left:22px; }
 <script src="../../lib/slova/slova.js"></script>
 <script src="shifry.js?v=2026-12-08b"></script>
 <script src="tekst.js?v=2026-12-09b"></script>
-<script src="pechat.js?v=2026-12-09b"></script>
-<script src="prilozhenie.js?v=2026-12-09d"></script>
+<script src="pechat.js?v=2026-12-09c"></script>
+<script src="prilozhenie.js?v=2026-12-09e"></script>
 </body>
 </html>
