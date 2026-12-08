@@ -121,6 +121,7 @@ function polozhit(id) {
   var mesto = S.sloty.length < slotovDostupno();
   if (mesto) { S.sloty.push({ id: id, k: kopiya(NACHALNYE_KLYUCHI[id]) }); }
   if (mesto && S.ispolzovano[id]) { koshkaGovorit(podstavit(T.kot.povtor, { i: T.instrumenty[id].imya })); }
+  if (mesto && id === 'vizhener' && uzelDannye().sovet) { vyvesti(uzelDannye().sovet, 'zhelt'); }
   if (!mesto) { vyvesti('Слотов нет: чтобы взять новый инструмент, выброси один (✕).', 'err'); }
   sohranit(); pokazatMashinku();
   return mesto;
