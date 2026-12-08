@@ -377,6 +377,13 @@ function yazykNazad(t, kniga) {
   return r.join(' ');
 }
 
+// zamenaPoTablice: каждая буква — знаком из готовой таблицы { 'а': '𐍐', … } (анбур); нет в таблице — как есть
+function zamenaPoTablice(t, tablica) {
+  var r = '';
+  bukvy(String(t).toLowerCase()).forEach(function (b) { r = r + (tablica[b] || b); });
+  return r;
+}
+
 /* ---------- средний слой: набор слотов ---------- */
 
 // primenit: один инструмент к тексту (slovar — для Хаффмана)
@@ -523,7 +530,7 @@ function proveritVhod(n, login, parol) {
 var Shifry = {
   ABC: ABC, PAD: PAD, PROBEL: PROBEL, BAZA: BAZA,
   normalizovat: normalizovat, cezar: cezar, vizhener: vizhener, zamena: zamena, zamenaNazad: zamenaNazad,
-  tablicaZameny: tablicaZameny, tablica: tablica, tablicaShifra: tablicaShifra, tablicaNazad: tablicaNazad,
+  tablicaZameny: tablicaZameny, zamenaPoTablice: zamenaPoTablice, tablica: tablica, tablicaShifra: tablicaShifra, tablicaNazad: tablicaNazad,
   marshrut: marshrut, poryadokStolbcov: poryadokStolbcov, shum: shum, shumNazad: shumNazad,
   slovarHaffmana: slovarHaffmana, haffman: haffman, haffmanNazad: haffmanNazad,
   slovoBunkera: slovoBunkera, yazyk: yazyk, knigaBunkera: knigaBunkera, yazykNazad: yazykNazad,

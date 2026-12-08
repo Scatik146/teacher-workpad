@@ -18,6 +18,8 @@
   code{font:15px Consolas,monospace;background:#f0f3f8;padding:0 3px}
   ul,ol{margin:4px 0 4px 22px;padding:0}
   a{color:#0a8fb0}
+  @font-face{font-family:'Noto Sans Old Permic';src:url('../../lib/fonts/noto-sans-old-permic/NotoSansOldPermic-Regular.ttf');font-display:swap}
+  table.anbur td{font-family:'Segoe UI',Arial,'Noto Sans Old Permic',sans-serif}
   @media print{ main{padding:0} }
 </style>
 </head>
@@ -32,6 +34,7 @@
     <tr><td>Приложение ученика (7 экранов)</td><td><a href="index.html">index.html</a></td><td>на каждом ноутбуке; «Новая смена» — для следующей группы</td></tr>
     <tr><td>Карта бункера с терминалами</td><td><a href="doska.html">doska.html</a></td><td>на электронной доске, во весь экран (F11)</td></tr>
     <tr><td>Памятка мышки, A4 книжная</td><td><a href="razdatka.html">razdatka.html</a></td><td>2 страницы — один лист с двух сторон на ученика</td></tr>
+    <tr><td>Справочник мышки — домашнее задание</td><td><a href="spravochnik.html">spravochnik.html</a></td><td>после урока, на дом; ответы — ниже, раздел «Ответы справочника»</td></tr>
   </table>
 
   <h2>До урока (5 минут)</h2>
@@ -68,6 +71,11 @@
   <h2>Ответы</h2>
   <table id="otvety"><tr><th>Задание</th><th>Ответ</th></tr></table>
 
+  <h2>Ответы справочника (домашнее задание)</h2>
+  <p>Справочник мышки — <a href="spravochnik.html">spravochnik.html</a>: по разделу на каждый шифр, задание в рамке и финал из четырёх вариантов. Пробел — _, пустые клетки таблицы — ·.</p>
+  <table id="otvety-dz"><tr><th>Задание</th><th>Сообщение</th><th>Ответ</th></tr></table>
+  <p>Хаффман: при равных числах дерево может выйти другим. Верно, если частая буква получила код не длиннее редкой и ни один код не начинается с другого кода.</p>
+
   <h2>Вывод (3 минуты)</h2>
   <ol id="vyvod"></ol>
   <div class="vazhno">Мост к следующему уроку: на следующем уроке расшифровываем сообщения вместе с Алисой — посмотрим, что из сегодняшних шифров она вскроет.</div>
@@ -82,8 +90,9 @@
   <h2>Источники фактов</h2>
   <ul id="istochniki"></ul>
 </main>
-<script src="shifry.js?v=2026-12-08b"></script>
-<script src="tekst.js?v=2026-12-09h"></script>
-<script src="kanva.js?v=2026-12-09g"></script>
+<script src="../../2-klass/iiib-11-sozdat-tekstovyj-dokument/tekst.js?v=2026-12-09a"></script>
+<script src="shifry.js?v=2026-12-09j"></script>
+<script src="tekst.js?v=2026-12-09j"></script>
+<script src="kanva.js?v=2026-12-09j"></script>
 </body>
 </html>

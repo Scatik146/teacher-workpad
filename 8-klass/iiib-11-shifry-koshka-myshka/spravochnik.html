@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Справочник мышки: шифры и коды — домашнее задание (ИИИБ, 8 класс, урок 11)</title>
+<style>
+@font-face { font-family:'Noto Sans Old Permic'; src:url('../../lib/fonts/noto-sans-old-permic/NotoSansOldPermic-Regular.ttf'); font-display:swap; }
+@page { size:A4 portrait; margin:12mm; }
+* { box-sizing:border-box; }
+body { margin:0; background:#eef1f4; color:#111; font:11pt/1.35 'Segoe UI', Arial, sans-serif; }
+main { width:186mm; margin:10px auto; background:#fff; padding:6mm; }
+h1 { font-size:18pt; margin:0 0 1mm; } h2 { font-size:14pt; margin:5mm 0 1.5mm; border-bottom:1.5px solid #444; padding-bottom:0.5mm; }
+h3 { font-size:11pt; margin:2mm 0 0.5mm; }
+p { margin:1mm 0; } ol, ul { margin:0.5mm 0; padding-left:6mm; }
+.meta { color:#555; font-size:10pt; }
+section { break-inside:avoid; }
+section.stranica { break-before:page; }
+table { border-collapse:collapse; margin:1mm 0; font-size:10pt; }
+th, td { border:1px solid #888; padding:0.6mm 1.5mm; text-align:center; }
+.alfavit td { padding:0.4mm 0.5mm; min-width:5mm; }
+.alfavit tr:last-child td { color:#666; font-size:8pt; }
+.anbur { font-family:'Noto Sans Old Permic', 'Segoe UI', sans-serif; font-size:13pt; }
+.setka td { width:9mm; height:9mm; }
+.primer { background:#f4f6f9; border-left:3px solid #777; padding:1mm 2mm; }
+.dz { border:1.5px solid #222; border-radius:2.5mm; padding:2mm 3mm; margin:2mm 0; }
+.dz b.zag { display:block; }
+.liniya { border-bottom:1px solid #555; height:9mm; }
+.derevo { border:1px dashed #888; height:45mm; margin:1mm 0; }
+.dz table:not(.setka) td { min-width:15mm; height:7mm; }
+.variant .setka td { width:7mm; height:7mm; }
+.variant { margin:2mm 0; padding:1.5mm 3mm; }
+.ramka { border:1px solid #888; border-radius:2mm; padding:1.5mm 3mm; margin:1.5mm 0; }
+.variant { border:1.5px solid #222; border-radius:2.5mm; padding:2mm 3mm; margin:2.5mm 0; break-inside:avoid; }
+.dve { display:grid; grid-template-columns:auto 1fr; gap:4mm; align-items:start; }
+.knopki { text-align:center; margin:8px; }
+@media print { body { background:#fff; } main { margin:0; padding:0; width:auto; } .knopki { display:none; } }
+</style>
+</head>
+<body>
+<div class="knopki"><button id="pechat">Печать</button></div>
+<main>
+  <section>
+    <h1>Справочник мышки: шифры и коды</h1>
+    <div class="meta" id="meta"></div>
+    <h2>Как устроен шифр</h2>
+    <ol id="klyuch"></ol>
+    <p><b>Шифр и код.</b> Шифр прячет смысл, и без ключа его не прочитать. Код просто заменяет знаки другими (азбука Морзе, код Хаффмана) — секрета в нём нет.</p>
+    <h3>Алфавит по кругу (Ё — тоже буква; после Я снова А)</h3>
+    <table class="alfavit" id="alfavit"></table>
+    <h3>Как ключ попадает к адресату</h3>
+    <ul id="dostavka"></ul>
+    <div class="ramka"><b>Двухфакторная аутентификация</b> — вход по двум разным признакам: <b>знаю</b> (пароль, ПИН), <b>имею</b> (телефон, код с другого устройства) или <b>являюсь</b> (отпечаток пальца, лицо). Украли пароль — без второго признака не войти.</div>
+    <div class="ramka"><b>Главное правило:</b> какой бы надёжной ни была защита, лучшее — не писать в переписке лишнего.</div>
+    <p><b>Домашнее задание</b> — в рамке после каждого шифра: зашифруй сообщение прямо на листе. В конце — финальное задание, вариант назовёт учитель.</p>
+  </section>
+
+  <div id="instrumenty"></div>
+
+  <section class="stranica">
+    <h2>Финал: зашифруй сообщение</h2>
+    <p>Сообщение: <b id="final-soobshchenie"></b>. Пробел пиши как _, пустые клетки таблицы — ·.</p>
+    <p>Мой вариант: ______</p>
+    <div id="varianty"></div>
+  </section>
+</main>
+<script src="../../2-klass/iiib-11-sozdat-tekstovyj-dokument/tekst.js?v=2026-12-09a"></script>
+<script src="shifry.js?v=2026-12-09j"></script>
+<script src="tekst.js?v=2026-12-09j"></script>
+<script src="spravochnik.js?v=2026-12-09a"></script>
+</body>
+</html>
