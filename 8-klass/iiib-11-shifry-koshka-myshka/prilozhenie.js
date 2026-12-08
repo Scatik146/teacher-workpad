@@ -215,6 +215,37 @@ function pokazatSloty() {
   }
 }
 
+// klyuchSlota: ключ одного слота словами («сдвиг 3», «слово КОТ», …); slovar — словарь Хаффмана этого сообщения
+function klyuchSlota(slot, slovar) {
+  var k = slot.k || {}, r = '';
+  if (slot.id === 'cezar') { r = 'сдвиг ' + k.sdvig; }
+  if (slot.id === 'vizhener') { r = 'слово-ключ ' + k.slovo; }
+  if (slot.id === 'zamena') { r = T.imenaKlyuchej[k.alfavit] + ', слово-ключ ' + k.slovo; }
+  if (slot.id === 'tablica') { r = 'таблица ' + k.shirina + ' столбца, пишем ' + T.imenaKlyuchej[k.zapolnit] + ', читаем ' + T.imenaKlyuchej[k.chitat] + (k.stolbcy ? ', столбцы по слову ' + k.stolbcy : ''); }
+  if (slot.id === 'shum') { r = 'шум, шаг ' + k.shag; }
+  if (slot.id === 'haffman') { r = 'словарь Хаффмана ' + JSON.stringify(slovar || {}).replace(/["{}]/g, '').replace(/:/g, '='); }
+  if (slot.id === 'yazyk') { r = 'книга бункера'; }
+  return r;
+}
+
+// klyuchiPaketa: все ключи машинки одной строкой
+function klyuchiPaketa(z) {
+  var r = [];
+  S.sloty.forEach(function (slot) { r.push(klyuchSlota(slot, z.slovar)); });
+  return r.join('; ');
+}
+
+// strokaKlyuchej: что происходит с ключами при этом способе доставки
+function strokaKlyuchej(z) {
+  var d = dostavkaUzla(), r = 'Ключи: способ не выбран — команда key.';
+  if (S.sloty.length === 0) { r = ''; }
+  else if (d === 'zaranee') { r = 'Ключи не передаются: вы с адресатом договорились заранее (' + klyuchiPaketa(z) + ').'; }
+  else if (d === 'paket') { r = 'В том же пакете уйдут ключи: ' + klyuchiPaketa(z); }
+  else if (d === 'terminal') { r = 'Ключи уйдут по второму каналу, через терминал ' + S.klyuch.n + ': ' + klyuchiPaketa(z); }
+  else if (d === 'zamok') { r = 'Ключи уйдут зашифрованными открытым ключом адресата 7F-3A-C1-09 — прочитать их нельзя.'; }
+  return r;
+}
+
 // pokazatProsmotr: сообщение → после каждого слоя → что уйдёт в канал
 function pokazatProsmotr() {
   var b = el('u-prosmotr'), z = Shifry.zashifrovat(soobshchenieUzla(), S.sloty);
@@ -225,6 +256,7 @@ function pokazatProsmotr() {
     b.appendChild(sozdat('div', 'sloj', tekst));
   });
   b.appendChild(sozdat('div', 'itog', 'В канал уйдёт: ' + z.itog));
+  if (strokaKlyuchej(z)) { b.appendChild(sozdat('div', dostavkaUzla() === 'paket' ? 'kot-replika' : 'sin', strokaKlyuchej(z))); }
   var o = oshibkaSlotov();
   if (o) { b.appendChild(sozdat('div', 'err', o)); }
 }
@@ -388,7 +420,7 @@ function komandaKey(chasti) {
   if (u >= 4 && sp === 'public') { S.klyuch = { sposob: 'zamok', n: 0 }; vyvesti('Открытый ключ адресата: 7F-3A-C1-09. Твои ключи зашифрованы им — расшифровать их может только закрытый ключ адресата.', 'sin'); }
   if (u === 5 && sp === 'paket') { S.klyuch = { sposob: 'paket', n: 0 }; vyvesti('Ключи положены в пакет.', 'tusk'); }
   if (u >= 3 && ['ssh', 'public', 'paket'].indexOf(sp) < 0) { vyvesti(u === 3 ? 'key ssh логин@10.13.0.M — другой терминал' : 'key public' + (u === 5 ? '  или  key ssh логин@10.13.0.M' : ''), 'err'); }
-  sohranit(); pokazatStatus();
+  sohranit(); pokazatStatus(); pokazatProsmotr();
 }
 
 // komandaStatus: задача узла
@@ -428,7 +460,7 @@ function prinyatParol(parol) {
   if (da && o.cel === 'klyuch' && o.n === S.sv.n) { vyvesti('Это тот же терминал. Второй канал — через другой терминал.', 'err'); da = false; }
   if (da && o.cel === 'klyuch') { S.klyuch = { sposob: 'terminal', n: o.n }; vyvesti('Второй канал открыт: ключи передаются через ' + Shifry.ipTerminala(o.n) + '.', 'sin'); }
   if (da && o.cel === 'sv') { otkrytSvyaz(o); }
-  sprosit('komanda', '>', false); ozhid = null; sohranit(); pokazatStatus();
+  sprosit('komanda', '>', false); ozhid = null; sohranit(); pokazatStatus(); pokazatProsmotr();
 }
 
 // otkrytSvyaz: связь с терминалом открыта
@@ -494,7 +526,9 @@ function otpravit() {
     if (S.zasvecheny[S.sv.n]) { zapomnitInstrument(); }
     var ohota = raschetOhoty();
     gonka = { start: Date.now(), D: uzelDannye().D, ohota: ohota, sloj: 0, proshlo: 0, ohotaShla: Date.now() < S.ohotaDo };
-    vyvesti('Пакет ушёл в канал: ' + Shifry.zashifrovat(soobshchenieUzla(), S.sloty).itog.slice(0, 80) + '…', 'zhelt');
+    var z = Shifry.zashifrovat(soobshchenieUzla(), S.sloty);
+    vyvesti('Пакет ушёл в канал: ' + z.itog.slice(0, 80) + (z.itog.length > 80 ? '…' : ''), 'zhelt');
+    if (dostavkaUzla() === 'paket') { vyvesti('+ в пакете ключи: ' + klyuchiPaketa(z), 'zhelt'); }
     if (dostavkaUzla() === 'paket') { koshkaGovorit(T.kot.paket); }
     if (gonka.ohotaShla && dostavkaUzla() === 'terminal') { koshkaGovorit(T.kot.ohota); }
     gonka.tajmer = setInterval(shagGonki, 250);
