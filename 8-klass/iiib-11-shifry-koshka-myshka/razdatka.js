@@ -19,7 +19,7 @@ function zapolnitKomandy() {
 function zapolnitInstrumenty() {
   Object.keys(T.instrumenty).forEach(function (id) {
     var i = T.instrumenty[id];
-    el('instrumenty').appendChild(stroka([i.imya, i.korotko, i.kakVskryt]));
+    el('instrumenty').appendChild(stroka([i.imya, i.primer, i.kakVskryt]));
   });
 }
 

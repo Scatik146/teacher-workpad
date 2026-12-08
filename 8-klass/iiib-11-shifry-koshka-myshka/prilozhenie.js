@@ -290,8 +290,8 @@ function knigaPary(slova) {
 
 // primerTablicy: пример таблицы «по кольцу → по столбцам»
 function primerTablicy(b) {
-  var ts = Shifry.tablicaShifra('ПОЛНОЧЬ', { shirina: 3, zapolnit: 'kolco', chitat: 'stolbcy', stolbcy: '' });
-  b.appendChild(sozdat('div', 'tusk', 'Пример: ПОЛНОЧЬ, 3 столбца, пишем по кольцу, читаем по столбцам → ' + ts.vyhod));
+  var ts = Shifry.tablicaShifra('ШИФРОВАТЬ', { shirina: 3, zapolnit: 'stroki', chitat: 'stolbcy', stolbcy: '' });
+  b.appendChild(sozdat('div', 'tusk', 'Таблица примера (пишем по строкам) — читай её по столбцам: ' + ts.vyhod));
   b.appendChild(tablicaHtml(ts.zapolnena));
 }
 
@@ -306,6 +306,13 @@ function primerZadaniya(id, z) {
   return b;
 }
 
+// spisokShagov: шаги «как шифровать» нумерованным списком
+function spisokShagov(shagi) {
+  var ol = sozdat('ol', '', '');
+  shagi.forEach(function (s) { ol.appendChild(sozdat('li', '', s)); });
+  return ol;
+}
+
 // pokazatMasterskuyu: карточка нового инструмента с заданием; работа закрыта, пока не решено
 function pokazatMasterskuyu() {
   var id = novyjInstrument(), b = el('u-masterskaya');
@@ -313,7 +320,8 @@ function pokazatMasterskuyu() {
   if (id) {
     var ins = T.instrumenty[id], z = ins.zadanie;
     b.appendChild(sozdat('h2', '', 'Новый инструмент: ' + ins.imya));
-    b.appendChild(sozdat('p', '', ins.ob));
+    b.appendChild(spisokShagov(ins.ob));
+    b.appendChild(sozdat('p', 'sin', ins.primer));
     b.appendChild(sozdat('p', 'kot-replika', 'Как Кошка его вскрывает: ' + ins.kakVskryt));
     b.appendChild(sozdat('p', 'zhelt', z.vopros));
     b.appendChild(primerZadaniya(id, z));
