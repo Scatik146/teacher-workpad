@@ -4,7 +4,7 @@
    Состояние S (образец):
    { ekran:'u3', uzel:3, nauchen:{ cezar:true }, sloty:[{ id:'cezar', k:{ sdvig:3 } }],
      sv:{ n:7, login:'lis4', cherez:'ssh' },             // связь: терминал на доске (n = 0 — нет связи)
-     klyuch:{ sposob:'terminal', n:5 },                  // как ключи едут к адресату
+     klyuch:{ sposob:'terminal', n:5 },                  // как ключи передаются адресату
      ispolzovano:{ cezar:2 }, zapomnila:['cezar'], zasvecheny:{ '7':true }, ohotaDo:0,
      sled:0, podryad:0, projden:{ '1':true }, dosye:[{ fakt:'…', kak:'perehvat' }],
      chasti:{ troe:true, … }, zapiski:[false,false,false], bonus:0, oshibok:0 } */
@@ -379,10 +379,10 @@ function nachatSsh(arg, cel) {
   }
 }
 
-// komandaKey: как ключи поедут к адресату
+// komandaKey: как ключи передаются адресату
 function komandaKey(chasti) {
   var sp = chasti[1], u = S.uzel;
-  if (u <= 2) { vyvesti(u === 1 ? 'Ключ условлен заранее — команда не нужна.' : 'На этом узле ключи едут в пакете — так задано.', 'tusk'); }
+  if (u <= 2) { vyvesti(u === 1 ? 'Ключ условлен заранее — команда не нужна.' : 'На этом узле ключи передаются в пакете — так задано.', 'tusk'); }
   if (u >= 3 && sp === 'ssh') { nachatSsh(chasti[2], 'klyuch'); }
   if (u >= 4 && sp === 'public') { S.klyuch = { sposob: 'zamok', n: 0 }; vyvesti('Открытый ключ адресата: 7F-3A-C1-09. Твои ключи зашифрованы им — расшифровать их может только закрытый ключ адресата.', 'sin'); }
   if (u === 5 && sp === 'paket') { S.klyuch = { sposob: 'paket', n: 0 }; vyvesti('Ключи положены в пакет.', 'tusk'); }
@@ -425,7 +425,7 @@ function prinyatParol(parol) {
   var o = ozhid, da = Shifry.proveritVhod(o.n, o.login, parol);
   if (!da) { vyvesti('Access denied. Логин и пароль — латиницей, как на доске у терминала ' + o.n + '. Попробуй снова: ' + (o.cherez === 'ssh' ? 'ssh логин@' + Shifry.ipTerminala(o.n) : 'telnet ' + Shifry.ipTerminala(o.n)), 'err'); }
   if (da && o.cel === 'klyuch' && o.n === S.sv.n) { vyvesti('Это тот же терминал. Второй канал — через другой терминал.', 'err'); da = false; }
-  if (da && o.cel === 'klyuch') { S.klyuch = { sposob: 'terminal', n: o.n }; vyvesti('Второй канал открыт: ключи поедут через ' + Shifry.ipTerminala(o.n) + '.', 'sin'); }
+  if (da && o.cel === 'klyuch') { S.klyuch = { sposob: 'terminal', n: o.n }; vyvesti('Второй канал открыт: ключи передаются через ' + Shifry.ipTerminala(o.n) + '.', 'sin'); }
   if (da && o.cel === 'sv') { otkrytSvyaz(o); }
   sprosit('komanda', '>', false); ozhid = null; sohranit(); pokazatStatus();
 }
