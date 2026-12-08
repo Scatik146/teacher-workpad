@@ -381,9 +381,9 @@ function komandaKey(chasti) {
   var sp = chasti[1], u = S.uzel;
   if (u <= 2) { vyvesti(u === 1 ? 'Ключ условлен заранее — команда не нужна.' : 'На этом узле ключи едут в пакете — так задано.', 'tusk'); }
   if (u >= 3 && sp === 'ssh') { nachatSsh(chasti[2], 'klyuch'); }
-  if (u >= 4 && sp === 'lock') { S.klyuch = { sposob: 'zamok', n: 0 }; vyvesti('Открытый замок адресата: 7F-3A-C1-09. Ключи заперты — открыть их может только закрытый ключ адресата.', 'sin'); }
+  if (u >= 4 && sp === 'public') { S.klyuch = { sposob: 'zamok', n: 0 }; vyvesti('Открытый ключ адресата: 7F-3A-C1-09. Твои ключи зашифрованы им — расшифровать их может только закрытый ключ адресата.', 'sin'); }
   if (u === 5 && sp === 'paket') { S.klyuch = { sposob: 'paket', n: 0 }; vyvesti('Ключи положены в пакет.', 'tusk'); }
-  if (u >= 3 && ['ssh', 'lock', 'paket'].indexOf(sp) < 0) { vyvesti(u === 3 ? 'key ssh логин@10.13.0.M — другой терминал' : 'key lock' + (u === 5 ? '  или  key ssh логин@10.13.0.M' : ''), 'err'); }
+  if (u >= 3 && ['ssh', 'public', 'paket'].indexOf(sp) < 0) { vyvesti(u === 3 ? 'key ssh логин@10.13.0.M — другой терминал' : 'key public' + (u === 5 ? '  или  key ssh логин@10.13.0.M' : ''), 'err'); }
   sohranit(); pokazatStatus();
 }
 
@@ -459,8 +459,8 @@ function mozhnoOtpravit() {
   var r = oshibkaSlotov(), d = uzelDannye().dostavka, sp = S.klyuch.sposob;
   if (!S.sv.n) { r = 'Нет связи: подключись к терминалу (' + uzelDannye().vhodPodskazka + ').'; }
   if (!r && d === 'terminal' && sp !== 'terminal') { r = 'Ключи ещё не в пути: key ssh логин@10.13.0.M — другой терминал.'; }
-  if (!r && d === 'zamok' && sp !== 'zamok') { r = 'Ключи ещё не заперты: key lock'; }
-  if (!r && d === 'vybor' && sp !== 'terminal' && sp !== 'zamok') { r = 'Штаб: настоящее сообщение — только с ключами не в пакете (key ssh … или key lock).'; }
+  if (!r && d === 'zamok' && sp !== 'zamok') { r = 'Ключи ещё не зашифрованы открытым ключом адресата: key public'; }
+  if (!r && d === 'vybor' && sp !== 'terminal' && sp !== 'zamok') { r = 'Штаб: настоящее сообщение — только с ключами не в пакете (key ssh … или key public).'; }
   if (!r && d === 'vybor' && raznyhInstrumentov() < 3) { r = 'Штаб: настоящее сообщение — не меньше трёх разных инструментов.'; }
   if (!r && gonka) { r = 'Пакет уже в пути.'; }
   return r;
