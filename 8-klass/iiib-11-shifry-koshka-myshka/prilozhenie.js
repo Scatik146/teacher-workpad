@@ -624,11 +624,19 @@ function pokazatVhod() {
   pechatVhoda(k);
 }
 
+// pokazatCel: задача узла; на узле 1 сначала — что такое ключ
+function pokazatCel(u) {
+  var c = el('u-cel');
+  c.textContent = '';
+  if (u.klyuch) { c.appendChild(sozdat('h2', '', 'Что такое ключ')); c.appendChild(spisokShagov(u.klyuch)); c.appendChild(sozdat('h2', '', 'Задача узла')); }
+  c.appendChild(sozdat('p', '', u.cel + ' ' + (u.soobshchenie ? 'Тестовый пакет: «' + u.soobshchenie + '».' : '')));
+}
+
 // pokazatUzel: экран узла — задача, мастерская, терминал и машинка, кнопка дальше
 function pokazatUzel() {
   var u = uzelDannye();
   el('u-zagolovok').textContent = 'Узел ' + u.nomer + ' из 5 · слотов: ' + u.slotov + ' · доставка за ' + u.D + ' с';
-  el('u-cel').textContent = u.cel + ' ' + (u.soobshchenie ? 'Тестовый пакет: «' + u.soobshchenie + '».' : '');
+  pokazatCel(u);
   if (napechatano.cel !== S.uzel) { napechatano.cel = S.uzel; Pechat.napechatat(el('u-cel')); }
   pokazatMasterskuyu(); pokazatChasti(); pokazatMashinku();
   var d = el('u-dalshe');
