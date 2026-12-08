@@ -17,7 +17,8 @@
 | `nunito/` | `Nunito-VariableFont_wght.ttf` | 200–1000 (переменный) | `2-klass/ya-avtor/` |
 | `caveat/` | `Caveat-VariableFont_wght.ttf` | 400–700 (переменный) | `2-klass/ya-avtor/` |
 | `noto-sans-old-permic/` | `NotoSansOldPermic-Regular.ttf` | 400 | `2-klass/iiib-11-sozdat-tekstovyj-dokument/` (анбур; копия из komi-perm-game-calendar) |
-| `press-start-2p/` | `PressStart2P-Regular.ttf` | 400 | `8-klass/iiib-11-shifry-koshka-myshka/` (терминал 80-х; кириллица и греческий есть — проверено fontTools 08.12) |
+| `press-start-2p/` | `PressStart2P-Regular.ttf` | 400 | пока нигде (был в `8-klass/iiib-11-shifry-koshka-myshka/` 08.12; 8-битный шрифт 80-х; кириллица и греческий есть — проверено fontTools 08.12; оставлен по слову учителя 09.12) |
+| `glass-tty-vt220/` | `Glass_TTY_VT220.ttf` | 400 | `8-klass/iiib-11-shifry-koshka-myshka/` (терминал DEC VT220 — как у PDP-11; Viacheslav Slavinsky, общественное достояние, `LICENSE.txt`; кириллица есть, греческого нет — проверено fontTools 09.12) |
 | `noto-sans-glagolitic/` | `NotoSansGlagolitic-Regular.ttf` | 400 | `2-klass/iiib-11-sozdat-tekstovyj-dokument/` (глаголица) |
 | `noto-sans-phoenician/` | `NotoSansPhoenician-Regular.ttf` | 400 | `2-klass/iiib-11-sozdat-tekstovyj-dokument/` (финикийское письмо) |
 
