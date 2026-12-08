@@ -17,6 +17,7 @@
 | `nunito/` | `Nunito-VariableFont_wght.ttf` | 200–1000 (переменный) | `2-klass/ya-avtor/` |
 | `caveat/` | `Caveat-VariableFont_wght.ttf` | 400–700 (переменный) | `2-klass/ya-avtor/` |
 | `noto-sans-old-permic/` | `NotoSansOldPermic-Regular.ttf` | 400 | `2-klass/iiib-11-sozdat-tekstovyj-dokument/` (анбур; копия из komi-perm-game-calendar) |
+| `press-start-2p/` | `PressStart2P-Regular.ttf` | 400 | `8-klass/iiib-11-shifry-koshka-myshka/` (терминал 80-х; кириллица и греческий есть — проверено fontTools 08.12) |
 | `noto-sans-glagolitic/` | `NotoSansGlagolitic-Regular.ttf` | 400 | `2-klass/iiib-11-sozdat-tekstovyj-dokument/` (глаголица) |
 | `noto-sans-phoenician/` | `NotoSansPhoenician-Regular.ttf` | 400 | `2-klass/iiib-11-sozdat-tekstovyj-dokument/` (финикийское письмо) |
 

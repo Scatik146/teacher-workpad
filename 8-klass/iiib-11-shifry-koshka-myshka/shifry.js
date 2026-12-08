@@ -484,52 +484,52 @@ function vremyaVzloma(vhod) {
   return { sloi: sloi, vsego: Math.round(vsego * 10) / 10 };
 }
 
-/* ---------- коды терминалов (общие для доски и ноутбуков: одни часы — один код) ---------- */
+/* ---------- коды терминалов (общие для доски и ноутбуков; постоянные — учитель 08.12) ---------- */
 
-var OKNO = 60;
+var RUS = 'йцукенгшщзхъфывапролджэячсмитьбю"';
+var LAT = 'qwertyuiop[]asdfghjkl;\'zxcvbnm,.@';
 
-// oknoVremeni: номер минутного окна для времени в мс
-function oknoVremeni(ms) { return Math.floor(ms / 1000 / OKNO); }
-
-// loginTerminala: логин терминала n в окне w
-function loginTerminala(n, w) {
-  var h = heshStroki('login:' + n + ':' + w);
+// loginTerminala: постоянный логин терминала n (учитель 08.12: узлы не меняют логин и пароль)
+function loginTerminala(n) {
+  var h = heshStroki('login:' + n);
   return LOGINY[h % LOGINY.length] + String(1 + (h >>> 8) % 9);
 }
 
-// parolTerminala: пароль из 5 знаков терминала n в окне w
-function parolTerminala(n, w) {
-  var h = heshStroki('parol:' + n + ':' + w), r = '', i;
-  for (i = 0; i < 5; i++) { r = r + ZNAKI_PAROLYA[h % ZNAKI_PAROLYA.length]; h = heshStroki(r + h); }
+// parolTerminala: постоянный пароль из 4 знаков терминала n
+function parolTerminala(n) {
+  var h = heshStroki('parol:' + n), r = '', i;
+  for (i = 0; i < 4; i++) { r = r + ZNAKI_PAROLYA[h % ZNAKI_PAROLYA.length]; h = heshStroki(r + h); }
   return r;
 }
 
 // ipTerminala: адрес терминала n
 function ipTerminala(n) { return '10.13.0.' + n; }
 
-// kodDnya: аварийный пароль учителя на день (вход admin)
-function kodDnya(data) { return parolTerminala(99, heshStroki(data) % 100000); }
-
-// proveritVhod: подходит ли логин и пароль терминала n сейчас (окна: 3 назад, 1 вперёд — часы ноутбуков расходятся)
-function proveritVhod(n, login, parol, ms, data) {
-  var w = oknoVremeni(ms), r = false, d;
-  for (d = -3; d <= 1; d++) {
-    if (loginTerminala(n, w + d) === login && parolTerminala(n, w + d) === parol) { r = true; }
-  }
-  if (login === 'admin' && parol === kodDnya(data)) { r = true; }
+// latinicej: набранное в русской раскладке → те же клавиши латиницей, строчными («дшы4» → «lis4»)
+function latinicej(s) {
+  var r = '';
+  Array.from(String(s).toLowerCase()).forEach(function (b) {
+    var i = RUS.indexOf(b);
+    r = r + (i >= 0 ? LAT[i] : b);
+  });
   return r;
 }
 
+// proveritVhod: подходят ли логин и пароль терминала n (раскладка и заглавные не важны)
+function proveritVhod(n, login, parol) {
+  return latinicej(login).trim() === loginTerminala(n) && latinicej(parol).trim() === parolTerminala(n);
+}
+
 var Shifry = {
-  ABC: ABC, PAD: PAD, PROBEL: PROBEL, BAZA: BAZA, OKNO: OKNO,
+  ABC: ABC, PAD: PAD, PROBEL: PROBEL, BAZA: BAZA,
   normalizovat: normalizovat, cezar: cezar, vizhener: vizhener, zamena: zamena, zamenaNazad: zamenaNazad,
   tablicaZameny: tablicaZameny, tablica: tablica, tablicaShifra: tablicaShifra, tablicaNazad: tablicaNazad,
   marshrut: marshrut, poryadokStolbcov: poryadokStolbcov, shum: shum, shumNazad: shumNazad,
   slovarHaffmana: slovarHaffmana, haffman: haffman, haffmanNazad: haffmanNazad,
   slovoBunkera: slovoBunkera, yazyk: yazyk, knigaBunkera: knigaBunkera, yazykNazad: yazykNazad,
   zashifrovat: zashifrovat, rasshifrovat: rasshifrovat, otvetZadaniya: otvetZadaniya, vremyaVzloma: vremyaVzloma, bukvennyj: bukvennyj,
-  heshStroki: heshStroki, oknoVremeni: oknoVremeni, loginTerminala: loginTerminala, parolTerminala: parolTerminala,
-  ipTerminala: ipTerminala, kodDnya: kodDnya, proveritVhod: proveritVhod
+  heshStroki: heshStroki, loginTerminala: loginTerminala, parolTerminala: parolTerminala,
+  ipTerminala: ipTerminala, latinicej: latinicej, proveritVhod: proveritVhod
 };
 
 

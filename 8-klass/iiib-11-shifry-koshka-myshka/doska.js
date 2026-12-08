@@ -1,9 +1,9 @@
-/* doska.js — доска учителя: карта бункера, 12 терминалов, взлом касанием, логин и пароль на минуту.
-   Коды терминалов — shifry.js (те же слова, что в приложении ученика: одни часы — один код).
-   Терминал (образец): { n:7, x:5, y:3, sost:'svoboden'|'vzlom'|'pokaz'|'blok', do:0, login:'', parol:'' }
+/* doska.js — доска учителя: карта бункера, 12 терминалов, взлом касанием, постоянные логин и пароль.
+   Коды терминалов — shifry.js (те же слова, что в приложении ученика); логин и пароль постоянные (учитель 08.12).
+   Терминал (образец): { n:7, x:5, y:3, sost:'svoboden'|'vzlom'|'pokaz', do:0, login:'', parol:'' }
    Доска (образец D): { terminaly:[…], steny:[[x1,y1,x2,y2],…], kot:{ x:3, y:2 }, konec:0, pauza:0 } */
 var KLETKA = 100, STOLBCOV = 16, STROK = 8, OTSTUP = 30;
-var VZLOM_S = 2.5, VIDNO_S = 25, BLOK_MIN_S = 20, UROK_MIN = 35;
+var VZLOM_S = 2.5, VIDNO_S = 40, UROK_MIN = 35;
 var POZICII = [[1, 1], [5, 0], [9, 1], [14, 0], [2, 4], [6, 3], [10, 4], [13, 3], [0, 7], [4, 7], [8, 6], [15, 7]];
 var FRAZY = ['слушает канал', 'нюхает провода', 'считает частоты букв', 'ждёт мышку у шахты', 'перебирает сдвиги'];
 var SVG = 'http://www.w3.org/2000/svg';
@@ -33,12 +33,6 @@ function tekstSvg(x, y, tekst, klass) {
 function sluchajnoe(n) {
   R = Shifry.heshStroki('karta:' + R);
   return R % n;
-}
-
-// segodnya: дата 'ГГГГ-ММ-ДД' по часам компьютера
-function segodnya() {
-  var d = new Date();
-  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 }
 
 /* ---------- средний слой: лабиринт ---------- */
@@ -86,8 +80,9 @@ function steny(proh) {
 // novyjTerminal: терминал номер n в клетке (x, y)
 function novyjTerminal(p, i) { return { n: i + 1, x: p[0], y: p[1], sost: 'svoboden', do: 0, login: '', parol: '' }; }
 
-// vzlomat: касание — начать взлом свободного терминала
+// vzlomat: касание — начать взлом свободного терминала; касание открытой карточки — спрятать её
 function vzlomat(t) {
+  if (t.sost === 'pokaz') { t.do = 0; }
   if (t.sost === 'svoboden') {
     t.sost = 'vzlom'; t.do = Date.now() + VZLOM_S * 1000;
     el('kot-stroka').textContent = 'КОШКА: терминал ' + t.n + ' взломан. Мышка, я тебя слышу.';
@@ -95,24 +90,16 @@ function vzlomat(t) {
   narisovat();
 }
 
-// pokazatKod: взлом кончился — логин и пароль текущей минуты
+// pokazatKod: взлом кончился — логин и пароль терминала
 function pokazatKod(t) {
-  var w = Shifry.oknoVremeni(Date.now());
-  t.sost = 'pokaz'; t.login = Shifry.loginTerminala(t.n, w); t.parol = Shifry.parolTerminala(t.n, w);
-  t.do = Date.now() + VIDNO_S * 1000; t.okno = w;
-}
-
-// zablokirovat: код спрятан; терминал закрыт до новой минуты (новый пароль)
-function zablokirovat(t) {
-  t.sost = 'blok';
-  t.do = Math.max(Date.now() + BLOK_MIN_S * 1000, (t.okno + 2) * Shifry.OKNO * 1000);
+  t.sost = 'pokaz'; t.login = Shifry.loginTerminala(t.n); t.parol = Shifry.parolTerminala(t.n);
+  t.do = Date.now() + VIDNO_S * 1000;
 }
 
 // shagTerminala: смена состояния по времени
 function shagTerminala(t) {
   var pora = Date.now() >= t.do;
-  if (pora && t.sost === 'blok') { t.sost = 'svoboden'; }
-  if (pora && t.sost === 'pokaz') { zablokirovat(t); }
+  if (pora && t.sost === 'pokaz') { t.sost = 'svoboden'; }
   if (pora && t.sost === 'vzlom') { pokazatKod(t); }
 }
 
@@ -128,11 +115,10 @@ function risovatSteny(g) {
   });
 }
 
-// nadpisTerminala: номер, «…» при взломе, секунды при блокировке
+// nadpisTerminala: номер или «▓▓▓» при взломе
 function nadpisTerminala(t) {
   var r = String(t.n);
   if (t.sost === 'vzlom') { r = '▓▓▓'; }
-  if (t.sost === 'blok') { r = Math.ceil((t.do - Date.now()) / 1000) + ' с'; }
   return r;
 }
 
@@ -200,12 +186,6 @@ function pauzaUroka() {
   else if (D.konec) { D.pauza = D.konec - Date.now(); }
 }
 
-// pokazatAvariyu: аварийный вход на случай, если часы ноутбука сильно расходятся с доской
-function pokazatAvariyu() {
-  var a = el('avariya');
-  a.hidden = !a.hidden;
-  a.textContent = 'Аварийный вход (сегодня): логин admin, пароль ' + Shifry.kodDnya(segodnya()) + '. Подходит к любому терминалу.';
-}
 
 // shagKota: Кошка бродит по лабиринту и бормочет
 function shagKota() {
@@ -226,7 +206,6 @@ function zapustit() {
   D.terminaly = POZICII.map(novyjTerminal);
   el('b-start').addEventListener('click', startUroka);
   el('b-pauza').addEventListener('click', pauzaUroka);
-  el('b-avariya').addEventListener('click', pokazatAvariyu);
   setInterval(takt, 250);
   setInterval(shagKota, 3000);
   takt();

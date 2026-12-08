@@ -30,17 +30,11 @@ function zapolnitKrug() {
   el('krug').appendChild(stroka(bukvy)); el('krug').appendChild(stroka(nomera));
 }
 
-// zapolnitSetku: пустая таблица 4 × 8 для черновика
-function zapolnitSetku() {
-  var i;
-  for (i = 0; i < 4; i++) { el('setka').appendChild(stroka(['', '', '', '', '', '', '', ''])); }
-}
-
 // zapustit: заполнить обе страницы
 function zapustit() {
   el('meta').textContent = T.urok + ' · ' + T.nazvanie;
-  zapolnitKomandy(); zapolnitInstrumenty(); zapolnitKrug(); zapolnitSetku();
-  DrakonShema.pokazat(el('shema'), T.shemaCezar, { vysota: 520 });
+  zapolnitKomandy(); zapolnitInstrumenty(); zapolnitKrug();
+  DrakonShema.pokazat(el('shema'), T.shemaCezar, { vysota: 'auto' });
   el('pechat').addEventListener('click', function () { window.print(); });
 }
 

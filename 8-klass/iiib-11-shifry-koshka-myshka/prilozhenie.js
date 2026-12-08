@@ -42,12 +42,6 @@ function uzelDannye() { return T.uzly[S.uzel - 1]; }
 // kopiya: независимая копия данных
 function kopiya(o) { return JSON.parse(JSON.stringify(o)); }
 
-// segodnya: дата 'ГГГГ-ММ-ДД' по часам ноутбука
-function segodnya() {
-  var d = new Date();
-  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-}
-
 // chistyjOtvet: ответ без пробелов, подчёркиваний и точек, заглавными
 function chistyjOtvet(s) { return String(s).toUpperCase().replace(/[\s_·.]/g, ''); }
 
@@ -417,8 +411,8 @@ function vypolnit(stroka) {
 
 // prinyatParol: проверить пароль терминала и открыть связь или второй канал
 function prinyatParol(parol) {
-  var o = ozhid, da = Shifry.proveritVhod(o.n, o.login, parol.trim(), Date.now(), segodnya());
-  if (!da) { vyvesti('Access denied. Пароль сменился? Посмотри на доску и попробуй снова.', 'err'); }
+  var o = ozhid, da = Shifry.proveritVhod(o.n, o.login, parol);
+  if (!da) { vyvesti('Access denied. Логин и пароль — латиницей, как на доске у терминала ' + o.n + '. Попробуй снова: ' + (o.cherez === 'ssh' ? 'ssh логин@' + Shifry.ipTerminala(o.n) : 'telnet ' + Shifry.ipTerminala(o.n)), 'err'); }
   if (da && o.cel === 'klyuch' && o.n === S.sv.n) { vyvesti('Это тот же терминал. Второй канал — через другой терминал.', 'err'); da = false; }
   if (da && o.cel === 'klyuch') { S.klyuch = { sposob: 'terminal', n: o.n }; vyvesti('Второй канал открыт: ключи поедут через ' + Shifry.ipTerminala(o.n) + '.', 'sin'); }
   if (da && o.cel === 'sv') { otkrytSvyaz(o); }
@@ -435,11 +429,11 @@ function otkrytSvyaz(o) {
 
 // vvodStroki: Enter в строке терминала
 function vvodStroki() {
-  var p = el('komanda'), s = p.value, r = rezhim;
+  var p = el('komanda'), s = Shifry.latinicej(p.value), r = rezhim;
   p.value = '';
   vyvesti(el('priglashenie').textContent + ' ' + (r === 'parol' ? '*****' : s), 'vvod');
   if (r === 'komanda') { vypolnit(s); }
-  if (r === 'login') { ozhid.login = s.trim().toLowerCase(); sprosit('parol', 'password:', true); }
+  if (r === 'login') { ozhid.login = s.trim(); sprosit('parol', 'password:', true); }
   if (r === 'parol') { prinyatParol(s); }
 }
 
