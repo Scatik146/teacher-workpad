@@ -21,6 +21,7 @@ var NACHALNYE_KLYUCHI = {
   tablica: { shirina: 4, zapolnit: 'kolco', chitat: 'stolbcy', stolbcy: '' }, shum: { shag: 2 }, haffman: {}, yazyk: {}
 };
 var rezhim = 'komanda', ozhid = null, gonka = null;
+var napechatano = { cel: 0, masterskaya: '' };   // что уже набрано на этом экране: не набирать заново при перерисовке
 
 /* ---------- нижний слой: состояние ---------- */
 
@@ -54,10 +55,11 @@ function podstavit(shablon, chto) {
 
 /* ---------- нижний слой: терминал ---------- */
 
-// vyvesti: строка в терминал (klass: 'vvod', 'kot-replika', 'zhelt', 'sin', 'err')
-function vyvesti(tekst, klass) {
-  var t = el('terminal');
-  if (t) { t.appendChild(sozdat('div', klass || '', tekst)); t.scrollTop = t.scrollHeight; }
+// vyvesti: строка в терминал — набирается знак за знаком (klass: 'vvod', 'kot-replika', 'zhelt', 'sin', 'err'; srazu — без набора)
+function vyvesti(tekst, klass, srazu) {
+  var t = el('terminal'), d = sozdat('div', klass || '', tekst);
+  if (t) { t.appendChild(d); t.scrollTop = t.scrollHeight; }
+  if (t && !srazu) { Pechat.napechatat(d); }
 }
 
 // koshkaGovorit: реплика Кошки в терминал
@@ -327,6 +329,7 @@ function pokazatMasterskuyu() {
     b.appendChild(primerZadaniya(id, z));
     b.appendChild(poleOtveta(Shifry.otvetZadaniya(z), function () { S.nauchen[id] = true; S.oshibok = 0; sohranit(); pokazatUzel(); }));
   }
+  if (id && id !== napechatano.masterskaya) { napechatano.masterskaya = id; Pechat.napechatat(b); }
 }
 
 // poleOtveta: поле, кнопка «Проверить», отклик; верно — gotovo()
@@ -439,7 +442,7 @@ function otkrytSvyaz(o) {
 function vvodStroki() {
   var p = el('komanda'), s = Shifry.latinicej(p.value), r = rezhim;
   p.value = '';
-  vyvesti(el('priglashenie').textContent + ' ' + (r === 'parol' ? '*****' : s), 'vvod');
+  vyvesti(el('priglashenie').textContent + ' ' + (r === 'parol' ? '*****' : s), 'vvod', true);
   if (r === 'komanda') { vypolnit(s); }
   if (r === 'login') { ozhid.login = s.trim(); sprosit('parol', 'password:', true); }
   if (r === 'parol') { prinyatParol(s); }
@@ -603,9 +606,10 @@ function pokazatVhod() {
   el('v-syuzhet').textContent = '';
   T.syuzhet.forEach(function (p) { el('v-syuzhet').appendChild(sozdat('p', '', p)); });
   var k = el('v-knopki');
-  k.textContent = '';
+  k.textContent = ''; k.hidden = true;
   k.appendChild(Slova.knopka('Войти в бункер', function () { perejti('u1'); }, 'glav'));
   k.appendChild(Slova.knopka('Новая смена / начать заново', novayaSmena));
+  Pechat.napechatat(el('vhod'), function () { k.hidden = false; }, 1500);
 }
 
 // pokazatUzel: экран узла — задача, мастерская, терминал и машинка, кнопка дальше
@@ -613,6 +617,7 @@ function pokazatUzel() {
   var u = uzelDannye();
   el('u-zagolovok').textContent = 'Узел ' + u.nomer + ' из 5 · слотов: ' + u.slotov + ' · доставка за ' + u.D + ' с';
   el('u-cel').textContent = u.cel + ' ' + (u.soobshchenie ? 'Тестовый пакет: «' + u.soobshchenie + '».' : '');
+  if (napechatano.cel !== S.uzel) { napechatano.cel = S.uzel; Pechat.napechatat(el('u-cel')); }
   pokazatMasterskuyu(); pokazatChasti(); pokazatMashinku();
   var d = el('u-dalshe');
   d.textContent = '';
@@ -643,6 +648,7 @@ function pokazatFinal() {
   if (S.dosye.length === 0) { ul.appendChild(sozdat('li', '', 'ничего')); }
   d.appendChild(ul);
   d.appendChild(sozdat('p', 'zhelt', 'Что из этого было лишним в пакетах? Обсудим с учителем.'));
+  Pechat.napechatat(f, null, 800); Pechat.napechatat(d);
   pokazatZapiski();
   el('f-knopki').textContent = '';
   el('f-knopki').appendChild(Slova.knopka('Новая смена / начать заново', novayaSmena));
@@ -682,8 +688,9 @@ function pokazatEkran(id) {
   pokazatStatus();
 }
 
-// perejti: перейти на экран и запомнить
+// perejti: перейти на экран и запомнить (недопечатанное прошлого экрана — сразу целиком)
 function perejti(id) {
+  Pechat.dopechatat(); napechatano = { cel: 0, masterskaya: '' };
   S.ekran = id;
   if (id.charAt(0) === 'u') { S.uzel = Number(id.slice(1)); }
   sohranit(); pokazatEkran(id);
