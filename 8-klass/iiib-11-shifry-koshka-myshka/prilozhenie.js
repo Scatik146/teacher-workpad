@@ -599,17 +599,25 @@ function pokazatStatus() {
   el('st-kot').textContent = ohota > 0 ? T.kot.ohotaStatus + ' · ' + Math.ceil(ohota / 1000) + ' с' : T.kot.spit;
 }
 
+// pechatVhoda: курсор, заголовок, строки загрузки по одной с паузой «проверки», сюжет; потом кнопки
+function pechatVhoda(knopki) {
+  Pechat.napechatat(el('v-nazvanie'), null, 1500);
+  Array.from(el('v-zagruzka').children).forEach(function (stroka) { Pechat.napechatat(stroka, null, 400); });
+  Pechat.napechatat(el('v-syuzhet'), function () { knopki.hidden = false; }, 600);
+}
+
 // pokazatVhod: заставка, загрузка терминала, сюжет
 function pokazatVhod() {
   el('v-nazvanie').textContent = T.nazvanie.toUpperCase() + ' · ' + T.podzagolovok;
-  el('v-zagruzka').textContent = T.zagruzka.join('\n');
+  el('v-zagruzka').textContent = '';
+  T.zagruzka.forEach(function (s) { el('v-zagruzka').appendChild(sozdat('div', '', s)); });
   el('v-syuzhet').textContent = '';
   T.syuzhet.forEach(function (p) { el('v-syuzhet').appendChild(sozdat('p', '', p)); });
   var k = el('v-knopki');
   k.textContent = ''; k.hidden = true;
   k.appendChild(Slova.knopka('Войти в бункер', function () { perejti('u1'); }, 'glav'));
   k.appendChild(Slova.knopka('Новая смена / начать заново', novayaSmena));
-  Pechat.napechatat(el('vhod'), function () { k.hidden = false; }, 1500);
+  pechatVhoda(k);
 }
 
 // pokazatUzel: экран узла — задача, мастерская, терминал и машинка, кнопка дальше
