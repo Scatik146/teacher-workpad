@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кошка и мышка — ИИИБ, 8 класс</title>
+<style>
+:root { --fon:#050805; --zel:#39ff7a; --zel2:#1f9a48; --tusk:#0d1a10; --lin:#1f5a33; --kot:#ff5a7a; --zhel:#ffd34d; --sin:#6ac8ff; --r:8px; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--fon); color:var(--zel); font:17px/1.45 Consolas, 'Lucida Console', 'Courier New', monospace; }
+#status { position:sticky; top:0; z-index:5; display:flex; gap:22px; flex-wrap:wrap; align-items:center; padding:6px 16px; background:#0a140c; border-bottom:1px solid var(--lin); font-size:15px; }
+#status b { color:var(--zhel); }
+#status .kot { color:var(--kot); }
+main { max-width:1340px; margin:0 auto; padding:10px 14px 30px; }
+section[hidden] { display:none; }
+h1 { font-size:28px; margin:4px 0 8px; letter-spacing:2px; } h2 { font-size:20px; margin:10px 0 6px; color:var(--zhel); }
+p { margin:6px 0; }
+.ramka { border:1px solid var(--lin); border-radius:var(--r); padding:10px 14px; margin:8px 0; background:var(--tusk); }
+.kot-replika { color:var(--kot); }
+.zhelt { color:var(--zhel); } .sin { color:var(--sin); } .tusk { color:var(--zel2); }
+button { font:inherit; cursor:pointer; border:1px solid var(--zel2); background:#0f2414; color:var(--zel); border-radius:6px; padding:5px 12px; }
+button:hover { background:#163a1f; }
+button.glav { background:var(--zel); color:#031006; border-color:var(--zel); font-weight:700; }
+button:disabled { opacity:.4; cursor:default; }
+input, select { font:inherit; background:#000; color:var(--zel); border:1px solid var(--zel2); border-radius:5px; padding:3px 6px; }
+input.otvet { font-size:22px; width:100%; max-width:420px; text-transform:uppercase; }
+.ryad { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:6px 0; }
+.dve { display:grid; grid-template-columns:minmax(0, 11fr) minmax(0, 10fr); gap:14px; align-items:start; }
+#terminal { background:#000; border:2px solid var(--zel2); border-radius:10px; padding:10px 12px; height:430px; overflow-y:auto; box-shadow:0 0 18px rgba(57,255,122,.18) inset; white-space:pre-wrap; word-break:break-all; }
+#terminal .vvod { color:#c8ffd9; }
+#stroka { display:flex; gap:6px; align-items:center; margin-top:6px; }
+#stroka span { color:var(--zhel); }
+#komanda { flex:1; font-size:18px; }
+.slot { border:1px dashed var(--zel2); border-radius:var(--r); padding:6px 8px; margin:6px 0; min-height:42px; }
+.slot.zakryt { opacity:.35; }
+.slot.oshibka { border-color:var(--kot); }
+.slot .klyuchi { display:flex; gap:6px; flex-wrap:wrap; margin-top:4px; font-size:15px; }
+.paleta button { margin:2px; }
+.sloj { font-size:14px; color:var(--zel2); word-break:break-all; }
+.itog { color:var(--zhel); word-break:break-all; }
+.gonka { margin:6px 0; }
+.polosa { height:14px; background:#0f2414; border:1px solid var(--lin); border-radius:7px; overflow:hidden; margin:3px 0 6px; }
+.polosa i { display:block; height:100%; width:0; background:var(--zel); }
+.polosa.kot i { background:var(--kot); }
+table.tbl { border-collapse:collapse; margin:4px 0; }
+table.tbl td { border:1px solid var(--zel2); width:30px; height:30px; text-align:center; }
+table.slovar td { border:1px solid var(--lin); padding:2px 6px; }
+.chasti label { display:block; margin:3px 0; }
+.chasti input { width:auto; }
+.ok { color:var(--zel); } .err { color:var(--kot); }
+ul { margin:4px 0; padding-left:22px; }
+.zagruzka { min-height:150px; }
+</style>
+</head>
+<body>
+<div id="status">
+  <span>МЫШКА · <b id="st-uzel">вход</b></span>
+  <span>слоты: <b id="st-sloty">—</b></span>
+  <span>связь: <b id="st-svyaz">нет</b></span>
+  <span class="kot">КОШКА: <span id="st-kot">слушает канал</span></span>
+</div>
+<main>
+  <section id="vhod">
+    <h1 id="v-nazvanie"></h1>
+    <div class="ramka zagruzka" id="v-zagruzka"></div>
+    <div class="ramka" id="v-syuzhet"></div>
+    <div class="ryad" id="v-knopki"></div>
+  </section>
+
+  <section id="uzel" hidden>
+    <h2 id="u-zagolovok"></h2>
+    <div class="ramka" id="u-cel"></div>
+    <div class="ramka" id="u-masterskaya" hidden></div>
+    <div class="dve" id="u-rabota">
+      <div>
+        <div id="terminal" aria-live="polite"></div>
+        <div id="stroka"><span id="priglashenie">&gt;</span><input id="komanda" autocomplete="off" spellcheck="false" aria-label="Команда терминала"></div>
+        <div class="gonka ramka" id="u-gonka" hidden></div>
+      </div>
+      <div>
+        <div class="ramka">
+          <h2>Шифровальная машинка</h2>
+          <div class="paleta" id="u-paleta"></div>
+          <div id="u-sloty"></div>
+        </div>
+        <div class="ramka" id="u-chasti" hidden></div>
+        <div class="ramka" id="u-prosmotr"></div>
+      </div>
+    </div>
+    <div class="ryad" id="u-dalshe"></div>
+  </section>
+
+  <section id="final" hidden>
+    <h1>Финал</h1>
+    <div class="ramka" id="f-koncovka"></div>
+    <div class="ramka" id="f-dosye"></div>
+    <div class="ramka" id="f-zapiski"></div>
+    <div class="ryad" id="f-knopki"></div>
+  </section>
+</main>
+<script src="../../lib/menu-ekranov/menu-ekranov.js"></script>
+<script src="../../lib/slova/slova.js"></script>
+<script src="shifry.js?v=2026-12-08a"></script>
+<script src="tekst.js?v=2026-12-08a"></script>
+<script src="prilozhenie.js?v=2026-12-08a"></script>
+</body>
+</html>

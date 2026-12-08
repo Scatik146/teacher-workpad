@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Кошка и мышка — памятка мышки (раздатка A4, 2 страницы)</title>
+<style>
+@page { size:A4 portrait; margin:12mm; }
+* { box-sizing:border-box; }
+body { margin:0; background:#eef1f4; color:#111; font:11pt/1.3 'Segoe UI', Arial, sans-serif; }
+.list { width:186mm; min-height:270mm; margin:10px auto; background:#fff; padding:6mm; }
+.list + .list { break-before:page; }
+h1 { font-size:16pt; margin:0 0 1mm; } h2 { font-size:12.5pt; margin:2.5mm 0 1mm; }
+.meta { color:#555; font-size:10pt; }
+table { width:100%; border-collapse:collapse; margin:1mm 0; font-size:10pt; }
+th, td { border:1px solid #888; padding:0.6mm 1.5mm; vertical-align:top; text-align:left; }
+th { background:#eee; }
+code { font:11pt Consolas, 'Courier New', monospace; }
+.krug td { text-align:center; padding:0.6mm; font-size:10pt; width:5.6mm; }
+.krug tr:last-child td { color:#666; font-size:8pt; }
+.setka td { width:9mm; height:9mm; }
+.setka { width:auto; }
+.ramka { border:1.5px solid #444; border-radius:3mm; padding:2mm 3mm; margin:2mm 0; }
+#shema { width:120mm; margin:0 auto; }
+ul { margin:1mm 0; padding-left:5mm; }
+.knopki { text-align:center; margin:8px; }
+@media print { body { background:#fff; } .list { margin:0; padding:0; min-height:0; height:270mm; overflow:hidden; } .knopki { display:none; } }
+</style>
+</head>
+<body>
+<div class="knopki"><button id="pechat">Печать</button></div>
+
+<div class="list">
+  <h1>Памятка мышки</h1>
+  <div class="meta" id="meta"></div>
+
+  <h2>Команды терминала</h2>
+  <table id="komandy"></table>
+
+  <h2>Инструменты шифровальной машинки</h2>
+  <table id="instrumenty"><tr><th>Инструмент</th><th>Как работает</th><th>Как Кошка вскрывает</th></tr></table>
+
+  <h2>Как ключ попадает к адресату</h2>
+  <table>
+    <tr><th>Способ</th><th>Что получается</th></tr>
+    <tr><td>Ключ в том же пакете</td><td>Перехватили пакет — перехватили и ключ. Это не защита.</td></tr>
+    <tr><td>Ключ через другой терминал</td><td>Второй канал. Чтобы прочитать, надо перехватить оба пути. Если за тобой уже следят — найдут и второй.</td></tr>
+    <tr><td>Открытый ключ («замок»)</td><td>Адресат даёт всем открытый замок. Запереть им может каждый, открыть — только адресат своим закрытым ключом.</td></tr>
+  </table>
+
+  <div class="ramka"><b>Двухфакторная аутентификация</b> — вход по двум разным признакам: <b>знаю</b> (пароль, ПИН), <b>имею</b> (телефон, код с другого устройства, ключ) или <b>являюсь</b> (отпечаток пальца, лицо). Украли пароль — без второго признака не войти. Пароль терминала на доске меняется каждую минуту — как код в приложении на телефоне.</div>
+  <div class="ramka"><b>Главное правило:</b> какой бы надёжной ни была защита, лучшее — не писать в переписке лишнего.</div>
+</div>
+
+<div class="list">
+  <h1>Алфавит по кругу и алгоритм сдвига</h1>
+  <table class="krug" id="krug"></table>
+  <p>После Я снова идёт А. Сдвиг 3: А → Г, Б → Д, Я → В.</p>
+
+  <h2>ДРАКОН-схема: шифр Цезаря</h2>
+  <div id="shema"></div>
+
+  <h2>Черновик для таблицы</h2>
+  <p>Ключ 1 — как пишем, ключ 2 — как читаем.</p>
+  <table class="setka" id="setka"></table>
+
+  <h2>Записки Кошки — мои ответы</h2>
+  <p>1. ______________________ &nbsp; 2. ______________________ &nbsp; 3. ______________________</p>
+</div>
+
+<script src="../../lib/drakonwidget/drakonwidget.js"></script>
+<script src="../../lib/drakon-shema/drakon-shema.js"></script>
+<script src="shifry.js?v=2026-12-08a"></script>
+<script src="tekst.js?v=2026-12-08a"></script>
+<script src="razdatka.js?v=2026-12-08a"></script>
+</body>
+</html>

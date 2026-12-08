@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Кошка и мышка — карта бункера (доска учителя)</title>
+<style>
+:root { --fon:#030603; --zel:#39ff7a; --zel2:#1f9a48; --stena:#2f7a45; --kot:#ff5a7a; --zhel:#ffd34d; --sin:#6ac8ff; }
+* { box-sizing:border-box; }
+html, body { margin:0; height:100%; background:var(--fon); color:var(--zel); font:18px/1.3 Consolas, 'Lucida Console', 'Courier New', monospace; overflow:hidden; }
+#panel { display:flex; gap:18px; align-items:center; padding:6px 14px; border-bottom:1px solid var(--stena); height:52px; }
+#panel h1 { font-size:22px; margin:0; letter-spacing:2px; }
+#tajmer { font-size:30px; color:var(--zhel); min-width:110px; }
+#kot-stroka { color:var(--kot); flex:1; text-align:right; }
+button { font:inherit; cursor:pointer; border:1px solid var(--zel2); background:#0f2414; color:var(--zel); border-radius:6px; padding:4px 12px; }
+#karta { display:block; width:100vw; height:calc(100vh - 52px); }
+.stena { stroke:var(--stena); stroke-width:6; stroke-linecap:round; }
+.term rect { fill:#0b2010; stroke:var(--zel); stroke-width:3; rx:8; }
+.term text { fill:var(--zel); font:700 30px Consolas, monospace; text-anchor:middle; dominant-baseline:central; pointer-events:none; }
+.term { cursor:pointer; }
+.term.vzlom rect { fill:#3a3000; stroke:var(--zhel); }
+.term.pokaz rect { fill:#002a3a; stroke:var(--sin); }
+.term.blok rect { fill:#2a0008; stroke:var(--kot); }
+.term.blok text { fill:var(--kot); }
+.kartochka rect { fill:#001018; stroke:var(--sin); stroke-width:3; rx:10; }
+.kartochka text { fill:#dff6ff; font:700 30px Consolas, monospace; }
+.kartochka text.mel { font-size:22px; fill:var(--sin); }
+.kartochka text.zhelt { fill:var(--zhel); }
+.kot-glaza circle { fill:var(--kot); }
+#avariya { position:fixed; right:14px; top:60px; background:#001018; border:2px solid var(--sin); padding:10px 14px; border-radius:10px; }
+#avariya[hidden] { display:none; }
+</style>
+</head>
+<body>
+<div id="panel">
+  <h1>БУНКЕР · КАРТА ТЕРМИНАЛОВ</h1>
+  <span id="tajmer">35:00</span>
+  <button id="b-start">Старт 35 мин</button>
+  <button id="b-pauza">Пауза</button>
+  <button id="b-avariya">Аварийный вход</button>
+  <span id="kot-stroka">КОШКА: слушает канал</span>
+</div>
+<div id="avariya" hidden></div>
+<svg id="karta" viewBox="0 0 1600 860" preserveAspectRatio="xMidYMid meet" aria-label="Карта бункера с терминалами"></svg>
+<script src="shifry.js?v=2026-12-08a"></script>
+<script src="tekst.js?v=2026-12-08a"></script>
+<script src="doska.js?v=2026-12-08a"></script>
+</body>
+</html>
