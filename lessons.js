@@ -223,6 +223,16 @@ const LESSONS = [
     teacher: [{label:'Справочник киберсыщика А4', href:'razdatka.html', kind:'print'}, {label:'Справочник с подсказкой', href:'razdatka.html#prostoj', kind:'print'}, {label:'ДРАКОН-лист А4', href:'drakon-list.html', kind:'print'}, {label:'Конспект учителя', href:'konspekt-uchitelya.html', kind:'guide'}]
   },
   {
+    where:[{s:'iiib', g:6}],
+    title: 'Спасите компьютер',
+    topic: 'Виды вредоносных программ',
+    about: 'На доске — учебная атака: компьютер заблокирован. Пары-сыщики по пяти уликам составляют досье на вирус, червя, трояна, шпиона и шифровальщика, проверяют ответы Алисы, ищут выдумки и собирают щит, который снимает блокировку.',
+    format: 'в парах, с Алисой, слайды на доске · 40 минут',
+    path: '6-klass/iiib-15-vidy-vredonosnyh/',
+    app: 'slajdy.html',
+    teacher: [{label:'Слайды', href:'slajdy.html', kind:'slides'}, {label:'Досье А4', href:'dosye.html', kind:'print'}, {label:'Конспект учителя', href:'konspekt-uchitelya.html', kind:'guide'}]
+  },
+  {
     where:[{s:'iiib', g:7}],
     title: 'Помощник сломался',
     topic: 'Что такое данные. Датасет. Виды датасетов',
