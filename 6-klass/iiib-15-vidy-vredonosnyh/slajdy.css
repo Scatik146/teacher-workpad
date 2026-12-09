@@ -1,0 +1,102 @@
+:root {
+  --fon: #f3f5f4; --list: #ffffff; --chernila: #17242b; --tusk: #52646d; --liniya: #c9d3d3;
+  --akcent: #0f6e78; --akcent-fon: #dff0f0; --trevoga: #b3261e; --trevoga-fon: #fae3e0;
+  --verno: #1d7a46; --verno-fon: #e0f2e7; --noch: #14202a; --blok: #5c0f12;
+  --shrift: "Segoe UI", Roboto, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--fon); color: var(--chernila); font: 28px/1.35 var(--shrift); }
+h1, h2, p, ol, ul { margin: 0; }
+button { font: inherit; cursor: pointer; color: inherit; }
+button:focus-visible { outline: 4px solid #f0b429; outline-offset: 2px; }
+.slajd { position: absolute; inset: 0 0 54px 0; padding: 30px 60px; display: flex; flex-direction: column; gap: 20px; }
+.slajd h2 { font-size: 44px; line-height: 1.15; color: var(--akcent); }
+.shchelchok { visibility: hidden; }
+.shchelchok.vidno { visibility: visible; }
+.niz { position: fixed; inset: auto 0 0 0; height: 54px; display: flex; align-items: center; gap: 14px; padding: 0 20px; background: var(--noch); color: #b8c6cc; font-size: 18px; }
+.niz button { background: transparent; color: #eef3f4; border: 1px solid #4a5d69; border-radius: 8px; padding: 4px 16px; }
+.niz .etap { flex: 1; }
+.bez-paneli .niz { display: none; }
+.bez-paneli .slajd { inset: 0; padding: 0; }
+
+/* титул и строки */
+.vid-titul { background: var(--noch); color: #eef3f4; justify-content: center; }
+.vid-titul h1 { font-size: 68px; line-height: 1.1; }
+.vid-titul .pod { font-size: 38px; color: #7fd0d6; }
+.vid-titul .tusk { color: #b8c6cc; font-size: 24px; }
+.vid-stroki { font-size: 34px; }
+.vid-stroki .shchelchok, .vyvod { background: var(--akcent-fon); border-radius: 10px; padding: 14px 22px; }
+.napominanie { color: var(--tusk); font-size: 24px; }
+
+/* улики: экран остаётся «заблокированным» */
+.vid-uliki, .vid-shchit { background: var(--blok); color: #fff; }
+.vid-uliki h2, .vid-shchit h2 { color: #ffd9d4; }
+.uliki { list-style: none; padding: 0; display: grid; gap: 12px; }
+.uliki li { display: grid; grid-template-columns: 52px 1fr; gap: 16px; align-items: center; background: rgba(0, 0, 0, .28); border-radius: 10px; padding: 10px 18px; font-size: 26px; }
+.uliki b { font-size: 36px; color: #ffd9d4; text-align: center; }
+.vopros { font-size: 32px; font-weight: 700; }
+
+/* история */
+.lenta { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+.veha { background: var(--list); border: 1px solid var(--liniya); border-radius: 10px; padding: 14px 16px; font-size: 22px; display: flex; flex-direction: column; gap: 8px; }
+.veha .god { font-size: 38px; font-weight: 800; color: var(--akcent); line-height: 1; }
+.veha .kto { font-weight: 700; }
+.zachem { background: var(--akcent-fon); border-radius: 8px; padding: 4px 10px; font-weight: 700; margin-top: auto; }
+
+/* досье */
+.vid-dosye ol { padding-left: 30px; font-size: 26px; display: grid; gap: 8px; }
+.vid-dosye .uliki li { background: var(--blok); color: #fff; font-size: 21px; padding: 8px 14px; }
+.vid-dosye .pravo { display: flex; flex-direction: column; gap: 16px; }
+.vid-dosye .zapros { font-size: 24px; }
+.zapros { background: var(--list); border: 2px solid var(--akcent); border-radius: 10px; padding: 14px 22px; }
+.zapros b { display: block; color: var(--akcent); font-size: 24px; }
+
+/* ключ и выдумки */
+.tablica { border-collapse: collapse; width: 100%; font-size: 23px; background: var(--list); }
+.tablica th, .tablica td { border: 1px solid var(--liniya); padding: 8px 14px; text-align: left; vertical-align: middle; }
+.tablica th { background: var(--akcent-fon); }
+.tablica .otvet { font-weight: 800; color: var(--akcent); }
+.tablica .pravda { color: var(--verno); font-weight: 800; }
+.tablica .vydumka { color: var(--trevoga); font-weight: 800; }
+.vid-vydumki .tablica { font-size: 22px; }
+
+/* два случая и дом */
+.dva { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.karta { background: var(--list); border: 1px solid var(--liniya); border-radius: 10px; padding: 16px 22px; font-size: 26px; }
+.karta b { display: block; font-size: 30px; color: var(--akcent); margin-bottom: 6px; }
+.dom { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; text-align: center; }
+.dom .karta.slabo { border: 3px solid var(--trevoga); background: var(--trevoga-fon); }
+.dom .karta.krepko { border: 3px solid var(--verno); background: var(--verno-fon); }
+.dom .znak { font-size: 70px; line-height: 1.2; }
+
+/* щит */
+.sloi { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.sloj { background: #fff; color: var(--chernila); border: 0; border-radius: 10px; padding: 12px 18px; text-align: left; font-size: 25px; min-height: 66px; }
+.sloj.verno { background: var(--verno); color: #fff; }
+.sloj.mimo { background: #8d7b7a; color: #fff; }
+.schet { font-size: 30px; font-weight: 800; }
+.otvet-shchita { background: rgba(0, 0, 0, .28); border-radius: 10px; padding: 12px 20px; min-height: 62px; }
+.vid-shchit .podskazka { font-size: 24px; }
+
+/* сцена: свой простой рабочий стол */
+.stol { position: absolute; inset: 0; background: linear-gradient(160deg, #3d7ea6, #245070); color: #fff; overflow: hidden; }
+.ikony { position: absolute; left: 40px; top: 36px; display: grid; gap: 14px; }
+.ikona { width: 180px; text-align: center; font-size: 19px; }
+.ikona span { display: block; font-size: 50px; line-height: 1.15; }
+.polosa { position: absolute; inset: auto 0 0 0; height: 48px; background: #12222e; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; font-size: 20px; }
+.okno { position: absolute; left: 340px; top: 170px; width: 740px; background: #fff; color: var(--chernila); border-radius: 8px; box-shadow: 0 12px 40px rgba(0, 0, 0, .45); overflow: hidden; }
+.okno .shapka-okna { background: var(--verno); color: #fff; padding: 12px 20px; font-weight: 700; font-size: 25px; }
+.okno.proval .shapka-okna { background: var(--trevoga); }
+.okno .telo { padding: 22px; display: grid; gap: 16px; }
+.hod { height: 22px; background: #dde5e5; border-radius: 11px; overflow: hidden; }
+.hod i { display: block; height: 100%; width: 72%; background: var(--verno); animation: hod 5s ease-out; }
+.okno.proval .hod i { background: var(--trevoga); animation: none; }
+@keyframes hod { from { width: 0; } to { width: 72%; } }
+.blokirovka { position: absolute; inset: 0; background: var(--blok); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; text-align: center; padding: 40px; }
+.blokirovka .zamok { font-size: 130px; line-height: 1; }
+.blokirovka h1 { font-size: 64px; letter-spacing: 1px; }
+.blokirovka p { font-size: 32px; max-width: 1000px; }
+.ozhivaet { display: grid; gap: 18px; font-size: 36px; text-align: left; }
+.ozhivaet p { max-width: none; }
+.itog { position: absolute; left: 280px; right: 60px; top: 240px; background: #fff; color: var(--verno); border-radius: 10px; padding: 30px 36px; font-size: 44px; font-weight: 800; line-height: 1.2; }
+@media (prefers-reduced-motion: reduce) { .hod i { animation: none; } }
