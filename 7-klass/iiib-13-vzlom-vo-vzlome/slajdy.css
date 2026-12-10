@@ -1,0 +1,28 @@
+/* Колода на доску 1366×768; устройство — из 6-klass/iiib-15-vidy-vredonosnyh/slajdy.css */
+:root { --fon: #e9edf0; --list: #fff; --chernila: #1b2530; --tusk: #566472; --liniya: #cfd8de; --akcent: #17566c; --zhelt: #ffe08a; --noch: #111a22; --shrift: "Segoe UI", Roboto, Arial, sans-serif; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--fon); color: var(--chernila); font: 26px/1.35 var(--shrift); }
+h2, p, ol { margin: 0; }
+button { font: inherit; cursor: pointer; color: inherit; }
+.slajd { position: absolute; inset: 0 0 54px 0; padding: 30px 60px; display: flex; flex-direction: column; gap: 18px; }
+.slajd h2 { font-size: 42px; line-height: 1.15; color: var(--akcent); }
+.niz { position: fixed; inset: auto 0 0 0; height: 54px; display: flex; align-items: center; gap: 14px; padding: 0 20px; background: #0a1016; color: #b8c6cc; font-size: 18px; }
+.niz button { background: transparent; color: #eef3f4; border: 1px solid #4a5d69; border-radius: 8px; padding: 4px 16px; }
+.niz .etap { flex: 1; }
+.vid-replika, .vid-stop { background: var(--noch); color: #f1f5f7; justify-content: center; }
+.vid-replika { padding: 40px 110px; gap: 34px; font-size: 36px; line-height: 1.42; }
+.vid-stop { align-items: center; text-align: center; gap: 30px; font-size: 72px; font-weight: 700; line-height: 1.15; }
+.dva { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+table { border-collapse: collapse; width: 100%; background: var(--list); }
+td { border: 1px solid var(--liniya); padding: 12px 18px; }
+td:first-child { font-weight: 700; white-space: nowrap; color: var(--akcent); }
+.pravila { padding-left: 34px; display: grid; gap: 16px; }
+.cep { display: grid; grid-template-columns: repeat(5, 1fr); gap: 30px; }
+.zveno { position: relative; background: var(--list); border: 3px solid var(--akcent); border-radius: 8px; padding: 16px; display: grid; gap: 12px; align-content: start; font-size: 22px; }
+.zveno b { font-size: 26px; line-height: 1.15; }
+.zveno .gde { font-size: 18px; color: var(--tusk); }
+.zveno.rebenok { background: var(--zhelt); border-color: #b98500; }
+.zveno:not(:first-child)::before { content: "→"; position: absolute; left: -31px; top: 40%; font-size: 26px; }
+.itogo { font-size: 32px; font-weight: 700; }
+.fakt { background: var(--list); border-radius: 8px; padding: 12px 20px; }
+.fakt .ist { color: var(--tusk); font-size: 20px; }

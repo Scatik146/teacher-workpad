@@ -1,0 +1,78 @@
+/* Основа — 6-klass/iiib-13-fishing/index.html (чат по сценам); добавлено: отметка улики, панель «Дело», сверка, стоп */
+:root {
+  --fon: #e9edf0; --karta: #ffffff; --tekst: #1b2530; --tusk: #566472; --liniya: #cfd8de;
+  --akcent: #1f6f8b; --akcent2: #17566c; --chuzhoj: #eef2f5; --svoj: #d9eef5; --ulika: #ffe08a; --ulika-kraj: #b98500;
+  --plokho: #b3261e; --horosho: #1d7a46; --noch: #111a22;
+  --shrift: "Segoe UI", Roboto, Arial, sans-serif; --radius: 10px;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--fon); color: var(--tekst); font: 17px/1.4 var(--shrift); display: flex; flex-direction: column; }
+button { font: inherit; cursor: pointer; color: inherit; }
+button:focus-visible { outline: 3px solid var(--ulika-kraj); outline-offset: 2px; }
+h1, h2, h3, p, ul, ol { margin: 0; }
+.shapka { display: flex; align-items: center; gap: 14px; padding: 8px 16px; background: var(--noch); color: #eef3f6; }
+.shapka h1 { font-size: 19px; flex: 1; }
+.shkala { display: flex; gap: 6px; }
+.shkala button { border: 1px solid #4a5c69; background: transparent; color: #eef3f6; border-radius: 8px; padding: 4px 12px; font-size: 15px; }
+.shkala button:disabled { opacity: .4; cursor: default; }
+.shkala button.tek { background: var(--ulika); color: var(--tekst); border-color: var(--ulika); font-weight: 700; }
+.ekran { flex: 1; min-height: 0; overflow: auto; padding: 14px; }
+.glav { background: var(--akcent); color: #fff; border: 0; border-radius: 8px; padding: 10px 18px; font-weight: 700; }
+.glav:disabled { opacity: .45; cursor: default; }
+.vtor { background: var(--karta); color: var(--akcent2); border: 2px solid var(--akcent); border-radius: 8px; padding: 8px 14px; font-weight: 600; text-align: left; }
+.melkaya { border: 1px solid var(--liniya); background: transparent; color: var(--tusk); border-radius: 8px; padding: 6px 12px; font-size: 15px; }
+.tusk { color: var(--tusk); }
+/* вход */
+.vhod-karta { max-width: 760px; margin: 24px auto; background: var(--karta); border-radius: var(--radius); padding: 28px 34px; display: grid; gap: 16px; }
+.vhod-karta h2 { font-size: 32px; }
+.vhod-karta .zavyazka { font-size: 20px; }
+.vhod-karta ol { padding-left: 24px; display: grid; gap: 8px; }
+.ryad { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+/* чат и дело */
+.stol { display: grid; grid-template-columns: minmax(0, 1fr) 430px; gap: 12px; overflow: hidden; }
+.chat, .delo { background: var(--karta); border: 1px solid var(--liniya); border-radius: var(--radius); display: flex; flex-direction: column; min-height: 0; }
+.chat-shapka { padding: 10px 16px; border-bottom: 1px solid var(--liniya); }
+.chat-shapka b { font-size: 19px; }
+.lenta { flex: 1; overflow: auto; padding: 12px 16px; display: flex; flex-direction: column; gap: 6px; }
+.repl { flex-shrink: 0; max-width: 78%; padding: 8px 12px; border-radius: 12px; border: 2px solid transparent; background: var(--chuzhoj); align-self: flex-start; text-align: left; }
+.repl.svoj { background: var(--svoj); align-self: flex-end; }
+.repl .kto { display: block; font-size: 13px; font-weight: 700; color: var(--akcent2); }
+.repl.sistema { align-self: center; background: transparent; color: var(--tusk); font-size: 14px; padding: 4px; }
+.repl:disabled { cursor: default; color: inherit; }
+.repl:not(:disabled):hover { border-color: var(--akcent); }
+.repl.vybrana { border-color: var(--akcent); box-shadow: 0 0 0 2px var(--akcent); }
+.repl.ulika { background: var(--ulika); border-color: var(--ulika-kraj); }
+.repl.ulika::after { content: "📌 улика"; display: block; font-size: 13px; font-weight: 700; }
+.pechataet { color: var(--tusk); font-style: italic; font-size: 14px; padding: 2px 16px 8px; min-height: 28px; }
+.delo { overflow: auto; padding: 14px 16px; gap: 12px; }
+.delo h2 { font-size: 20px; }
+.vopros { font-size: 18px; font-weight: 600; }
+.podskazka { border: 1px dashed var(--ulika-kraj); border-radius: 8px; padding: 8px 12px; }
+.razbor { background: #fff6d9; border-radius: 8px; padding: 8px 12px; }
+.na-list { background: var(--svoj); border-radius: 8px; padding: 10px 14px; }
+.na-list b { display: block; }
+.citata { background: var(--chuzhoj); border-radius: 8px; padding: 8px 12px; }
+.ne-to { color: var(--plokho); font-weight: 600; }
+.da { color: var(--horosho); font-weight: 600; }
+/* сверка */
+.sverka-telo { max-width: 1100px; margin: 0 auto; display: grid; gap: 14px; }
+.blok { background: var(--karta); border: 1px solid var(--liniya); border-radius: var(--radius); padding: 16px 20px; display: grid; gap: 10px; }
+.blok h2 { font-size: 22px; }
+.para { display: grid; grid-template-columns: 5fr 1.6fr 8fr; gap: 12px; padding: 8px 0; border-top: 1px solid var(--liniya); }
+.para b { color: var(--akcent2); }
+.varianty { display: grid; gap: 8px; }
+.chisla button { font-size: 22px; min-width: 56px; text-align: center; }
+.cep { display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px; }
+.zveno { position: relative; border: 2px solid var(--akcent); border-radius: 8px; padding: 10px 12px; display: grid; gap: 6px; align-content: start; font-size: 16px; }
+.zveno b { font-size: 18px; }
+.zveno.rebenok { background: var(--ulika); border-color: var(--ulika-kraj); }
+.zveno:not(:first-child)::before { content: "→"; position: absolute; left: -22px; top: 40%; font-size: 20px; color: var(--tusk); }
+.zveno .gde { font-size: 14px; color: var(--tusk); }
+.fakt .ist { color: var(--tusk); font-size: 15px; }
+/* стоп */
+.stop { background: var(--noch); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; text-align: center; }
+.stop .bolshoj { font-size: 60px; font-weight: 700; line-height: 1.15; }
+.stop .podpis { color: #a9b8c3; font-size: 20px; margin-top: 30px; }
+@media (max-width: 900px) { .stol { grid-template-columns: 1fr; overflow: auto; } .cep { grid-template-columns: 1fr; } .para { grid-template-columns: 1fr; } }

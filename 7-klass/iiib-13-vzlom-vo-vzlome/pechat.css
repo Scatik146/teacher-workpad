@@ -1,0 +1,35 @@
+/* Листы для печати: «Карта цепочки» и запасной путь */
+:root { --chernila: #17242b; --tusk: #52646d; --liniya: #8b9aa3; --akcent: #17566c; --fon: #e4eff3; --shrift: "Segoe UI", Roboto, Arial, sans-serif; }
+@page { size: A4 portrait; margin: 11mm; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #d9dfe2; color: var(--chernila); font: 11.5pt/1.32 var(--shrift); }
+.bar { position: sticky; top: 0; z-index: 5; display: flex; gap: 14px; align-items: center; padding: 8px 16px; background: #111a22; color: #eef3f4; }
+.bar button { font: inherit; background: #ffe08a; color: #111a22; border: 0; border-radius: 8px; padding: 5px 14px; font-weight: 700; cursor: pointer; }
+.list { width: 188mm; margin: 12px auto; background: #fff; padding: 6mm; display: flex; flex-direction: column; gap: 4mm; }
+.shapka { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid var(--akcent); padding-bottom: 2mm; }
+h1 { font-size: 17pt; margin: 0; color: var(--akcent); }
+h2 { font-size: 12.5pt; margin: 0; color: var(--akcent); }
+p, ol { margin: 0; }
+.tusk { color: var(--tusk); }
+table { border-collapse: collapse; width: 100%; table-layout: fixed; }
+th, td { border: 1px solid var(--liniya); padding: 1.5mm 2mm; text-align: left; }
+th { background: var(--fon); font-size: 10.5pt; }
+th:first-child { width: 14mm; }
+th:nth-child(2) { width: 42mm; }
+td { height: 12.5mm; }
+.pole { position: relative; border: 1.5px solid var(--liniya); border-radius: 2mm; height: 112mm; }
+.platon { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); border: 2px solid var(--akcent); border-radius: 2mm; background: var(--fon); padding: 3mm 4mm; width: 46mm; height: 25mm; }
+.platon b { display: block; font-size: 13pt; }
+.stroka { display: flex; gap: 4mm; align-items: baseline; }
+.cherta { flex: 1; border-bottom: 1px solid var(--chernila); height: 7mm; }
+.repliki { display: grid; gap: .5mm; font-size: 11pt; line-height: 1.24; }
+.repliki .sistema { color: var(--tusk); font-style: italic; }
+.repliki .nomer { display: inline-block; width: 8mm; color: var(--tusk); font-size: 9.5pt; }
+.voprosy { border-top: 2px dashed var(--liniya); padding-top: 2mm; display: grid; gap: 1.5mm; }
+.novaya { break-before: page; }
+@media print {
+  html, body { background: #fff; }
+  .bar { display: none; }
+  .list { margin: 0; width: auto; padding: 0; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

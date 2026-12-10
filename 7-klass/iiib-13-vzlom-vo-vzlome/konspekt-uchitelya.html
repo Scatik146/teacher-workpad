@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>Конспект учителя — Взлом во взломе, 7 класс, урок 13</title>
+<style>
+:root { --chernila: #17242b; --tusk: #52646d; --liniya: #b9c6c7; --akcent: #17566c; --fon: #e4eff3; --zhelt: #fff3cd; }
+@page { size: A4 portrait; margin: 12mm; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #d9dfe2; color: var(--chernila); font: 15px/1.42 "Segoe UI", Roboto, Arial, sans-serif; }
+.bar { position: sticky; top: 0; z-index: 5; display: flex; gap: 14px; align-items: center; padding: 8px 16px; background: #111a22; }
+.bar button { font: inherit; background: #ffe08a; border: 0; border-radius: 8px; padding: 5px 14px; font-weight: 700; cursor: pointer; }
+.bar a { color: #eef3f4; }
+main { max-width: 190mm; margin: 12px auto; background: #fff; padding: 8mm 10mm; }
+h1 { font-size: 22px; margin: 0 0 4px; color: var(--akcent); }
+h2 { font-size: 17px; margin: 15px 0 5px; color: var(--akcent); break-after: avoid; }
+table { border-collapse: collapse; width: 100%; }
+tr { break-inside: avoid; }
+th, td { border: 1px solid var(--liniya); padding: 4px 7px; text-align: left; vertical-align: top; }
+th { background: var(--fon); }
+.nowrap { white-space: nowrap; }
+.tusk { color: var(--tusk); font-size: 13.5px; }
+.replika { background: var(--zhelt); border-radius: 8px; padding: 8px 12px; }
+.final { border: 1.5px dashed var(--liniya); border-radius: 8px; height: 62mm; padding: 8px 12px; break-inside: avoid; }
+ul, ol { margin: 3px 0; padding-left: 22px; }
+p { margin: 4px 0; }
+.istochniki { overflow-wrap: anywhere; font-size: 13.5px; }
+@media print { html, body { background: #fff; } .bar { display: none; } main { margin: 0; padding: 0; max-width: none; } * { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+<div class="bar"><button type="button" id="pechat">Печать</button><a href="index.html">Приложение</a><a href="slajdy.html">Слайды</a><a href="karta.html">Лист «Карта цепочки»</a><a href="zapas.html">Запасной путь</a></div>
+<main>
+<h1>Взлом во взломе · 7 класс · 11.12, 13:35</h1>
+<p class="tusk">ИИ и информационная безопасность, урок 13 (РП 13+14) · открытие нового знания · 40 минут · 14 человек, 7 пар</p>
+<p><b>Темы в журнал:</b> «Актуальные вирусы: что угрожает сегодня»; «Фишинг и социальная инженерия: сложные схемы».</p>
+<p><b>Что вынесут:</b> вредонос сегодня — услуга, за которой стоит цепочка людей; самое слабое звено в ней — человек, которого торопят, пугают и просят молчать.</p>
+
+<h2>Перед уроком</h2>
+<ul>
+  <li>Печать: лист «Карта цепочки» — 7 штук, с одной стороны.</li>
+  <li>На доске открыть слайды, нажать «На весь экран». На слайде 2 стоит время каждого этапа.</li>
+  <li>На семи ноутбуках открыть приложение. Если ноутбук уже использовали — «Новая смена / начать заново».</li>
+  <li>Запасной путь: те же 4 чата на бумаге, 4 страницы на пару. Печатать, если до урока не уверены в ноутбуках.</li>
+</ul>
+
+<h2>Ход урока по минутам</h2>
+<table id="hod"><tr><th>Время</th><th>Этап</th><th>Доска</th><th>Что делаю</th></tr></table>
+
+<h2>Первая реплика</h2>
+<div class="replika" id="replika"></div>
+
+<h2>Ключ: улики</h2>
+<table id="uliki"><tr><th>Чат</th><th>Вопрос</th><th>Верные реплики</th></tr></table>
+<p class="tusk">Промах не наказывает: открывает подсказку, их три на каждую улику. Третья почти называет ответ, так что застрять пара не может.</p>
+
+<h2>Ключ: где Помощник соврал, о чём промолчал</h2>
+<table id="polpravda"><tr><th>Говорит</th><th></th><th>Не договорил</th></tr></table>
+
+<h2>Ключ: карта цепочки</h2>
+<table id="cepochka"><tr><th>Звено</th><th>Что делает</th><th>Где проговорился</th></tr></table>
+<p>Взрослых четверо. Число больше или меньше — повод спросить «кого вы посчитали?», а не ошибка.</p>
+
+<h2>Статьи: что верно по закону</h2>
+<table>
+  <tr><th>Статья УК РФ</th><th>О чём</th><th>Срок лишения свободы, до</th></tr>
+  <tr><td>ст. 150</td><td>вовлечение несовершеннолетнего в преступление</td><td>ч. 1 — 5 лет; ч. 2 (через интернет) — от 3 до 6; ч. 3 (младше 14 лет) — от 4 до 9; ч. 4 (в преступную группу) — от 5 до 10</td></tr>
+  <tr><td>ст. 272</td><td>неправомерный доступ к компьютерной информации</td><td>ч. 1 — 2 года; ч. 2 — 4; ч. 3 (группа) — 5; ч. 4 — 7</td></tr>
+  <tr><td>ст. 272.1</td><td>незаконный оборот персональных данных</td><td>ч. 1 — 4 года; ч. 2 (данные детей) — 5; ч. 3 — 6; ч. 4 — 8; ч. 5 — 10</td></tr>
+  <tr><td>ст. 273</td><td>создание, использование и распространение вредоносных программ</td><td>ч. 1 — 4 года; ч. 2 (группа, корысть) — 5; ч. 3 — 7</td></tr>
+</table>
+<ul>
+  <li><b>Возраст.</b> Общее правило ст. 20 УК РФ — с 16 лет. В перечне «с 14 лет» статей 272, 272.1 и 273 нет. Помощник здесь не соврал.</li>
+  <li><b>ПДН.</b> По закону 120-ФЗ (ст. 5 и 21) полиция ведёт профилактическую работу и с теми, кто не подлежит уголовной ответственности из-за возраста.</li>
+  <li><b>Ущерб.</b> Ст. 1073 ГК РФ: за вред от ребёнка до 14 лет отвечают родители, если не докажут, что вред возник не по их вине. Если ребёнок в это время был под надзором школы, отвечать может школа.</li>
+</ul>
+<p class="tusk">Тексты законов сверены по справочным сайтам, не по КонсультантПлюс. Это справка для урока, а не консультация юриста.</p>
+
+<h2>Если…</h2>
+<ul>
+  <li><b>пара закончила раньше:</b> на экране сверки, внизу, задание ★ «Какая статья кому». Затем дописать карту другим цветом.</li>
+  <li><b>пара отстаёт:</b> кнопка «Показать весь чат сразу» и подсказки. К 14:00 должен быть открыт чат 4; сверку можно сделать по слайду 3.</li>
+  <li><b>спрашивают «а как он взломал?»:</b> в переписке этого нет, и на уроке мы этим не занимаемся.</li>
+  <li><b>спрашивают «это было на самом деле?»:</b> имён, дат и мест в истории нет. Настоящие факты с источниками — на слайде 5.</li>
+  <li><b>кто-то узнал в этом себя:</b> не при классе, поговорить после урока.</li>
+</ul>
+
+<h2>Финал — твой рассказ</h2>
+<p>На доске слайд 4: «Что теперь будет с ним? А с ними?»</p>
+<div class="final"></div>
+
+<h2>Источники</h2>
+<ul class="istochniki">
+  <li>522 тыс. новых вредоносных файлов в день, рост вредоносов под видом ИИ-программ втрое — «Лаборатория Касперского», 08.12.2026: safe.cnews.ru/news/line/2026-12-08_resheniya_laboratorii_kasperskogo; news.rambler.ru/tech/57556831-laboratoriya-kasperskogo-nazvala-chislo-ezhednevno-vyyavlyaemyh-vredonosnyh-faylov/</li>
+  <li>Вредонос как услуга под видом модов для игры — F6, 22.04.2026: f6.ru/media-center/press-releases/weedhack/</li>
+  <li>Вербовка в играх начинается с небольших просьб — МВД, 07.11.2026: ria.ru/20261107/mvd-2129995254.html</li>
+  <li>УК РФ: pravo.ppt.ru/kodeks/uk/st-20, st-150, st-272, st-272.1; ст. 273 — rulaws.ru. ГК РФ, ст. 1073 — legalacts.ru. 120-ФЗ — pravo.ppt.ru/fz/120-fz-67254</li>
+</ul>
+</main>
+<script src="../../lib/slova/slova.js"></script>
+<script src="tekst.js?v=202612110030"></script>
+<script src="vremya.js?v=202612110030"></script>
+<script src="konspekt.js?v=202612110030"></script>
+</body>
+</html>
