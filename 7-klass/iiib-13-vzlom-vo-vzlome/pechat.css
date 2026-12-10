@@ -22,7 +22,7 @@ td { height: 12.5mm; }
 .platon b { display: block; font-size: 13pt; }
 .stroka { display: flex; gap: 4mm; align-items: baseline; }
 .cherta { flex: 1; border-bottom: 1px solid var(--chernila); height: 7mm; }
-.repliki { display: grid; gap: .5mm; font-size: 11pt; line-height: 1.24; }
+.repliki { display: grid; gap: .5mm; font-size: 11pt; line-height: 1.19; }
 .repliki .sistema { color: var(--tusk); font-style: italic; }
 .repliki .nomer { display: inline-block; width: 8mm; color: var(--tusk); font-size: 9.5pt; }
 .voprosy { border-top: 2px dashed var(--liniya); padding-top: 2mm; display: grid; gap: 1.5mm; }
