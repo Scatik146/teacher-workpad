@@ -251,6 +251,15 @@ const LESSONS = [
     teacher: [{label:'Доска смены', href:'doska.html', kind:'tool'}, {label:'Журнал оператора А4', href:'razdatka.html', kind:'print'}, {label:'ДРАКОН-лист А4', href:'drakon-list.html', kind:'print'}, {label:'Конспект учителя', href:'konspekt-uchitelya.html', kind:'guide'}]
   },
   {
+    where:[{s:'iiib', g:7}],
+    title: 'Взлом во взломе',
+    topic: 'Актуальные вирусы и социальная инженерия: сложные схемы',
+    about: 'Семиклассник сломал электронный журнал и признался. Его друзья читают переписку, которую он им отправил: четыре чата, следующий открывается за найденную улику. «Старший друг» из игры, «помощник» с полуправдой о законе, вредонос в аренду — и второй взлом внутри первого. В сверке — приёмы, которыми взломали самого мальчика, и вся цепочка взрослых за ним.',
+    format: 'ноутбук на пару, лист «Карта цепочки», электронная доска · 40 минут',
+    path: '7-klass/iiib-13-vzlom-vo-vzlome/',
+    teacher: [{label:'Слайды', href:'slajdy.html', kind:'slides'}, {label:'Карта цепочки А4', href:'karta.html', kind:'print'}, {label:'Запасной путь: чаты на бумаге', href:'zapas.html', kind:'print'}, {label:'Конспект учителя', href:'konspekt-uchitelya.html', kind:'guide'}]
+  },
+  {
     where:[{s:'iiib', g:8}],
     title: 'Текст-Биржа: заказ «Архив»',
     topic: 'Авторство, ИИ и ответственность исполнителя',
