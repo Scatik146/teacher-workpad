@@ -62,6 +62,21 @@ function cepochkaSlajda(m, d) {
   return m;
 }
 
+// rolSlajda: роли в команде — термин, кто в нашей истории, зачем он команде
+function rolSlajda(m, d) {
+  var c = TEKST.sverka.cepochka, t;
+  polozhit(m, "h2", "", d.zagolovok);
+  t = polozhit(m, "table", "roli");
+  c.zvenya.forEach(function (z) {
+    var tr = polozhit(t, "tr", z.vzroslyj ? "" : "rebenok");
+    polozhit(tr, "td", "", z.komanda);
+    polozhit(tr, "td", "", z.rol);
+    polozhit(tr, "td", "", z.zachem);
+  });
+  polozhit(m, "p", "itogo", c.itog);
+  return m;
+}
+
 // stopSlajda: два вопроса, ответ — голосом учителя
 function stopSlajda(m) {
   polozhitStroki(m, TEKST.stop.voprosy);
@@ -80,7 +95,7 @@ function spravkaSlajda(m, d) {
 
 /* Верхний слой: колода */
 
-var VIDY_SLAJDOV = { replika: replikaSlajda, rabota: rabotaSlajda, cepochka: cepochkaSlajda, stop: stopSlajda, spravka: spravkaSlajda };
+var VIDY_SLAJDOV = { replika: replikaSlajda, rabota: rabotaSlajda, cepochka: cepochkaSlajda, roli: rolSlajda, stop: stopSlajda, spravka: spravkaSlajda };
 
 // perejti: показать слайд n
 function perejti(n) {

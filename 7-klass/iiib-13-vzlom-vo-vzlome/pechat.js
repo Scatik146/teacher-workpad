@@ -66,11 +66,22 @@ function replikaNaBumage(kuda, r, i) {
   return p;
 }
 
-// polpravdaNaBumage: фразы Помощника, под каждой — черта для ответа
-function polpravdaNaBumage(kuda) {
-  var t = TEKST.sverka.polpravda;
+// metkiVpered: ответы-метки списком, если они разные (приёмы), иначе ничего
+function metkiVpered(kuda, pary) {
+  var metki = [];
+  pary.forEach(function (p) { metki.push(p.metka); });
+  metki.sort();
+  var raznye = new Set(metki).size === metki.length;
+  if (raznye) { polozhit(kuda, "p", "tusk", "Выбирайте из: " + metki.join(", ") + "."); }
+  return raznye;
+}
+
+// sverkaNaBumage: задание сверки — фразы, под каждой черта для ответа
+function sverkaNaBumage(kuda, imya) {
+  var t = TEKST.sverka[imya];
   polozhit(kuda, "h2", "", t.zagolovok);
   polozhit(kuda, "p", "", t.vopros);
+  metkiVpered(kuda, t.pary);
   t.pary.forEach(function (p) { polozhit(kuda, "p", "", p.chto); polozhit(kuda, "div", "cherta"); });
   return kuda;
 }
@@ -92,7 +103,7 @@ function chatNaBumage(kuda, c, n) {
   c.uliki.forEach(function (u) { polozhit(v, "p", "", "🔍 " + u.vopros + " Номер реплики: ______"); });
   polozhit(v, "p", "", "✍ " + c.list);
   if (c.posleNaBumage) { posleChata(l, c); }
-  if (c.polpravdaNaBumage) { polpravdaNaBumage(l); }
+  (c.sverkaNaBumage || []).forEach(function (imya) { sverkaNaBumage(l, imya); });
   return l;
 }
 

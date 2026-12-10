@@ -9,7 +9,7 @@ var DELA = [
   { slajd: "2", delo: "После чата 2 пары меняются ролями. Проверяю, что поменялись." },
   { slajd: "2", delo: "Слежу за временем: в 14:04 все переходят к сверке." },
   { slajd: "3", delo: "Слайд 3 открываю в середине этапа, когда пары назвали своё число." },
-  { slajd: "4", delo: "Прошу отложить ноутбуки. Рассказываю финал, вместе делаем выводы." }
+  { slajd: "4 → 5", delo: "Прошу отложить ноутбуки. Роли в команде (слайд 4), затем стоп-вопрос (слайд 5) и мой рассказ, вместе делаем выводы." }
 ];
 
 // ryad: строка таблицы id из текстов ячеек
@@ -51,7 +51,8 @@ function postroitKonspekt() {
   TEKST.replika.forEach(function (s) { Slova.el("replika").appendChild(Slova.sozdat("p", "", s)); });
   klyuchUlik();
   TEKST.sverka.polpravda.pary.forEach(function (p) { ryad("polpravda", [p.chto, p.metka, p.otvet]); });
-  TEKST.sverka.cepochka.zvenya.forEach(function (z) { ryad("cepochka", [z.rol, z.delaet, z.gde]); });
+  TEKST.sverka.priemy.pary.forEach(function (p) { ryad("priemy", [p.chto, p.metka, p.otvet]); });
+  TEKST.sverka.cepochka.zvenya.forEach(function (z) { ryad("cepochka", [z.rol + " — " + z.komanda, z.delaet, z.gde]); });
   Slova.knopkaPechati("pechat");
   return true;
 }

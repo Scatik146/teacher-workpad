@@ -23,6 +23,9 @@ td:first-child { font-weight: 700; white-space: nowrap; color: var(--akcent); }
 .zveno .gde { font-size: 18px; color: var(--tusk); }
 .zveno.rebenok { background: var(--zhelt); border-color: #b98500; }
 .zveno:not(:first-child)::before { content: "→"; position: absolute; left: -31px; top: 40%; font-size: 26px; }
+.roli td { font-size: 23px; padding: 10px 16px; }
+.roli td:nth-child(2) { white-space: nowrap; color: var(--chernila); }
+.roli tr.rebenok td { background: var(--zhelt); }
 .itogo { font-size: 32px; font-weight: 700; }
 .fakt { background: var(--list); border-radius: 8px; padding: 12px 20px; }
 .fakt .ist { color: var(--tusk); font-size: 20px; }

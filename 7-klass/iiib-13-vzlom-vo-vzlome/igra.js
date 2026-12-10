@@ -3,7 +3,7 @@
    Лента и доставка реплик — из 6-klass/iiib-13-fishing/igra.js; новое — отметка улики и сопоставление.
    Состояние S: {ekran, dostupno — номер самого дальнего открытого экрана,
                  chaty {id чата: {shag — сколько реплик показано, otmecheno [номера реплик], podskazok {id улики: 0..3}}},
-                 pary {polpravda: сколько пар собрано, zvezda: сколько}, schet — версия пары или null, poryadok {место: [номера]}} */
+                 pary {polpravda, priemy, zvezda: сколько пар собрано}, schet — версия пары или null, poryadok {место: [номера]}} */
 (function () {
 'use strict';
 var T = window.TEKST, Slova = window.Slova, el = Slova.el, sozdat = Slova.sozdat;
@@ -28,7 +28,7 @@ function novyjChat() {
 function novoeSostoyanie() {
   var chaty = {};
   T.chaty.forEach(function (c) { chaty[c.id] = novyjChat(); });
-  return { ekran: 'vhod', dostupno: 0, chaty: chaty, pary: { polpravda: 0, zvezda: 0 }, schet: null, poryadok: {} };
+  return { ekran: 'vhod', dostupno: 0, chaty: chaty, pary: { polpravda: 0, priemy: 0, zvezda: 0 }, schet: null, poryadok: {} };
 }
 
 // sohranit: состояние урока в память браузера
@@ -205,13 +205,6 @@ function ostanovit() {
   return dostavka.nomer;
 }
 
-// doslat: оставшиеся реплики сразу
-function doslat() {
-  dostavka.nomer++;
-  while (dostavka.ostatok.length) { pokazatRepliku(dostavka.ostatok.shift()); }
-  return zavershitDostavku();
-}
-
 // dostavitPoOdnoj: показать реплики по одной с паузой, потом posle()
 function dostavitPoOdnoj(repliki, posle) {
   ostanovit();
@@ -288,7 +281,6 @@ function posleOtmetki(c) {
 function deloChtenie(d, u) {
   abzac(d, 'vopros', u ? 'Читайте вдвоём.' : 'Улики собраны. Читайте, что было дальше.');
   if (u) { abzac(d, 'tusk', 'Вопрос появится, когда чат закончится. Ленту можно прокрутить назад.'); }
-  d.appendChild(Slova.knopka('Показать весь чат сразу', doslat, 'melkaya'));
   return d;
 }
 
@@ -493,11 +485,11 @@ function blokFinala(kuda) {
   return d;
 }
 
-// narisovatSverku: блоки открываются по очереди — полправда, счёт, карта, факты, ★
+// narisovatSverku: блоки открываются по очереди — полправда, приёмы, счёт, карта, факты, ★
 function narisovatSverku() {
   var d = el('sverka-telo');
   d.innerHTML = '';
-  var dalshe = sopostavlenie(d, 'polpravda', 'otvet') && blokScheta(d);
+  var dalshe = sopostavlenie(d, 'polpravda', 'otvet') && sopostavlenie(d, 'priemy', 'metka') && blokScheta(d);
   if (dalshe) {
     blokCepochki(d); blokSpravki(d); blokFinala(d);
     sopostavlenie(d, 'zvezda', 'metka');
@@ -600,6 +592,7 @@ function projtiChat(c) {
 // projtiSverku: пары и счёт заполнены (для пропущенного экрана)
 function projtiSverku() {
   S.pary.polpravda = T.sverka.polpravda.pary.length;
+  S.pary.priemy = T.sverka.priemy.pary.length;
   S.schet = S.schet || 4;
   return S.pary;
 }
@@ -614,7 +607,7 @@ function perejtiIzMenu(id) {
 }
 
 S = Slova.zapustitPrilozhenie({
-  klyuch: T.klyuch, nachalnoe: novoeSostoyanie, goditsya: function (s) { return !!s.ekran && !!s.chaty && !!s.pary; },
+  klyuch: T.klyuch, nachalnoe: novoeSostoyanie, goditsya: function (s) { return !!s.ekran && !!s.chaty && !!s.pary && s.pary.priemy !== undefined; },
   postroit: function (s) { S = s; },
   menu: function () { return { ekrany: T.ekrany, perejti: perejtiIzMenu, tekushchij: function () { return Slova.tekushchijEkran(S); } }; },
   pokazat: function (s) { pokazatEkran(s.ekran); }
