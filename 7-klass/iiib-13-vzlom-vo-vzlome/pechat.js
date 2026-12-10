@@ -54,6 +54,8 @@ function narisovatKartu(d) {
   strokaPisat(d, l.schet);
   strokaPisat(d, l.priemy);
   polozhit(d, "div", "cherta");
+  strokaPisat(d, l.esli);
+  polozhit(d, "div", "cherta");
   return d;
 }
 

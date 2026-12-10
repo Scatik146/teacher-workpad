@@ -3,7 +3,7 @@
    Лента и доставка реплик — из 6-klass/iiib-13-fishing/igra.js; новое — отметка улики и сопоставление.
    Состояние S: {ekran, dostupno — номер самого дальнего открытого экрана,
                  chaty {id чата: {shag — сколько реплик показано, otmecheno [номера реплик], podskazok {id улики: 0..3}}},
-                 pary {polpravda, priemy, zvezda: сколько пар собрано}, schet — версия пары или null, poryadok {место: [номера]}} */
+                 pary {polpravda, priemy, zvezda: сколько пар собрано}, schet — версия пары или null, esli — открыты запасные ходы КотБориса, poryadok {место: [номера]}} */
 (function () {
 'use strict';
 var T = window.TEKST, Slova = window.Slova, el = Slova.el, sozdat = Slova.sozdat;
@@ -28,7 +28,7 @@ function novyjChat() {
 function novoeSostoyanie() {
   var chaty = {};
   T.chaty.forEach(function (c) { chaty[c.id] = novyjChat(); });
-  return { ekran: 'vhod', dostupno: 0, chaty: chaty, pary: { polpravda: 0, priemy: 0, zvezda: 0 }, schet: null, poryadok: {} };
+  return { ekran: 'vhod', dostupno: 0, chaty: chaty, pary: { polpravda: 0, priemy: 0, zvezda: 0 }, schet: null, esli: false, poryadok: {} };
 }
 
 // sohranit: состояние урока в память браузера
@@ -431,6 +431,26 @@ function blokScheta(kuda) {
   return !!S.schet;
 }
 
+// variantKota: один запасной ход КотБориса и защита от него
+function variantKota(kuda, v) {
+  var p = abzac(kuda, 'razbor', '');
+  p.appendChild(sozdat('b', '', v.kak + '. '));
+  p.appendChild(document.createTextNode(v.chto + ' '));
+  p.appendChild(sozdat('i', '', 'Защита: ' + v.zashchita));
+  return p;
+}
+
+// blokEsli: пара пишет свои варианты на листе, потом открывает запасные ходы
+function blokEsli(kuda) {
+  var t = T.sverka.esli, b = sozdat('div', 'blok', '');
+  b.appendChild(sozdat('h2', '', t.zagolovok));
+  abzac(b, '', t.vopros);
+  if (S.esli) { t.varianty.forEach(function (v) { variantKota(b, v); }); }
+  if (!S.esli) { b.appendChild(Slova.knopka(t.knopka, function () { S.esli = true; sohranit(); narisovatSverku(); }, 'glav')); }
+  kuda.appendChild(b);
+  return S.esli;
+}
+
 // uzelZvena: одно звено цепочки
 function uzelZvena(z) {
   var u = sozdat('div', z.vzroslyj ? 'zveno' : 'zveno rebenok', '');
@@ -485,11 +505,11 @@ function blokFinala(kuda) {
   return d;
 }
 
-// narisovatSverku: блоки открываются по очереди — полправда, приёмы, счёт, карта, факты, ★
+// narisovatSverku: блоки открываются по очереди — полправда, приёмы, счёт, «если бы не клюнул», карта, факты, ★
 function narisovatSverku() {
   var d = el('sverka-telo');
   d.innerHTML = '';
-  var dalshe = sopostavlenie(d, 'polpravda', 'otvet') && sopostavlenie(d, 'priemy', 'metka') && blokScheta(d);
+  var dalshe = sopostavlenie(d, 'polpravda', 'otvet') && sopostavlenie(d, 'priemy', 'metka') && blokScheta(d) && blokEsli(d);
   if (dalshe) {
     blokCepochki(d); blokSpravki(d); blokFinala(d);
     sopostavlenie(d, 'zvezda', 'metka');
@@ -594,6 +614,7 @@ function projtiSverku() {
   S.pary.polpravda = T.sverka.polpravda.pary.length;
   S.pary.priemy = T.sverka.priemy.pary.length;
   S.schet = S.schet || 4;
+  S.esli = true;
   return S.pary;
 }
 
@@ -607,7 +628,7 @@ function perejtiIzMenu(id) {
 }
 
 S = Slova.zapustitPrilozhenie({
-  klyuch: T.klyuch, nachalnoe: novoeSostoyanie, goditsya: function (s) { return !!s.ekran && !!s.chaty && !!s.pary && s.pary.priemy !== undefined; },
+  klyuch: T.klyuch, nachalnoe: novoeSostoyanie, goditsya: function (s) { return !!s.ekran && !!s.chaty && !!s.pary && s.pary.priemy !== undefined && s.esli !== undefined; },
   postroit: function (s) { S = s; },
   menu: function () { return { ekrany: T.ekrany, perejti: perejtiIzMenu, tekushchij: function () { return Slova.tekushchijEkran(S); } }; },
   pokazat: function (s) { pokazatEkran(s.ekran); }

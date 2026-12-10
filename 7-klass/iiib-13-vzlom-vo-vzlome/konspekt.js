@@ -52,6 +52,7 @@ function postroitKonspekt() {
   klyuchUlik();
   TEKST.sverka.polpravda.pary.forEach(function (p) { ryad("polpravda", [p.chto, p.metka, p.otvet]); });
   TEKST.sverka.priemy.pary.forEach(function (p) { ryad("priemy", [p.chto, p.metka, p.otvet]); });
+  TEKST.sverka.esli.varianty.forEach(function (v) { var li = Slova.sozdat("li", "", v.kak + ". " + v.chto + " Защита: " + v.zashchita); Slova.el("esli").appendChild(li); });
   TEKST.sverka.cepochka.zvenya.forEach(function (z) { ryad("cepochka", [z.rol + " — " + z.komanda, z.delaet, z.gde]); });
   Slova.knopkaPechati("pechat");
   return true;

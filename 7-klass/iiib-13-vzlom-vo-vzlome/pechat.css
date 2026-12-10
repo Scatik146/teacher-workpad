@@ -17,7 +17,7 @@ th { background: var(--fon); font-size: 10.5pt; }
 th:first-child { width: 14mm; }
 th:nth-child(2) { width: 42mm; }
 td { height: 12.5mm; }
-.pole { position: relative; border: 1.5px solid var(--liniya); border-radius: 2mm; height: 112mm; }
+.pole { position: relative; border: 1.5px solid var(--liniya); border-radius: 2mm; height: 96mm; }
 .platon { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); border: 2px solid var(--akcent); border-radius: 2mm; background: var(--fon); padding: 3mm 4mm; width: 46mm; height: 25mm; }
 .platon b { display: block; font-size: 13pt; }
 .stroka { display: flex; gap: 4mm; align-items: baseline; }
