@@ -352,24 +352,24 @@ function podpisMnozhestva(u) {
   return uzel;
 }
 
-// ruka: ладонь — четыре пальца по три фаланги с номерами 1–12 и большой палец
+// ruka: левая ладонь, как её видит хозяин: большой палец слева, мизинец справа; фаланги 1–12
 function ruka() {
   var kartinka = svg("svg", { viewBox: "0 0 420 470", "class": "ruka", "aria-label": "Ладонь: 12 фаланг" });
   kartinka.appendChild(svg("rect", { x: 60, y: 250, width: 300, height: 200, rx: 70, "class": "ladon" }));
-  kartinka.appendChild(svg("rect", { x: 330, y: 260, width: 70, height: 160, rx: 35, transform: "rotate(-35 365 340)", "class": "bolshoj" }));
+  kartinka.appendChild(svg("rect", { x: 20, y: 260, width: 70, height: 160, rx: 35, transform: "rotate(35 55 340)", "class": "bolshoj" }));
   [0, 1, 2, 3].forEach(function (palec) { palecRuki(kartinka, palec); });
   return kartinka;
 }
 
-// palecRuki: палец номер 0 (мизинец) … 3 (указательный) — три фаланги снизу вверх
+// palecRuki: палец номер 0 (мизинец, справа) … 3 (указательный) — номера фаланг сверху вниз
 function palecRuki(kartinka, palec) {
-  var x = 70 + palec * 72;
+  var x = 70 + (3 - palec) * 72;
   var dlina = [150, 180, 195, 180][palec];
   [0, 1, 2].forEach(function (f) {
     var y = 270 - (f + 1) * dlina / 3;
     kartinka.appendChild(svg("rect", { x: x, y: y, width: 62, height: dlina / 3 - 4, rx: 18, "class": "falanga" }));
     var t = svg("text", { x: x + 31, y: y + dlina / 6 + 10, "class": "nomer-falangi" });
-    t.textContent = String(palec * 3 + f + 1);
+    t.textContent = String(palec * 3 + 3 - f);
     kartinka.appendChild(t);
   });
   return x;
