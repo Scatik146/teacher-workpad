@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>Конспект учителя — Одинаковые и разные бусины, 1 класс, урок 14 (два урока)</title>
+<link rel="stylesheet" href="businy.css?v=202612131900">
+<style>
+@page { size: A4 portrait; margin: 12mm; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #d9e0e0; color: var(--chernila); font: 11pt/1.35 var(--shrift); }
+.bar { position: sticky; top: 0; display: flex; gap: 14px; align-items: center; padding: 8px 16px; background: #14202a; color: #eef3f4; }
+.bar button { font: inherit; background: #7fd0d6; color: #14202a; border: 0; border-radius: 8px; padding: 5px 14px; font-weight: 700; cursor: pointer; }
+main { width: 186mm; margin: 12px auto; background: #fff; padding: 8mm; display: flex; flex-direction: column; gap: 4mm; }
+h1 { font-size: 17pt; margin: 0; color: var(--akcent); }
+h2 { font-size: 13pt; margin: 0 0 1.5mm; color: var(--akcent); }
+p, ul, ol { margin: 0; }
+ul, ol { padding-left: 6mm; }
+.tusk { color: var(--tusk); }
+.shag { break-inside: auto; display: flex; flex-direction: column; gap: 2mm; }
+.govoryu { background: var(--akcent-fon); border-radius: 2mm; padding: 2mm 3mm; }
+.hod { border-collapse: collapse; width: 100%; table-layout: fixed; }
+.hod td { overflow-wrap: anywhere; }
+.hod td { border: 1px solid var(--liniya); padding: 1.2mm 2mm; vertical-align: top; }
+.hod td.nomer { width: 9mm; text-align: center; font-weight: 700; }
+.hod td:nth-child(2) { width: 34mm; }
+.hod td.otvet { width: 70mm; color: #1d5b33; }
+.kto-zhelayushchij td:nth-child(2) { background: #fff6dc; }
+.kto-list td:nth-child(2) { background: #efecf8; }
+.metka-uroka { border: 2px dashed var(--obvodka); border-radius: 2mm; padding: 2mm 3mm; font-weight: 700; }
+@media print { html, body { background: #fff; } .bar { display: none; } main { margin: 0; width: auto; padding: 0; } * { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+<div class="bar"><button id="pechat" type="button">Печать (А4)</button><span>Конспект учителя — один на два урока</span></div>
+<main>
+  <h1>Одинаковые и разные бусины</h1>
+  <p class="tusk">ИИИБ-1-4, 1 класс, урок 14 по плану. Один материал на два урока по 35 минут; первый — 14.12.2026, пн 14:40. Под время не подгоняем: где остановились — оттуда и продолжаем.</p>
+
+  <section>
+    <h2>Что нужно</h2>
+    <ul>
+      <li><a href="slajdy.html">Слайды</a> на электронной доске — 25: одно задание — один слайд и слайд «счёт на фалангах». Щелчок «→» или пробел сначала открывает строки справа (вопрос, ответ, счёт), потом — следующий слайд.</li>
+      <li><a href="listy.html">Листы ученика</a>: лист 1 — урок 1, лист 2 — урок 2; каждый — с двух сторон. Печатать в цвете: задания про цвет.</li>
+      <li>Печать Веснина — на каждый лист (кружок «Печать» в шапке). Это не балл.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Как идёт каждый шаг</h2>
+    <ol>
+      <li>Пример на доске показываю я.</li>
+      <li>Пример на доске решает желающий — вызываю тех, кто сам тянет руку.</li>
+      <li>Задача на листе — каждый сам.</li>
+      <li>Задача на листе сложнее — каждый сам. Хожу между островами, смотрю листы, ставлю печать: «я сам подхожу к каждому».</li>
+    </ol>
+    <p>Кто закончил раньше — оборот листа, «★ Для быстрых». На доске: бусины и значки обводятся щелчком, в мешочках и кругах бусина переходит щелчком дальше (куча → мешочек; вне → левый → правый → пересечение).</p>
+  </section>
+
+  <section>
+    <h2>Слова урока</h2>
+    <p>Детям говорю: <b>признак</b>, <b>множество</b>, <b>пересечение</b>, <b>объединение</b>; счёт — <b>один, пара, куча</b> (три и больше), <b>дюжина</b> (12). Всё — понятийно, не академически; от детей ни пересказа, ни записи определений. Слова «круги Эйлера» детям не называю — рисуем просто «круги».</p>
+    <p>Значки признаков на слайдах и листах: четыре цветные точки — цвет; круг, квадрат, треугольник — форма; большой и маленький кружок — размер.</p>
+  </section>
+
+  <div id="hod"></div>
+
+  <section>
+    <h2>★ Для быстрых (оборот листа)</h2>
+    <ul id="zvezdy"></ul>
+  </section>
+
+  <p class="tusk">Решения автора и разбор — ii-komanda <code>komanda/chernoviki/teacher-workpad/2026-12-14-1-iiib-14-odinakovye-i-raznye-businy/sverka.md</code>. Ответы в таблицах считает программа из тех же данных, что слайды и листы.</p>
+</main>
+<script src="tekst.js?v=202612131900"></script>
+<script src="../../lib/slova/slova.js"></script>
+<script src="businy.js?v=202612131900"></script>
+<script src="konspekt.js?v=202612131900"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+/* Рисунки бусин, значков, мешочков, кругов и ладони — общие для слайдов и листов. Размер задаёт страница: --predmet. */
+:root {
+  --chernila: #17242b; --tusk: #52646d; --liniya: #c9d3d3; --akcent: #0f6e78; --akcent-fon: #dff0f0;
+  --meshok: #f6ead7; --meshok-kraj: #9a6b3c; --obvodka: #f0b429; --kozha: #f6d3b5; --kozha-kraj: #a0694a;
+  --shrift: "Segoe UI", Roboto, Arial, sans-serif; --predmet: 76px;
+}
+.predmet { position: relative; display: inline-flex; align-items: center; justify-content: center; width: var(--predmet); height: var(--predmet); border-radius: 50%; cursor: pointer; }
+.predmet.obveden { box-shadow: 0 0 0 5px var(--obvodka); }
+.busina { width: 100%; height: 100%; overflow: visible; }
+.busina > :first-child { stroke: var(--chernila); stroke-width: 3; }
+.dyrka { fill: #fff; stroke: var(--chernila); stroke-width: 2; }
+.veshch { font-size: calc(var(--predmet) * 0.78); line-height: 1; font-family: "Segoe UI Emoji", "Noto Color Emoji", "Apple Color Emoji", sans-serif; }
+.nomer { position: absolute; bottom: 0; right: 0; background: var(--chernila); color: #fff; border-radius: 50%; width: 1.5em; height: 1.5em; font-size: calc(var(--predmet) * 0.24); display: flex; align-items: center; justify-content: center; font-weight: 700; }
+.ryad { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.znachki { display: flex; gap: 12px; align-items: center; }
+.znachok { width: calc(var(--predmet) * 1.2); height: calc(var(--predmet) * 0.6); border-radius: 10px; cursor: pointer; padding: 2px; }
+.znachok-f *, .znachok-r * { fill: none; stroke: var(--chernila); stroke-width: 5; }
+.znachok.obveden, .ravno.obveden { box-shadow: 0 0 0 5px var(--obvodka); }
+.ravno { font-size: calc(var(--predmet) * 0.6); font-weight: 800; width: calc(var(--predmet) * 0.7); text-align: center; border-radius: 10px; cursor: pointer; }
+.podpis { font-weight: 700; }
+.meshok { background: var(--meshok); border: 4px solid var(--meshok-kraj); border-radius: 18px 18px 46px 46px; padding: 8px 14px 14px; display: flex; flex-direction: column; gap: 6px; min-width: calc(var(--predmet) * 2.4); min-height: calc(var(--predmet) * 1.6); }
+.meshok .podpis { text-align: center; color: var(--meshok-kraj); }
+.vnutri { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.krugi { position: relative; width: 100%; aspect-ratio: 1000 / 540; }
+.fon-krugov { position: absolute; inset: 0; width: 100%; height: 100%; }
+.krug { fill: transparent; stroke: var(--chernila); stroke-width: 5; }
+.krug-l { stroke: #8a3b8f; }
+.krug-p { stroke: var(--akcent); }
+.obedinenie .krug { fill: rgba(240, 180, 41, .22); }
+.krugi .predmet { position: absolute; width: 6.6%; height: auto; aspect-ratio: 1; transform: translate(-50%, -50%); }
+.podpis-kruga { position: absolute; top: 0; display: flex; gap: 6px; }
+.podpis-l { left: 22%; color: #8a3b8f; }
+.podpis-p { right: 22%; color: var(--akcent); }
+.ruka { height: 100%; max-height: 470px; }
+.ladon, .falanga { fill: var(--kozha); stroke: var(--kozha-kraj); stroke-width: 3; }
+.bolshoj { fill: #f0c39d; stroke: var(--kozha-kraj); stroke-width: 3; }
+.nomer-falangi { font: 700 30px var(--shrift); fill: var(--chernila); text-anchor: middle; }
