@@ -35,6 +35,7 @@ function chtoIsporcheno(s) {
   if (s.podzagolovok) { chto.push('сосулька: размер ' + TEKST.SOSULKA + ' → ' + TEKST.RAZMER_PODZAGOLOVKA + '; полужирная (Ctrl + B)'); }
   if (s.pripiska) { chto.push('подарок «' + s.podarok + '» — цветной, подарки — не меньше ' + TEKST.CVETOV_PODARKOV + ' цветов'); }
   if (s.podarok) { chto.push('«' + s.podarok + '» — подчеркнуть (Ctrl + U)'); }
+  if (s.blok) { chto.push('блок ' + s.blok); }
   return chto.join('; ');
 }
 

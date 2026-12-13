@@ -13,7 +13,7 @@ var POSLEDNEE = { klyuch: '', gorit: {} };
 
 // novoeSostoyanie: урок с самого начала
 function novoeSostoyanie() {
-  var s = { ekran: 'start', pisma: {}, ramki: {}, sohr: {}, nachalo: 0, gotovo: {}, zv: {}, stupenki: '', imya: '' };
+  var s = { ekran: 'start', pisma: {}, ramki: {}, sohr: {}, nachalo: 0, bloki2: 0, gotovo: {}, zv: {}, stupenki: '', imya: '' };
   return s;
 }
 
@@ -27,8 +27,29 @@ function sohranit() {
 
 // PISMO: данные письма, которое сейчас в редакторе
 function PISMO() {
-  var p = ZAGRUZHENO === 2 ? TEKST.PISMO2 : TEKST.PISMO;
+  var p = ZAGRUZHENO === 2 ? pismo2() : TEKST.PISMO;
   return p;
+}
+
+// pismo2: письмо Снегурочке из стольких блоков, сколько выдано (S.bloki2); номера диктанта — по новым строкам
+function pismo2() {
+  var P = TEKST.PISMO2, nov = { stroki: [], diktant: {}, fajl: P.fajl };
+  P.stroki.forEach(function (s, i) { dobavitStroku(nov, s, P.diktant[i]); });
+  return nov;
+}
+
+// dobavitStroku: строка s — в письмо nov, если её блок выдан
+function dobavitStroku(nov, s, dop) {
+  var da = (s.blok || 1) <= (S.bloki2 || TEKST.VREMYA.blokovMax);
+  if (da && dop) { nov.diktant[nov.stroki.length] = dop; }
+  if (da) { nov.stroki.push(s); }
+  return da;
+}
+
+// blokov: сколько полных блоков по 5 минут осталось (не больше трёх)
+function blokov() {
+  var V = TEKST.VREMYA, n = Math.min(V.blokovMax, Math.floor(ostalosMinut() / V.blok));
+  return Math.max(0, n);
 }
 
 // zagruzitPismo: письмо k — в редактор (прошлое запомнить); из памяти или из данных урока
@@ -48,10 +69,16 @@ function ostalosMinut() {
   return TEKST.VREMYA.prilozhenie - proshlo;
 }
 
-// pismo2Mozhno: письмо Снегурочке — если до конца осталось не меньше 15 минут
+// pismo2Mozhno: письмо Снегурочке — если осталось хотя бы на один блок (или оно уже выдано)
 function pismo2Mozhno() {
-  var da = ostalosMinut() >= TEKST.VREMYA.pismo2;
+  var da = !!S.bloki2 || blokov() >= 1;
   return da;
+}
+
+// vydatPismo2: при первом открытии письма Снегурочке — запомнить, сколько блоков выдано
+function vydatPismo2() {
+  if (!S.bloki2) { S.bloki2 = Math.max(1, blokov()); }
+  return S.bloki2;
 }
 
 // nachatTajmer: таймер — с первого «Открыть письмо» (перезагрузка его не сбрасывает)
@@ -890,6 +917,7 @@ function snegopad() {
 function pokazatEkran(id) {
   S.ekran = id;
   var rabochij = RABOCHIE.indexOf(id) >= 0;
+  if (id === 'e4') { vydatPismo2(); }
   if (rabochij) { zagruzitPismo(id === 'e4' ? 2 : 1); }
   Slova.pokazatOdin(['start', 'rabota', 'final'], rabochij ? 'rabota' : id);
   if (rabochij) { Slova.el('zadanie').textContent = TEKST.ZADANIE[id]; Slova.el('ramki').hidden = id !== 'e3' && id !== 'e4'; vybratRamkuTiho(); }
