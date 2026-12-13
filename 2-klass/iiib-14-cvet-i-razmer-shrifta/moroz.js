@@ -165,11 +165,46 @@ function nedopechatana(n) {
   return da;
 }
 
-// zamechanieTeksta: первая строка с ошибкой → {klyuch, n} или null
+// zamechanieTeksta: слова не в той строке, иначе первая строка с ошибкой → {klyuch, n, m} или null
 function zamechanieTeksta() {
-  var z = null;
+  var z = neTaStroka();
   PISMO().stroki.forEach(function (s, n) { if (!z && !strokaVerna(n)) { z = zamechanie(n); } });
   return z;
+}
+
+// chuzhieSlova: в строке n напечатано то, что надо было в строку m (диктант строки m), → m или −1
+function chuzhieSlova(n) {
+  var t = norm(Redaktor.tekstLinii(R, n)), m = -1, d = PISMO().diktant;
+  Object.keys(d).forEach(function (k) {
+    var slova = norm(d[k]);
+    if (Number(k) !== n && slova && t.indexOf(slova) >= 0 && norm(PISMO().stroki[n].verno).indexOf(slova) < 0) { m = Number(k); }
+  });
+  return m;
+}
+
+// neTaStroka: первые слова, напечатанные не в той строке → {klyuch, n — где стоят, m — где их место} или null
+function neTaStroka() {
+  var z = null;
+  PISMO().stroki.forEach(function (s, n) { if (!z && chuzhieSlova(n) >= 0) { z = zamechanieMesta(n, chuzhieSlova(n)); } });
+  return z;
+}
+
+// zamechanieMesta: слова строки m стоят в строке n
+function zamechanieMesta(n, m) {
+  var z = { klyuch: 'neTaStroka', n: n, m: m };
+  return z;
+}
+
+// nachaloStroki: первые два слова верной строки n — чтобы ребёнок узнал строку
+function nachaloStroki(n) {
+  var s = PISMO().stroki[n], t = s ? s.verno.split(' ').slice(0, 2).join(' ') : '';
+  return t;
+}
+
+// proverkaTeksta: замечание по тексту → проверка экрана
+function proverkaTeksta(z) {
+  var p = z ? Object.assign({ ok: false }, z) : { klyuch: 'tekst', ok: true };
+  return p;
 }
 
 // zamechanie: что не так в строке n — не допечатана или ошибка
@@ -312,7 +347,7 @@ function proverkiE2() {
     { klyuch: 'belyj', ok: skolko(R, belyj) === 0 },
     { klyuch: 'cvetZag', ok: vseZnaki(0, cvetnoj), n: 0 },
     mesto('cvetSlovo', voLdu),
-    { klyuch: tekst ? tekst.klyuch : 'tekst', ok: !tekst, n: tekst ? tekst.n : 0 },
+    proverkaTeksta(tekst),
     mestoPodarka('podarkiCvet', cvetnoj, true),
     { klyuch: 'podarkiRaznye', ok: podarki(true).length === 0 || cvetovPodarkov() >= TEKST.CVETOV_PODARKOV }
   ];
@@ -367,7 +402,8 @@ function rech(p) {
   var G = TEKST.GOVORUN, t = G[p.klyuch] || '';
   if (p.klyuch === 'sugrob') { t = vydelenSneg() ? G.razmerSneg : G.vydeli; }
   if (p.klyuch === 'zagolovok') { t = vydelenoObrashchenie() ? G.razmerZag : G.vydeliStroku; }
-  t = podstavit(t, { n: (p.n || 0) + 1, slovo: p.slovo || '', slova: PISMO().diktant[p.n] || '' });
+  var gde = p.klyuch === 'neTaStroka' ? p.m : p.n;
+  t = podstavit(t, { n: (p.n || 0) + 1, m: (p.m || 0) + 1, slovo: p.slovo || '', slova: PISMO().diktant[gde] || '', nachalo: nachaloStroki(gde) });
   return t;
 }
 

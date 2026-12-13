@@ -64,6 +64,10 @@ h1, h2, h3 { color: var(--sinij-zima); margin: 0 0 10px; }
 @keyframes migaet { 50% { outline-color: transparent; } }
 .stroka.gorit::before { background: var(--ogonek); box-shadow: 0 0 10px 3px var(--ogonek-ten); }
 .list.mini { padding: 10px 20px; margin: 6px 0; }
+/* Номера строк — чтобы найти строку, которую называет Говорун */
+#pismo { counter-reset: nomer; }
+#pismo .stroka { counter-increment: nomer; }
+#pismo .stroka::after { content: counter(nomer); position: absolute; left: -30px; top: .2em; width: 24px; text-align: right; font: 700 15px/1 var(--shrift); color: var(--sinij-zima); }
 
 /* Сугроб: мелкие буквы под снегом; лёд: белёсые с инеем */
 .z.sneg { background: var(--sneg-fon); border-bottom: 4px dotted var(--led-ten); border-radius: 4px; }
@@ -103,6 +107,6 @@ h1, h2, h3 { color: var(--sinij-zima); margin: 0 0 10px; }
   body > *:not(.pechat) { display: none; }
   .pechat { display: block; }
   .pechat .list { box-shadow: none; max-width: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .stroka::before { display: none; }
+  .stroka::before, #pismo .stroka::after { display: none; }
   .stroka { padding-left: 0; }
 }
