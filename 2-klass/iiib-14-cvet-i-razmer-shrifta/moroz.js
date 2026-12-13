@@ -171,10 +171,44 @@ function podcherknuto(znaki) {
   return da;
 }
 
+// slovoVokrug: слово строки t, в котором стоит знак i
+function slovoVokrug(t, i) {
+  var a = i, b = i;
+  while (a > 0 && /[а-яёa-z]/i.test(t[a - 1])) { a--; }
+  while (b < t.length && /[а-яёa-z]/i.test(t[b])) { b++; }
+  return t.slice(a, b);
+}
+
+// perviyZnak: первый видимый знак под uslovie(d) в строках после обращения → {n, slovo} или null
+function perviyZnak(uslovie) {
+  var najdeno = null;
+  for (var n = 1; n < Redaktor.linii(R).length && !najdeno; n++) { najdeno = znakVStroke(n, uslovie); }
+  return najdeno;
+}
+
+// gde: строка и слово — для подсказки Говоруна
+function gde(n, slovo) {
+  var m = { n: n, slovo: slovo };
+  return m;
+}
+
+// znakVStroke: первый видимый знак строки n под uslovie(d) → {n, slovo} или null
+function znakVStroke(n, uslovie) {
+  var znaki = Redaktor.znakiLinii(R, n), t = Redaktor.tekstLinii(R, n), najdeno = null;
+  znaki.forEach(function (z, i) { if (!najdeno && neProbel(z) && uslovie(z.d)) { najdeno = gde(n, slovoVokrug(t, i)); } });
+  return najdeno;
+}
+
+// mesto: проверка «нет таких знаков после обращения»; есть — где (строка и слово) для Говоруна
+function mesto(klyuch, uslovie) {
+  var z = perviyZnak(uslovie), p = { klyuch: klyuch, ok: !z, n: z ? z.n : 0, slovo: z ? z.slovo : '' };
+  return p;
+}
+
 // proverkiE1: экран 1 — сугробов нет, обращение крупное
 function proverkiE1() {
   var spisok = [
-    { klyuch: 'sugrob', ok: skolko(R, vSugrobe) === 0 },
+    mesto('sugrob', vSugrobe),
     { klyuch: 'zagolovok', ok: vseZnaki(0, krupnyj) }
   ];
   return spisok;
@@ -186,7 +220,7 @@ function proverkiE2() {
   var spisok = [
     { klyuch: 'belyj', ok: skolko(R, belyj) === 0 },
     { klyuch: 'cvetZag', ok: vseZnaki(0, cvetnoj) },
-    { klyuch: 'cvetSlovo', ok: skolko(R, voLdu) === 0 },
+    mesto('cvetSlovo', voLdu),
     { klyuch: tekst ? tekst.klyuch : 'tekst', ok: !tekst, n: tekst ? tekst.n : 0 }
   ];
   return spisok;
@@ -221,11 +255,25 @@ function pervoeNevypolnennoe(id) {
 
 /* ===== Говорун ===== */
 
+// vydelenSneg: в выделении есть буквы под снегом
+function vydelenSneg() {
+  var da = false;
+  Redaktor.vydelennoe(R).forEach(function (z) { if (neProbel(z) && vSugrobe(z.d)) { da = true; } });
+  return da;
+}
+
+// vydelenoObrashchenie: выделение начинается в строке обращения
+function vydelenoObrashchenie() {
+  var da = !Redaktor.pustoe(R.v) && R.v.a.l === 0;
+  return da;
+}
+
 // rech: что сказать по невыполненной проверке (подсказка зависит от выделения)
 function rech(p) {
-  var G = TEKST.GOVORUN, vydeleno = !Redaktor.pustoe(R.v), t = G[p.klyuch] || '';
-  if (p.klyuch === 'sugrob') { t = vydeleno ? G.razmerSneg : G.vydeli; }
-  if (p.klyuch === 'zagolovok') { t = vydeleno ? G.razmerZag : G.vydeliStroku; }
+  var G = TEKST.GOVORUN, t = G[p.klyuch] || '';
+  if (p.klyuch === 'sugrob') { t = vydelenSneg() ? G.razmerSneg : G.vydeli; }
+  if (p.klyuch === 'sugrob' || p.klyuch === 'cvetSlovo') { t = podstavit(t, { n: p.n + 1, slovo: p.slovo }); }
+  if (p.klyuch === 'zagolovok') { t = vydelenoObrashchenie() ? G.razmerZag : G.vydeliStroku; }
   if (p.klyuch === 'oshibka' || p.klyuch === 'dopechataj') { t = podstavit(t, { n: p.n + 1, slova: TEKST.DIKTANT[p.n] || '' }); }
   return t;
 }
@@ -313,7 +361,7 @@ function dalshe(id) {
 
 // pokazatMesto: строка, о которой говорит Говорун, мигает рамкой в самом письме (читать и править — в одном месте)
 function pokazatMesto(p) {
-  var n = p && (p.klyuch === 'oshibka' || p.klyuch === 'dopechataj') ? p.n : -1;
+  var n = p && ['oshibka', 'dopechataj', 'sugrob', 'cvetSlovo'].indexOf(p.klyuch) >= 0 ? p.n : -1;
   Redaktor.linii(R).forEach(function (l, i) { l.classList.toggle('migaet', i === n); });
   return n;
 }
@@ -333,7 +381,7 @@ function proverit() {
   otmetitSpany(R); zazhechOgni(); razmerVPole();
   if (RABOCHIE.indexOf(id) >= 0) {
     p = pervoeNevypolnennoe(id);
-    if (p) { skazatOdin(p.klyuch + (p.n || '') + (Redaktor.pustoe(R.v) ? '' : '+'), rech(p)); } else { ekranSdelan(id); }
+    if (p) { skazatOdin(p.klyuch + rech(p), rech(p)); } else { ekranSdelan(id); }
     pokazatMesto(p);
     dalshe(id);
   }

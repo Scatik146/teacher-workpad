@@ -215,6 +215,12 @@ function kusok(l, s, e) {
   return k;
 }
 
+// vydelennoe: выделенные знаки редактора (ничего не выделено — пустой список)
+function vydelennoe(r) {
+  var z = pustoe(r.v) ? [] : vydelennyeZnaki(r, r.v);
+  return z;
+}
+
 // vydelennyeZnaki: все выделенные знаки
 function vydelennyeZnaki(r, v) {
   var spisok = [];
@@ -440,7 +446,7 @@ function vernutVydelenie(r) {
 
 return {
   podklyuchit: podklyuchit, narisovat: narisovat, linii: linii, tekstLinii: tekstLinii, znakiLinii: znakiLinii,
-  izmenitVid: izmenitVid, pereklyuchit: pereklyuchit, razmerVydelennogo: razmerVydelennogo, vernutVydelenie: vernutVydelenie,
+  izmenitVid: izmenitVid, vydelennoe: vydelennoe, pereklyuchit: pereklyuchit, razmerVydelennogo: razmerVydelennogo, vernutVydelenie: vernutVydelenie,
   vypolnit: vypolnit, pustoe: pustoe, zapomnit: zapomnit, postroitLiniyu: postroitLiniyu, MASSHTAB: MASSHTAB
 };
 })();

@@ -9,6 +9,7 @@
   --panel-writer: #f2f2f2;
   --led-ten: #7fb2dd;
   --sneg: #ffffff;
+  --sneg-fon: #dcecf8;
   --ogonek: #ffcc33;
   --ogonek-ten: #ff9900;
   --elka: #2e7d32;
@@ -65,7 +66,7 @@ h1, h2, h3 { color: var(--sinij-zima); margin: 0 0 10px; }
 .list.mini { padding: 10px 20px; margin: 6px 0; }
 
 /* Сугроб: мелкие буквы под снегом; лёд: белёсые с инеем */
-.z.sneg { background: linear-gradient(to top, var(--sneg) 45%, rgba(255, 255, 255, 0) 100%); box-shadow: 0 6px 0 2px var(--sneg); filter: blur(.3px); }
+.z.sneg { background: var(--sneg-fon); border-bottom: 4px dotted var(--led-ten); border-radius: 4px; }
 .z.led { text-shadow: 0 0 4px var(--led-ten), 0 0 1px #ffffff; }
 .z.vyros { animation: vyros .8s ease-out; }
 .z.ottayal { animation: ottayal 1s ease-out; }
