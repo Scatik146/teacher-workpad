@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Мороз испортил письмо — цвет и размер шрифта</title>
+<link rel="stylesheet" href="../../lib/slova/govorun.css">
+<link rel="stylesheet" href="moroz.css?v=2026-12-13-1">
+</head>
+<body>
+
+<section class="ekran zastavka" id="start" hidden>
+  <div class="konvert" aria-hidden="true"><span class="konvert-sneg"></span></div>
+  <h1 id="z-zagolovok"></h1>
+  <p id="z-tekst"></p>
+  <button type="button" class="glav" id="k-otkryt"></button>
+  <button type="button" class="tihaya" id="k-zanovo"></button>
+</section>
+
+<section class="ekran rabota" id="rabota" hidden>
+  <p class="zadanie" id="zadanie"></p>
+  <div class="okno-writer">
+    <div class="panel-writer" role="toolbar" aria-label="Форматирование">
+      <span class="shrift-imya" title="Шрифт">Liberation Serif</span>
+      <span class="razmer-blok">
+        <input type="text" class="razmer-pole" id="razmer" list="razmery" inputmode="numeric" autocomplete="off" title="Размер">
+        <datalist id="razmery"></datalist>
+      </span>
+      <button type="button" class="kn-format zhirnyj" id="k-zh" title="Полужирный (Ctrl + B)">Ж</button>
+      <button type="button" class="kn-format kursiv" id="k-k" title="Курсив (Ctrl + I)">К</button>
+      <button type="button" class="kn-format podcherk" id="k-ch" title="Подчёркнутый (Ctrl + U)">Ч</button>
+      <span class="cvet-blok">
+        <button type="button" class="kn-format cvet-a" id="k-cvet" title="Цвет шрифта"><span class="cvet-bukva">А</span><span class="cvet-poloska" id="cvet-poloska"></span></button>
+        <button type="button" class="kn-format cvet-strelka" id="k-cvet-strelka" title="Выбрать цвет">▾</button>
+        <span class="palitra" id="palitra" hidden></span>
+      </span>
+    </div>
+    <div class="list-fon">
+      <div class="list" id="list">
+        <div class="pismo" id="pismo" contenteditable="true" spellcheck="false" aria-label="Письмо Деду Морозу"></div>
+      </div>
+    </div>
+  </div>
+  <div class="ramki" id="ramki" hidden>
+    <span class="ramki-podpis">Рамка:</span>
+    <span id="ramki-spisok"></span>
+    <button type="button" class="glav malaya" id="k-html">Сохранить HTML</button>
+    <button type="button" class="glav malaya" id="k-pdf">PDF / печать</button>
+  </div>
+  <div id="mesto-dalshe"></div>
+</section>
+
+<section class="ekran final" id="final" hidden>
+  <h2 id="f-tekst"></h2>
+  <div class="zvezda-zadanie" id="zv-stupenki">
+    <h3 id="zv1-zagolovok"></h3><p id="zv1-zadanie"></p>
+    <div class="list mini"><div class="pismo" id="pismo-stupenki" contenteditable="true" spellcheck="false"></div></div>
+    <p class="zv-itog" id="zv1-itog"></p>
+  </div>
+  <div class="zvezda-zadanie" id="zv-imya">
+    <h3 id="zv2-zagolovok"></h3><p id="zv2-zadanie"></p>
+    <div class="list mini"><div class="pismo" id="pismo-imya" contenteditable="true" spellcheck="false"></div></div>
+    <p class="zv-itog" id="zv2-itog"></p>
+  </div>
+  <button type="button" class="tihaya" id="k-zanovo-final"></button>
+</section>
+
+<footer class="govorun">
+  <svg class="govorun-ptica" viewBox="0 0 100 100" aria-hidden="true">
+    <circle class="ptica-krug" cx="50" cy="50" r="47"/>
+    <ellipse class="ptica-telo" cx="46" cy="62" rx="22" ry="24"/>
+    <circle class="ptica-telo" cx="52" cy="34" r="17"/>
+    <ellipse class="ptica-krylo" cx="38" cy="64" rx="11" ry="16"/>
+    <path class="ptica-klyuv" d="M66 30 L82 37 L66 44 Z"/>
+    <circle class="ptica-glaz" cx="57" cy="30" r="6"/><circle class="ptica-zrachok" cx="59" cy="30" r="3"/>
+  </svg>
+  <p class="govorun-tekst" id="govorun-tekst" aria-live="polite"></p>
+  <button type="button" class="govorun-povtor" id="govorun-povtor" title="Повторить">🔊</button>
+</footer>
+
+<div class="pechat" id="pechat" aria-hidden="true"></div>
+
+<script src="../../lib/menu-ekranov/menu-ekranov.js"></script>
+<script src="../../lib/slova/slova.js"></script>
+<script src="../../lib/slova/govorun.js"></script>
+<script src="tekst.js?v=2026-12-13-1"></script>
+<script src="redaktor.js?v=2026-12-13-1"></script>
+<script src="moroz.js?v=2026-12-13-1"></script>
+</body>
+</html>
