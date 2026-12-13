@@ -147,6 +147,15 @@ function imyaVPodpisi() {
   return da;
 }
 
+// imyaZhirnoe: все буквы имени после «Твой друг» — полужирные (саму «Твой друг» можно не трогать)
+function imyaZhirnoe() {
+  var n = podpisN(), t = Redaktor.tekstLinii(R, n).toLowerCase(), konec = t.indexOf('друг') + 4, bukvy = 0, da = konec >= 4;
+  Redaktor.znakiLinii(R, n).forEach(function (z, i) {
+    if (i >= konec && bukva(z)) { bukvy++; da = da && z.d.b; }
+  });
+  return da && bukvy >= 2;
+}
+
 // podpisN: номер строки подписи
 function podpisN() {
   var n = -1;
@@ -230,7 +239,7 @@ function proverkiE2() {
 function proverkiE3() {
   var spisok = [
     { klyuch: 'imya', ok: imyaVPodpisi() },
-    { klyuch: 'zhirno', ok: vseZnaki(podpisN(), zhirnyj) },
+    { klyuch: 'zhirno', ok: imyaZhirnoe() },
     { klyuch: 'podcherkni', ok: podarokPodcherknut() },
     { klyuch: 'ramka', ok: !!S.ramka },
     { klyuch: 'sohrani', ok: S.sohraneno }
@@ -298,7 +307,7 @@ function skazatOdin(klyuch, tekst) {
 function strokaGotova(n) {
   var s = TEKST.PISMO.stroki[n], da = strokaVerna(n) && vseZnaki(n, teplyj);
   if (s.zagolovok) { da = da && vseZnaki(n, krupnyj) && vseZnaki(n, cvetnoj); }
-  if (s.podpis) { da = imyaVPodpisi() && vseZnaki(n, zhirnyj); }
+  if (s.podpis) { da = imyaVPodpisi() && imyaZhirnoe(); }
   return da;
 }
 
@@ -361,7 +370,8 @@ function dalshe(id) {
 
 // pokazatMesto: строка, о которой говорит Говорун, мигает рамкой в самом письме (читать и править — в одном месте)
 function pokazatMesto(p) {
-  var n = p && ['oshibka', 'dopechataj', 'sugrob', 'cvetSlovo'].indexOf(p.klyuch) >= 0 ? p.n : -1;
+  var n = p && ['oshibka', 'dopechataj', 'sugrob', 'cvetSlovo', 'zagolovok', 'cvetZag', 'imya', 'zhirno'].indexOf(p.klyuch) >= 0 ? (p.n || 0) : -1;
+  if (p && (p.klyuch === 'imya' || p.klyuch === 'zhirno')) { n = podpisN(); }
   Redaktor.linii(R).forEach(function (l, i) { l.classList.toggle('migaet', i === n); });
   return n;
 }

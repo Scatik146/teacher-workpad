@@ -31,7 +31,7 @@ function chtoIsporcheno(s) {
   if (s.nabor) { chto.push('допечатать ' + s.nabor + ' сл.'); }
   if (!s.nabor && !s.podpis && bylo.trim() !== s.verno) { chto.push('ошибка: «' + bylo.trim() + '»'); }
   if (s.zagolovok) { chto.push('размер ' + TEKST.RAZMER_ZAGOLOVKA + ', цветное'); }
-  if (s.podpis) { chto.push('+ имя; полужирная (Ctrl + B)'); }
+  if (s.podpis) { chto.push('+ имя; имя полужирное (Ctrl + B)'); }
   return chto.join('; ');
 }
 
