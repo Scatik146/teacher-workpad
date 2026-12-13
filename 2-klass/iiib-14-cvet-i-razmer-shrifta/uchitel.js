@@ -46,6 +46,8 @@ function pokazatStranicu() {
   Slova.el('u-itogo').textContent = 'Итого: ' + itogo + ' мин.';
   Slova.el('u-zapas').textContent = U.zapas;
   TEKST.PISMO.stroki.forEach(function (s, n) { Slova.el('u-pismo').append(stroka([n + 1, s.verno, chtoIsporcheno(s)])); });
+  TEKST.PISMO2.stroki.forEach(function (s, n) { Slova.el('u-pismo2').append(stroka([n + 1, s.verno, chtoIsporcheno(s)])); });
+  Slova.el('u-pismo2-kogda').textContent = U.pismo2;
   spisok('u-sovety', U.sovety); spisok('u-priemka', U.priemka);
   return itogo;
 }

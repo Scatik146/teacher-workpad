@@ -5,21 +5,59 @@
 
 var S, R, R_ST, R_IM, AKT;  // состояние урока; редактор письма; редакторы ★; редактор, с которым работает панель
 var ID_EKRANOV = Slova.idEkranov(TEKST.EKRANY);
-var RABOCHIE = ['e1', 'e2', 'e3'];
+var RABOCHIE = ['e1', 'e2', 'e3', 'e4'];
+var ZAGRUZHENO = 1;         // какое письмо сейчас в редакторе: 1 — Деду Морозу, 2 — Снегурочке
 var POSLEDNEE = { klyuch: '', gorit: {} };
 
 /* ===== Состояние ===== */
 
 // novoeSostoyanie: урок с самого начала
 function novoeSostoyanie() {
-  var s = { ekran: 'start', pismo: '', ramka: '', sohraneno: false, gotovo: {}, zv: {}, stupenki: '', imya: '' };
+  var s = { ekran: 'start', pisma: {}, ramki: {}, sohr: {}, nachalo: 0, gotovo: {}, zv: {}, stupenki: '', imya: '' };
   return s;
 }
 
 // sohranit: письмо и ★ — в состояние и в память браузера
 function sohranit() {
-  S.pismo = R.koren.innerHTML; S.stupenki = R_ST.koren.innerHTML; S.imya = R_IM.koren.innerHTML;
+  S.pisma[ZAGRUZHENO] = R.koren.innerHTML; S.stupenki = R_ST.koren.innerHTML; S.imya = R_IM.koren.innerHTML;
   return Slova.sohranit(TEKST.KLYUCH, S);
+}
+
+/* ===== Какое письмо и сколько времени ===== */
+
+// PISMO: данные письма, которое сейчас в редакторе
+function PISMO() {
+  var p = ZAGRUZHENO === 2 ? TEKST.PISMO2 : TEKST.PISMO;
+  return p;
+}
+
+// zagruzitPismo: письмо k — в редактор (прошлое запомнить); из памяти или из данных урока
+function zagruzitPismo(k) {
+  if (k !== ZAGRUZHENO) {
+    S.pisma[ZAGRUZHENO] = R.koren.innerHTML;
+    ZAGRUZHENO = k; POSLEDNEE.gorit = {}; window.getSelection().removeAllRanges();
+    Redaktor.narisovat(R, PISMO().stroki);
+    if (S.pisma[k]) { R.koren.innerHTML = S.pisma[k]; }
+  }
+  return k;
+}
+
+// ostalosMinut: сколько минут работы в приложении осталось по невидимому таймеру
+function ostalosMinut() {
+  var proshlo = S.nachalo ? (Date.now() - S.nachalo) / 60000 : 0;
+  return TEKST.VREMYA.prilozhenie - proshlo;
+}
+
+// pismo2Mozhno: письмо Снегурочке — если до конца осталось не меньше 15 минут
+function pismo2Mozhno() {
+  var da = ostalosMinut() >= TEKST.VREMYA.pismo2;
+  return da;
+}
+
+// nachatTajmer: таймер — с первого «Открыть письмо» (перезагрузка его не сбрасывает)
+function nachatTajmer() {
+  if (!S.nachalo) { S.nachalo = Date.now(); }
+  return S.nachalo;
 }
 
 /* ===== Что видно в письме ===== */
@@ -109,28 +147,28 @@ function teplyj(d) {
 
 // strokaVerna: текст строки n совпадает с верным (подпись — проверяется отдельно)
 function strokaVerna(n) {
-  var s = TEKST.PISMO.stroki[n], da = s.podpis || norm(Redaktor.tekstLinii(R, n)) === norm(s.verno);
+  var s = PISMO().stroki[n], da = s.podpis || norm(Redaktor.tekstLinii(R, n)) === norm(s.verno);
   return da;
 }
 
 // slovPoMestu: сколько слов строки n совпадает с верными по порядку
 function slovPoMestu(n) {
-  var est = norm(Redaktor.tekstLinii(R, n)).split(' '), nado = norm(TEKST.PISMO.stroki[n].verno).split(' '), k = 0;
+  var est = norm(Redaktor.tekstLinii(R, n)).split(' '), nado = norm(PISMO().stroki[n].verno).split(' '), k = 0;
   while (k < est.length && est[k] === nado[k]) { k++; }
   return k;
 }
 
 // nedopechatana: в строке n не хватает слов — набрано верно, но меньше нужного
 function nedopechatana(n) {
-  var nado = norm(TEKST.PISMO.stroki[n].verno).split(' ').length;
-  var da = !!TEKST.PISMO.stroki[n].nabor && slovPoMestu(n) === norm(Redaktor.tekstLinii(R, n)).split(' ').length && slovPoMestu(n) < nado;
+  var nado = norm(PISMO().stroki[n].verno).split(' ').length, pusto = norm(Redaktor.tekstLinii(R, n)) === '';
+  var da = !!PISMO().stroki[n].nabor && (pusto || (slovPoMestu(n) === norm(Redaktor.tekstLinii(R, n)).split(' ').length && slovPoMestu(n) < nado));
   return da;
 }
 
 // zamechanieTeksta: первая строка с ошибкой → {klyuch, n} или null
 function zamechanieTeksta() {
   var z = null;
-  TEKST.PISMO.stroki.forEach(function (s, n) { if (!z && !strokaVerna(n)) { z = zamechanie(n); } });
+  PISMO().stroki.forEach(function (s, n) { if (!z && !strokaVerna(n)) { z = zamechanie(n); } });
   return z;
 }
 
@@ -142,7 +180,7 @@ function zamechanie(n) {
 
 // imyaVPodpisi: после «Твой друг» дописано имя (не меньше 2 букв)
 function imyaVPodpisi() {
-  var n = podpisN(), t = norm(Redaktor.tekstLinii(R, n)), nachalo = norm(TEKST.PISMO.stroki[n].verno);
+  var n = podpisN(), t = norm(Redaktor.tekstLinii(R, n)), nachalo = norm(PISMO().stroki[n].verno);
   var da = t.indexOf(nachalo) === 0 && t.slice(nachalo.length).replace(/[^а-яa-z]/g, '').length >= 2;
   return da;
 }
@@ -159,14 +197,14 @@ function imyaZhirnoe() {
 // podpisN: номер строки подписи
 function podpisN() {
   var n = -1;
-  TEKST.PISMO.stroki.forEach(function (s, i) { if (s.podpis) { n = i; } });
+  PISMO().stroki.forEach(function (s, i) { if (s.podpis) { n = i; } });
   return n;
 }
 
 // nomerStroki: номер первой строки письма с признаком priznak (нет — −1)
 function nomerStroki(priznak) {
   var n = -1;
-  TEKST.PISMO.stroki.forEach(function (s, i) { if (n < 0 && s[priznak]) { n = i; } });
+  PISMO().stroki.forEach(function (s, i) { if (n < 0 && s[priznak]) { n = i; } });
   return n;
 }
 
@@ -199,7 +237,7 @@ function razmerPodzag(d) {
 // podarki: строки с подарками [{n, slovo}]; tolkoPripiska — только из приписки
 function podarki(tolkoPripiska) {
   var spisok = [];
-  TEKST.PISMO.stroki.forEach(function (s, n) { if (s.podarok && (s.pripiska || !tolkoPripiska)) { spisok.push(gde(n, s.podarok)); } });
+  PISMO().stroki.forEach(function (s, n) { if (s.podarok && (s.pripiska || !tolkoPripiska)) { spisok.push(gde(n, s.podarok)); } });
   return spisok;
 }
 
@@ -262,7 +300,7 @@ function proverkiE1() {
   var spisok = [
     mesto('sugrob', vSugrobe),
     { klyuch: 'zagolovok', ok: vseZnaki(0, krupnyj), n: 0 },
-    { klyuch: 'sosulka', ok: vseZnaki(nomerStroki('podzagolovok'), razmerPodzag), n: nomerStroki('podzagolovok') }
+    { klyuch: 'sosulka', ok: nomerStroki('podzagolovok') < 0 || vseZnaki(nomerStroki('podzagolovok'), razmerPodzag), n: nomerStroki('podzagolovok') }
   ];
   return spisok;
 }
@@ -276,7 +314,7 @@ function proverkiE2() {
     mesto('cvetSlovo', voLdu),
     { klyuch: tekst ? tekst.klyuch : 'tekst', ok: !tekst, n: tekst ? tekst.n : 0 },
     mestoPodarka('podarkiCvet', cvetnoj, true),
-    { klyuch: 'podarkiRaznye', ok: cvetovPodarkov() >= TEKST.CVETOV_PODARKOV }
+    { klyuch: 'podarkiRaznye', ok: podarki(true).length === 0 || cvetovPodarkov() >= TEKST.CVETOV_PODARKOV }
   ];
   return spisok;
 }
@@ -286,10 +324,10 @@ function proverkiE3() {
   var spisok = [
     { klyuch: 'imya', ok: imyaVPodpisi(), n: podpisN() },
     { klyuch: 'zhirno', ok: imyaZhirnoe(), n: podpisN() },
-    { klyuch: 'zhirnoPodzag', ok: vseZnaki(nomerStroki('podzagolovok'), zhirnyj), n: nomerStroki('podzagolovok') },
+    { klyuch: 'zhirnoPodzag', ok: nomerStroki('podzagolovok') < 0 || vseZnaki(nomerStroki('podzagolovok'), zhirnyj), n: nomerStroki('podzagolovok') },
     mestoPodarka('podcherkni', podcherknut, false),
-    { klyuch: 'ramka', ok: !!S.ramka },
-    { klyuch: 'sohrani', ok: S.sohraneno }
+    { klyuch: 'ramka', ok: !!S.ramki[ZAGRUZHENO] },
+    { klyuch: 'sohrani', ok: S.sohr[ZAGRUZHENO] }
   ];
   return spisok;
 }
@@ -297,8 +335,8 @@ function proverkiE3() {
 // proverkiEkrana: проверки экрана вместе с проверками прошлых экранов (письмо не должно испортиться)
 function proverkiEkrana(id) {
   var spisok = proverkiE1();
-  if (id === 'e2' || id === 'e3') { spisok = spisok.concat(proverkiE2()); }
-  if (id === 'e3') { spisok = spisok.concat(proverkiE3()); }
+  if (id !== 'e1') { spisok = spisok.concat(proverkiE2()); }
+  if (id === 'e3' || id === 'e4') { spisok = spisok.concat(proverkiE3()); }
   return spisok;
 }
 
@@ -329,7 +367,7 @@ function rech(p) {
   var G = TEKST.GOVORUN, t = G[p.klyuch] || '';
   if (p.klyuch === 'sugrob') { t = vydelenSneg() ? G.razmerSneg : G.vydeli; }
   if (p.klyuch === 'zagolovok') { t = vydelenoObrashchenie() ? G.razmerZag : G.vydeliStroku; }
-  t = podstavit(t, { n: (p.n || 0) + 1, slovo: p.slovo || '', slova: TEKST.DIKTANT[p.n] || '' });
+  t = podstavit(t, { n: (p.n || 0) + 1, slovo: p.slovo || '', slova: PISMO().diktant[p.n] || '' });
   return t;
 }
 
@@ -351,7 +389,7 @@ function skazatOdin(klyuch, tekst) {
 
 // strokaGotova: строка n в порядке — текст верный, без сугроба и льда (обращение — крупное и цветное)
 function strokaGotova(n) {
-  var s = TEKST.PISMO.stroki[n], da = strokaVerna(n) && vseZnaki(n, teplyj);
+  var s = PISMO().stroki[n], da = strokaVerna(n) && vseZnaki(n, teplyj);
   if (s.zagolovok) { da = da && vseZnaki(n, krupnyj) && vseZnaki(n, cvetnoj); }
   if (s.podzagolovok) { da = da && vseZnaki(n, razmerPodzag); }
   if (s.pripiska) { da = da && vseD(znakiSlova(n, s.podarok), cvetnoj); }
@@ -408,9 +446,16 @@ function vspyshka(s, klass) {
 
 /* ===== Проверка после каждой правки ===== */
 
+// posle: экран после id; после письма 1 — письмо Снегурочке, если хватает времени, иначе финал
+function posle(id) {
+  var e = ID_EKRANOV[ID_EKRANOV.indexOf(id) + 1];
+  if (id === 'e3' && !pismo2Mozhno()) { e = 'final'; }
+  return e;
+}
+
 // dalshe: кнопка «Дальше» под письмом, когда экран сделан
 function dalshe(id) {
-  var mesto = Slova.el('mesto-dalshe'), sleduyushchij = ID_EKRANOV[ID_EKRANOV.indexOf(id) + 1];
+  var mesto = Slova.el('mesto-dalshe'), sleduyushchij = posle(id);
   mesto.textContent = '';
   mesto.appendChild(Slova.knopkaDalshe('Дальше', !!S.gotovo[id], function () { pokazatEkran(sleduyushchij); }));
   return mesto;
@@ -534,7 +579,7 @@ function panel() {
 
 // vybratRamku: рамка письма
 function vybratRamku(id) {
-  S.ramka = id;
+  S.ramki[ZAGRUZHENO] = id;
   TEKST.RAMKI.forEach(function (x) { Slova.el('list').classList.toggle('ramka-' + x.id, x.id === id); });
   document.querySelectorAll('.k-ramka').forEach(function (k) { k.classList.toggle('vybrana', k.dataset.id === id); });
   proverit();
@@ -566,7 +611,7 @@ function stranicaPisma() {
 function skachatHtml() {
   var a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([stranicaPisma()], { type: 'text/html' }));
-  a.download = 'pismo-dedu-morozu.html';
+  a.download = PISMO().fajl;
   document.body.appendChild(a); a.click(); a.remove();
   return sohranenoPismo();
 }
@@ -582,7 +627,7 @@ function pechatPdf() {
 
 // sohranenoPismo: письмо сохранено (HTML или PDF)
 function sohranenoPismo() {
-  S.sohraneno = true;
+  S.sohr[ZAGRUZHENO] = true;
   proverit();
   return true;
 }
@@ -659,11 +704,18 @@ function peredelatLiniyu(n, izmenit) {
   return n;
 }
 
-// zapolnitE1: сугробы — в обычный размер, обращение — 28
-function zapolnitE1() {
+// zapolnitRazmer: сугробы — в обычный размер, обращение — 28, сосулька — 20 (письмо в редакторе)
+function zapolnitRazmer() {
   Redaktor.linii(R).forEach(function (l, n) {
-    peredelatLiniyu(n, function (d) { d.r = TEKST.PISMO.stroki[n].podzagolovok ? TEKST.RAZMER_PODZAGOLOVKA : Math.max(d.r, n === 0 ? TEKST.RAZMER_ZAGOLOVKA : TEKST.RAZMER_NORMA); });
+    peredelatLiniyu(n, function (d) { d.r = PISMO().stroki[n].podzagolovok ? TEKST.RAZMER_PODZAGOLOVKA : Math.max(d.r, n === 0 ? TEKST.RAZMER_ZAGOLOVKA : TEKST.RAZMER_NORMA); });
   });
+  return ZAGRUZHENO;
+}
+
+// zapolnitE1: экран 1 письма Деду Морозу — для меню
+function zapolnitE1() {
+  zagruzitPismo(1);
+  zapolnitRazmer();
   S.gotovo.e1 = true;
   return true;
 }
@@ -671,7 +723,7 @@ function zapolnitE1() {
 // vidStroki: вид исправленной строки n — обращение крупное красное, остальное обычное
 function vidStroki(n) {
   var d = { r: n === 0 ? TEKST.RAZMER_ZAGOLOVKA : TEKST.RAZMER_NORMA, c: n === 0 ? '#c9211e' : '#000000', b: false, u: false, i: false };
-  if (TEKST.PISMO.stroki[n].podzagolovok) { d.r = TEKST.RAZMER_PODZAGOLOVKA; }
+  if (PISMO().stroki[n].podzagolovok) { d.r = TEKST.RAZMER_PODZAGOLOVKA; }
   return d;
 }
 
@@ -696,25 +748,103 @@ function podcherknutSlovo(m) {
   return i;
 }
 
-// zapolnitE2: строки — верный текст, лёд — чёрный, обращение — красное
-function zapolnitE2() {
-  TEKST.PISMO.stroki.forEach(function (s, n) {
+// zapolnitTekst: строки — верный текст, лёд — чёрный, обращение — красное, подарки — разными цветами
+function zapolnitTekst() {
+  PISMO().stroki.forEach(function (s, n) {
     var tekst = s.podpis ? Redaktor.tekstLinii(R, n) : s.verno;
     Redaktor.postroitLiniyu(Redaktor.linii(R)[n], znakiTeksta(tekst, vidStroki(n)));
   });
   podarki(true).forEach(function (m, k) { pokrasitSlovo(m, TEKST.PALITRA[k + 1].c); });
+  return ZAGRUZHENO;
+}
+
+// zapolnitE2: экран 2 письма Деду Морозу — для меню
+function zapolnitE2() {
+  zagruzitPismo(1);
+  zapolnitTekst();
   S.gotovo.e2 = true;
   return true;
 }
 
-// zapolnitE3: имя, полужирные подпись и «Мои подарки», подчёркнутые подарки, рамка, сохранено
-function zapolnitE3() {
-  var n = podpisN();
+// zapolnitPodpis: имя полужирное, «Мои подарки» полужирные, подарки подчёркнуты, рамка, сохранено
+function zapolnitPodpis() {
+  var n = podpisN(), z = nomerStroki('podzagolovok');
   if (!imyaVPodpisi()) { Redaktor.linii(R)[n].appendChild(document.createTextNode('Маша')); }
   peredelatLiniyu(n, function (d) { d.b = true; });
-  peredelatLiniyu(nomerStroki('podzagolovok'), function (d) { d.b = true; });
+  if (z >= 0) { peredelatLiniyu(z, function (d) { d.b = true; }); }
   podarki(false).forEach(podcherknutSlovo);
-  S.ramka = S.ramka || 'elki'; S.sohraneno = true; S.gotovo.e3 = true;
+  S.ramki[ZAGRUZHENO] = S.ramki[ZAGRUZHENO] || 'elki'; S.sohr[ZAGRUZHENO] = true;
+  return ZAGRUZHENO;
+}
+
+// zapolnitE3: экран 3 письма Деду Морозу — для меню
+function zapolnitE3() {
+  zagruzitPismo(1);
+  zapolnitPodpis();
+  S.gotovo.e3 = true;
+  return true;
+}
+
+// zapolnitE4: письмо Снегурочке — экраны 1–3 разом, для меню
+function zapolnitE4() {
+  zagruzitPismo(2);
+  zapolnitRazmer(); zapolnitTekst(); zapolnitPodpis();
+  S.gotovo.e4 = true;
+  return true;
+}
+
+/* ===== Снежинки и салюты (дополнительное задание: ловить мышкой) ===== */
+
+// sluchajno: случайное число от a до b
+function sluchajno(a, b) {
+  var x = a + Math.random() * (b - a);
+  return x;
+}
+
+// tochkaSalyuta: одна искра салюта, летит под углом ugol
+function tochkaSalyuta(ugol, cvet) {
+  var t = Slova.sozdat('span', 'iskra', '');
+  t.style.setProperty('--dx', Math.round(Math.cos(ugol) * 70) + 'px');
+  t.style.setProperty('--dy', Math.round(Math.sin(ugol) * 70) + 'px');
+  t.style.background = cvet;
+  return t;
+}
+
+// salyut: салют в точке x, y — искры разлетаются меньше чем за секунду
+function salyut(x, y) {
+  var S_ = TEKST.SNEZHINKI, s = Slova.sozdat('div', 'salyut', '');
+  s.style.left = x + 'px'; s.style.top = y + 'px';
+  for (var i = 0; i < 12; i++) { s.appendChild(tochkaSalyuta(i * Math.PI / 6, S_.cveta[i % S_.cveta.length])); }
+  document.body.appendChild(s);
+  setTimeout(function () { s.remove(); }, S_.salyut * 1000 + 100);
+  zvon(1500);
+  return s;
+}
+
+// pojmat: снежинку поймали — вместо неё салют (выделение в письме не сбивается)
+function pojmat(sn, e) {
+  e.preventDefault();
+  salyut(e.clientX, e.clientY);
+  sn.remove();
+  return true;
+}
+
+// snezhinka: снежинка падает сверху в случайном месте и исчезает внизу
+function snezhinka() {
+  var sn = Slova.sozdat('span', 'padaet', '❄');
+  sn.style.left = Math.round(sluchajno(5, 90)) + 'vw';
+  sn.style.animationDuration = TEKST.SNEZHINKI.padenie + 's';
+  sn.addEventListener('pointerdown', function (e) { pojmat(sn, e); });
+  sn.addEventListener('animationend', function () { sn.remove(); });
+  document.body.appendChild(sn);
+  return sn;
+}
+
+// snegopad: время от времени — снежинка, когда ребёнок в работе (не на заставке)
+function snegopad() {
+  var c = TEKST.SNEZHINKI.cherez;
+  if (S.ekran !== 'start') { snezhinka(); }
+  setTimeout(snegopad, sluchajno(c[0], c[1]) * 1000);
   return true;
 }
 
@@ -724,8 +854,9 @@ function zapolnitE3() {
 function pokazatEkran(id) {
   S.ekran = id;
   var rabochij = RABOCHIE.indexOf(id) >= 0;
+  if (rabochij) { zagruzitPismo(id === 'e4' ? 2 : 1); }
   Slova.pokazatOdin(['start', 'rabota', 'final'], rabochij ? 'rabota' : id);
-  if (rabochij) { Slova.el('zadanie').textContent = TEKST.ZADANIE[id]; Slova.el('ramki').hidden = id !== 'e3'; vybratRamkuTiho(); }
+  if (rabochij) { Slova.el('zadanie').textContent = TEKST.ZADANIE[id]; Slova.el('ramki').hidden = id !== 'e3' && id !== 'e4'; vybratRamkuTiho(); }
   if (id === 'start') { Govorun.skazat(TEKST.GOVORUN.start); }
   if (id === 'final') { Govorun.skazat(TEKST.GOVORUN.zvezdy); proveritZvezdy(); }
   panelNaEkran(id);
@@ -736,9 +867,9 @@ function pokazatEkran(id) {
 
 // vybratRamkuTiho: показать выбранную раньше рамку (без проверки)
 function vybratRamkuTiho() {
-  TEKST.RAMKI.forEach(function (x) { Slova.el('list').classList.toggle('ramka-' + x.id, x.id === S.ramka); });
-  document.querySelectorAll('.k-ramka').forEach(function (k) { k.classList.toggle('vybrana', k.dataset.id === S.ramka); });
-  return S.ramka;
+  TEKST.RAMKI.forEach(function (x) { Slova.el('list').classList.toggle('ramka-' + x.id, x.id === S.ramki[ZAGRUZHENO]); });
+  document.querySelectorAll('.k-ramka').forEach(function (k) { k.classList.toggle('vybrana', k.dataset.id === S.ramki[ZAGRUZHENO]); });
+  return S.ramki[ZAGRUZHENO];
 }
 
 // netVstavki: вставка закрыта — Говорун говорит почему
@@ -789,10 +920,11 @@ function postroitVse(s) {
 
 // napolnit: письмо и ★ — из памяти или из данных урока
 function napolnit() {
-  Redaktor.narisovat(R, TEKST.PISMO.stroki);
+  ZAGRUZHENO = S.ekran === 'e4' ? 2 : 1;
+  Redaktor.narisovat(R, PISMO().stroki);
   Redaktor.narisovat(R_ST, [{ kuski: [{ t: TEKST.ZVEZDY.stupenki.slova.join(' ') }] }]);
   Redaktor.narisovat(R_IM, [{ kuski: [{ t: '' }] }]);
-  if (S.pismo) { R.koren.innerHTML = S.pismo; }
+  if (S.pisma[ZAGRUZHENO]) { R.koren.innerHTML = S.pisma[ZAGRUZHENO]; }
   if (S.stupenki) { R_ST.koren.innerHTML = S.stupenki; }
   if (S.imya) { R_IM.koren.innerHTML = S.imya; }
   return R;
@@ -801,7 +933,7 @@ function napolnit() {
 // novayaSmena: всё с начала для следующего ученика
 function novayaSmena() {
   S = Slova.zanovo(TEKST.KLYUCH, novoeSostoyanie);
-  POSLEDNEE.gorit = {};
+  POSLEDNEE.gorit = {}; ZAGRUZHENO = 1;
   napolnit();
   pokazatEkran('start');
   return S;
@@ -822,11 +954,12 @@ function teksty() {
 function privyazatKnopki() {
   teksty();
   Govorun.podklyuchit();
-  Slova.el('k-otkryt').addEventListener('click', function () { pokazatEkran('e1'); });
+  Slova.el('k-otkryt').addEventListener('click', function () { nachatTajmer(); pokazatEkran('e1'); });
   Slova.el('k-zanovo').addEventListener('click', novayaSmena);
   Slova.el('k-zanovo-final').addEventListener('click', novayaSmena);
   Slova.el('k-html').addEventListener('click', skachatHtml);
   Slova.el('k-pdf').addEventListener('click', pechatPdf);
+  setTimeout(snegopad, TEKST.SNEZHINKI.cherez[0] * 1000);
   return true;
 }
 
@@ -845,7 +978,7 @@ function gotov(id) {
 // menu: меню Ctrl+Alt+M — экраны и заполнение пропущенных
 function menu() {
   var m = { ekrany: TEKST.EKRANY, perejti: pokazatEkran, tekushchij: tekushchij, gotov: gotov,
-    zapolnit: { e1: zapolnitE1, e2: zapolnitE2, e3: zapolnitE3 },
+    zapolnit: { e1: zapolnitE1, e2: zapolnitE2, e3: zapolnitE3, e4: zapolnitE4 },
     sluzhebnoe: [{ nazvanie: 'Новая смена', dejstvie: novayaSmena }] };
   return m;
 }

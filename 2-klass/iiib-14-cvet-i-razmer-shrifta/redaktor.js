@@ -413,7 +413,7 @@ function narisovat(r, stroki) {
     s.kuski.forEach(function (k) { p.appendChild(span(k.t, vidKuska(k))); });
     r.koren.appendChild(p);
   });
-  r.istoriya = [];
+  r.istoriya = []; r.v = null;
   return r;
 }
 
