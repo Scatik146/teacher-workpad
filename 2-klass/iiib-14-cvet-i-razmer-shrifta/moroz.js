@@ -163,21 +163,64 @@ function podpisN() {
   return n;
 }
 
-// podarokPodcherknut: все буквы подарка «санки» подчёркнуты
-function podarokPodcherknut() {
-  var da = false, slovo = TEKST.PISMO.podarok;
-  Redaktor.linii(R).forEach(function (l, n) {
-    var i = norm(Redaktor.tekstLinii(R, n)).indexOf(slovo);
-    if (i >= 0) { da = podcherknuto(Redaktor.znakiLinii(R, n).slice(i, i + slovo.length)); }
-  });
+// nomerStroki: номер первой строки письма с признаком priznak (нет — −1)
+function nomerStroki(priznak) {
+  var n = -1;
+  TEKST.PISMO.stroki.forEach(function (s, i) { if (n < 0 && s[priznak]) { n = i; } });
+  return n;
+}
+
+// znakiSlova: знаки слова slovo в строке n (слова нет — пустой список)
+function znakiSlova(n, slovo) {
+  var t = Redaktor.tekstLinii(R, n).toLowerCase().replace(/ё/g, 'е'), i = t.indexOf(slovo.replace(/ё/g, 'е'));
+  var znaki = i < 0 ? [] : Redaktor.znakiLinii(R, n).slice(i, i + slovo.length);
+  return znaki;
+}
+
+// vseD: в списке есть знаки, и все подходят под uslovie(d)
+function vseD(znaki, uslovie) {
+  var da = znaki.length > 0;
+  znaki.forEach(function (z) { if (!uslovie(z.d)) { da = false; } });
   return da;
 }
 
-// podcherknuto: все знаки подчёркнуты
-function podcherknuto(znaki) {
-  var da = znaki.length > 0;
-  znaki.forEach(function (z) { if (!z.d.u) { da = false; } });
+// podcherknut: знак подчёркнут
+function podcherknut(d) {
+  var da = d.u;
   return da;
+}
+
+// razmerPodzag: знак размера заголовка приписки
+function razmerPodzag(d) {
+  var da = d.r === TEKST.RAZMER_PODZAGOLOVKA;
+  return da;
+}
+
+// podarki: строки с подарками [{n, slovo}]; tolkoPripiska — только из приписки
+function podarki(tolkoPripiska) {
+  var spisok = [];
+  TEKST.PISMO.stroki.forEach(function (s, n) { if (s.podarok && (s.pripiska || !tolkoPripiska)) { spisok.push(gde(n, s.podarok)); } });
+  return spisok;
+}
+
+// mestoPodarka: проверка «все подарки под uslovie»; первый неготовый — где он, для Говоруна
+function mestoPodarka(klyuch, uslovie, tolkoPripiska) {
+  var p = { klyuch: klyuch, ok: true };
+  podarki(tolkoPripiska).forEach(function (m) { if (p.ok && !vseD(znakiSlova(m.n, m.slovo), uslovie)) { p = negotov(klyuch, m); } });
+  return p;
+}
+
+// negotov: проверка klyuch не выполнена в месте m = {n, slovo}
+function negotov(klyuch, m) {
+  var p = { klyuch: klyuch, ok: false, n: m.n, slovo: m.slovo };
+  return p;
+}
+
+// cvetovPodarkov: сколько разных цветов у подарков приписки
+function cvetovPodarkov() {
+  var cveta = {};
+  podarki(true).forEach(function (m) { znakiSlova(m.n, m.slovo).forEach(function (z) { cveta[z.d.c] = true; }); });
+  return Object.keys(cveta).length;
 }
 
 // slovoVokrug: слово строки t, в котором стоит знак i
@@ -218,7 +261,8 @@ function mesto(klyuch, uslovie) {
 function proverkiE1() {
   var spisok = [
     mesto('sugrob', vSugrobe),
-    { klyuch: 'zagolovok', ok: vseZnaki(0, krupnyj) }
+    { klyuch: 'zagolovok', ok: vseZnaki(0, krupnyj), n: 0 },
+    { klyuch: 'sosulka', ok: vseZnaki(nomerStroki('podzagolovok'), razmerPodzag), n: nomerStroki('podzagolovok') }
   ];
   return spisok;
 }
@@ -228,9 +272,11 @@ function proverkiE2() {
   var tekst = zamechanieTeksta();
   var spisok = [
     { klyuch: 'belyj', ok: skolko(R, belyj) === 0 },
-    { klyuch: 'cvetZag', ok: vseZnaki(0, cvetnoj) },
+    { klyuch: 'cvetZag', ok: vseZnaki(0, cvetnoj), n: 0 },
     mesto('cvetSlovo', voLdu),
-    { klyuch: tekst ? tekst.klyuch : 'tekst', ok: !tekst, n: tekst ? tekst.n : 0 }
+    { klyuch: tekst ? tekst.klyuch : 'tekst', ok: !tekst, n: tekst ? tekst.n : 0 },
+    mestoPodarka('podarkiCvet', cvetnoj, true),
+    { klyuch: 'podarkiRaznye', ok: cvetovPodarkov() >= TEKST.CVETOV_PODARKOV }
   ];
   return spisok;
 }
@@ -238,9 +284,10 @@ function proverkiE2() {
 // proverkiE3: экран 3 — имя, подпись полужирная, подарок подчёркнут, рамка, сохранено
 function proverkiE3() {
   var spisok = [
-    { klyuch: 'imya', ok: imyaVPodpisi() },
-    { klyuch: 'zhirno', ok: imyaZhirnoe() },
-    { klyuch: 'podcherkni', ok: podarokPodcherknut() },
+    { klyuch: 'imya', ok: imyaVPodpisi(), n: podpisN() },
+    { klyuch: 'zhirno', ok: imyaZhirnoe(), n: podpisN() },
+    { klyuch: 'zhirnoPodzag', ok: vseZnaki(nomerStroki('podzagolovok'), zhirnyj), n: nomerStroki('podzagolovok') },
+    mestoPodarka('podcherkni', podcherknut, false),
     { klyuch: 'ramka', ok: !!S.ramka },
     { klyuch: 'sohrani', ok: S.sohraneno }
   ];
@@ -281,9 +328,8 @@ function vydelenoObrashchenie() {
 function rech(p) {
   var G = TEKST.GOVORUN, t = G[p.klyuch] || '';
   if (p.klyuch === 'sugrob') { t = vydelenSneg() ? G.razmerSneg : G.vydeli; }
-  if (p.klyuch === 'sugrob' || p.klyuch === 'cvetSlovo') { t = podstavit(t, { n: p.n + 1, slovo: p.slovo }); }
   if (p.klyuch === 'zagolovok') { t = vydelenoObrashchenie() ? G.razmerZag : G.vydeliStroku; }
-  if (p.klyuch === 'oshibka' || p.klyuch === 'dopechataj') { t = podstavit(t, { n: p.n + 1, slova: TEKST.DIKTANT[p.n] || '' }); }
+  t = podstavit(t, { n: (p.n || 0) + 1, slovo: p.slovo || '', slova: TEKST.DIKTANT[p.n] || '' });
   return t;
 }
 
@@ -307,6 +353,8 @@ function skazatOdin(klyuch, tekst) {
 function strokaGotova(n) {
   var s = TEKST.PISMO.stroki[n], da = strokaVerna(n) && vseZnaki(n, teplyj);
   if (s.zagolovok) { da = da && vseZnaki(n, krupnyj) && vseZnaki(n, cvetnoj); }
+  if (s.podzagolovok) { da = da && vseZnaki(n, razmerPodzag); }
+  if (s.pripiska) { da = da && vseD(znakiSlova(n, s.podarok), cvetnoj); }
   if (s.podpis) { da = imyaVPodpisi() && imyaZhirnoe(); }
   return da;
 }
@@ -370,8 +418,7 @@ function dalshe(id) {
 
 // pokazatMesto: строка, о которой говорит Говорун, мигает рамкой в самом письме (читать и править — в одном месте)
 function pokazatMesto(p) {
-  var n = p && ['oshibka', 'dopechataj', 'sugrob', 'cvetSlovo', 'zagolovok', 'cvetZag', 'imya', 'zhirno'].indexOf(p.klyuch) >= 0 ? (p.n || 0) : -1;
-  if (p && (p.klyuch === 'imya' || p.klyuch === 'zhirno')) { n = podpisN(); }
+  var n = p && typeof p.n === 'number' ? p.n : -1;
   Redaktor.linii(R).forEach(function (l, i) { l.classList.toggle('migaet', i === n); });
   return n;
 }
@@ -615,7 +662,7 @@ function peredelatLiniyu(n, izmenit) {
 // zapolnitE1: сугробы — в обычный размер, обращение — 28
 function zapolnitE1() {
   Redaktor.linii(R).forEach(function (l, n) {
-    peredelatLiniyu(n, function (d) { d.r = Math.max(d.r, n === 0 ? TEKST.RAZMER_ZAGOLOVKA : TEKST.RAZMER_NORMA); });
+    peredelatLiniyu(n, function (d) { d.r = TEKST.PISMO.stroki[n].podzagolovok ? TEKST.RAZMER_PODZAGOLOVKA : Math.max(d.r, n === 0 ? TEKST.RAZMER_ZAGOLOVKA : TEKST.RAZMER_NORMA); });
   });
   S.gotovo.e1 = true;
   return true;
@@ -624,6 +671,7 @@ function zapolnitE1() {
 // vidStroki: вид исправленной строки n — обращение крупное красное, остальное обычное
 function vidStroki(n) {
   var d = { r: n === 0 ? TEKST.RAZMER_ZAGOLOVKA : TEKST.RAZMER_NORMA, c: n === 0 ? '#c9211e' : '#000000', b: false, u: false, i: false };
+  if (TEKST.PISMO.stroki[n].podzagolovok) { d.r = TEKST.RAZMER_PODZAGOLOVKA; }
   return d;
 }
 
@@ -634,24 +682,38 @@ function znakiTeksta(tekst, d) {
   return spisok;
 }
 
+// pokrasitSlovo: слово m = {n, slovo} — цветом c (для заполнения через меню)
+function pokrasitSlovo(m, c) {
+  var i = Redaktor.tekstLinii(R, m.n).indexOf(m.slovo);
+  peredelatLiniyu(m.n, function (d, j) { if (j >= i && j < i + m.slovo.length) { d.c = c; } });
+  return i;
+}
+
+// podcherknutSlovo: слово m = {n, slovo} — подчеркнуть (для заполнения через меню)
+function podcherknutSlovo(m) {
+  var i = Redaktor.tekstLinii(R, m.n).indexOf(m.slovo);
+  peredelatLiniyu(m.n, function (d, j) { if (j >= i && j < i + m.slovo.length) { d.u = true; } });
+  return i;
+}
+
 // zapolnitE2: строки — верный текст, лёд — чёрный, обращение — красное
 function zapolnitE2() {
   TEKST.PISMO.stroki.forEach(function (s, n) {
     var tekst = s.podpis ? Redaktor.tekstLinii(R, n) : s.verno;
     Redaktor.postroitLiniyu(Redaktor.linii(R)[n], znakiTeksta(tekst, vidStroki(n)));
   });
+  podarki(true).forEach(function (m, k) { pokrasitSlovo(m, TEKST.PALITRA[k + 1].c); });
   S.gotovo.e2 = true;
   return true;
 }
 
-// zapolnitE3: имя, полужирная подпись, подчёркнутые «санки», рамка, сохранено
+// zapolnitE3: имя, полужирные подпись и «Мои подарки», подчёркнутые подарки, рамка, сохранено
 function zapolnitE3() {
-  var n = podpisN(), slovo = TEKST.PISMO.podarok, s = 0;
+  var n = podpisN();
   if (!imyaVPodpisi()) { Redaktor.linii(R)[n].appendChild(document.createTextNode('Маша')); }
   peredelatLiniyu(n, function (d) { d.b = true; });
-  Redaktor.linii(R).forEach(function (l, k) { if (Redaktor.tekstLinii(R, k).indexOf(slovo) >= 0) { s = k; } });
-  var i = Redaktor.tekstLinii(R, s).indexOf(slovo);
-  peredelatLiniyu(s, function (d, j) { if (j >= i && j < i + slovo.length) { d.u = true; } });
+  peredelatLiniyu(nomerStroki('podzagolovok'), function (d) { d.b = true; });
+  podarki(false).forEach(podcherknutSlovo);
   S.ramka = S.ramka || 'elki'; S.sohraneno = true; S.gotovo.e3 = true;
   return true;
 }

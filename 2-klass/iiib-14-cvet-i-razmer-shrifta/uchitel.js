@@ -32,6 +32,9 @@ function chtoIsporcheno(s) {
   if (!s.nabor && !s.podpis && bylo.trim() !== s.verno) { chto.push('ошибка: «' + bylo.trim() + '»'); }
   if (s.zagolovok) { chto.push('размер ' + TEKST.RAZMER_ZAGOLOVKA + ', цветное'); }
   if (s.podpis) { chto.push('+ имя; имя полужирное (Ctrl + B)'); }
+  if (s.podzagolovok) { chto.push('сосулька: размер ' + TEKST.SOSULKA + ' → ' + TEKST.RAZMER_PODZAGOLOVKA + '; полужирная (Ctrl + B)'); }
+  if (s.pripiska) { chto.push('подарок «' + s.podarok + '» — цветной, подарки — не меньше ' + TEKST.CVETOV_PODARKOV + ' цветов'); }
+  if (s.podarok) { chto.push('«' + s.podarok + '» — подчеркнуть (Ctrl + U)'); }
   return chto.join('; ');
 }
 
