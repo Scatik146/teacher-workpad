@@ -4,6 +4,7 @@
   --fon: #e9eef3; --chat: #dfe9f1; --puzyr: #fff; --moj: #d9f3d0; --sistema: #6b7785; --tekst: #1d2738;
   --akcent: #2a6099; --linia: #c9d3de; --zakrep: #fff6d6; --noch: #26324a;
   --gromkost: #c0392b; --chastota: #b9770e; --umestnost: #6c3483;
+  --ton: #a93226; --dlina: #1f618d; --chuzhoe: #117864; --ssylki: #7e5109;
   --shrift: "Nunito", "Segoe UI", Arial, sans-serif;
 }
 * { box-sizing: border-box; }
@@ -29,6 +30,10 @@ body { margin: 0; height: 100vh; color: var(--tekst); font: 22px/1.35 var(--shri
 .znachok.gromkost { background: var(--gromkost); }
 .znachok.chastota { background: var(--chastota); }
 .znachok.umestnost { background: var(--umestnost); }
+.znachok.ton { background: var(--ton); }
+.znachok.dlina { background: var(--dlina); }
+.znachok.chuzhoe { background: var(--chuzhoe); }
+.znachok.ssylki { background: var(--ssylki); }
 .znachok.ok { background: #2e7d32; }
 .pult { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
 .zametka { margin: 2px 0 6px; padding: 4px 10px; border-left: 4px solid var(--akcent); background: #fff; font-size: 18px; }
@@ -44,7 +49,7 @@ button:disabled { opacity: .45; cursor: default; }
 .bok h2 { margin: 10px 0 6px; font-size: 21px; color: var(--akcent); }
 .shagi, .chek { margin: 0; padding-left: 26px; font-size: 18px; }
 .shagi li, .chek li { margin-bottom: 4px; }
-.priznaki { list-style: none; margin: 0; padding: 0; font-size: 18px; }
+.priznaki { list-style: none; margin: 0; padding: 0; font-size: 16px; }
 .priznaki li { margin-bottom: 4px; }
 .vpisat { display: flex; gap: 6px; margin-top: 8px; }
 .vpisat input { flex: 1; min-width: 0; font: inherit; font-size: 18px; padding: 4px 8px; border: 2px solid var(--linia); border-radius: 8px; }
