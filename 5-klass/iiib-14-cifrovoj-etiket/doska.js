@@ -184,8 +184,15 @@ function vpisatPravilo(e) {
 // kuskiSoobshcheniya: сообщение n с отметками; не дошло (блок, ограничение) — только серая строка
 function kuskiSoobshcheniya(n) {
   var m = C[n], prichina = skryto(n), kuski = [sistema(prichina)];
-  if (!prichina) { kuski = [soobshchenie(m.kto, tekstySoobshcheniya(m), (m.noch ? '🌙 ' : '') + m.vremya, m.noch ? 'noch' : '')].concat(otmetkiSoobshcheniya(n)); }
+  if (!prichina) { kuski = [samoSoobshchenie(n)].concat(otmetkiSoobshcheniya(n)); }
   return kuski;
+}
+
+// samoSoobshchenie: пузыри сообщения n; удалено модератором — серая строка
+function samoSoobshchenie(n) {
+  var m = C[n], kusok = sistema(podstavit(D.udalitSistema, m.kto));
+  if (otmetka(n).dejstvie !== 'udalit') { kusok = soobshchenie(m.kto, tekstySoobshcheniya(m), (m.noch ? '🌙 ' : '') + m.vremya, m.noch ? 'noch' : ''); }
+  return kusok;
 }
 
 // pokazatLentu: сообщения 0..pokazano-1 с отметками; лента прокручена вниз
