@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Лист ученика — карточка модератора</title>
+<link rel="stylesheet" href="list.css?v=2026-12-15-1">
+</head>
+<body>
+<div class="upravlenie"><button type="button" id="l-pechat">Печать</button> A4 книжный, 8 + 2 запасных; разрезать на 3 части.</div>
+<main class="list">
+  <section class="chast" id="l-karta">
+    <header class="shapka"><h1 id="l-zagolovok"></h1><span id="l-podpis"></span></header>
+    <p class="zadanie" id="l-karta-zadanie"></p>
+    <div id="l-karta-repliki"></div>
+  </section>
+  <p class="razrez" id="l-razrez-1"></p>
+  <section class="chast" id="l-samo">
+    <p class="zadanie" id="l-samo-zadanie"></p>
+    <ol class="samo" id="l-samo-repliki"></ol>
+  </section>
+  <p class="razrez" id="l-razrez-2"></p>
+  <section class="chast svetofor" id="l-svetofor"></section>
+</main>
+<script src="../../lib/slova/slova.js"></script>
+<script src="tekst.js?v=2026-12-15-1"></script>
+<script src="list.js?v=2026-12-15-1"></script>
+</body>
+</html>

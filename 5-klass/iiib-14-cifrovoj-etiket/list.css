@@ -1,0 +1,36 @@
+/* Лист ученика A4 книжный: три части, линии разреза. Работает в ч/б: у квадратов подписи. */
+@font-face { font-family: "Nunito"; src: url("../../lib/fonts/nunito/Nunito-VariableFont_wght.ttf"); font-weight: 200 1000; font-display: swap; }
+:root { --tekst: #1d2738; --linia: #8a96a3; --puzyr: #eef2f6; --krasnyj: #e74c3c; --zheltyj: #f4d03f; --zelenyj: #52be80; --shrift: "Nunito", "Segoe UI", Arial, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--tekst); font: 15px/1.35 var(--shrift); background: #e9eef3; }
+.upravlenie { padding: 8px 14px; font-size: 14px; }
+.list { width: 100%; max-width: 210mm; margin: 0 auto 20px; padding: 10mm 12mm; background: #fff; }
+.shapka { display: flex; justify-content: space-between; align-items: baseline; }
+h1 { margin: 0; font-size: 22px; }
+.zadanie { margin: 4px 0 8px; font-weight: 700; }
+.replika { border: 1.5px solid var(--linia); border-radius: 8px; padding: 6px 10px; margin-bottom: 8px; }
+.puzyri { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-bottom: 4px; }
+.kto { font-weight: 800; margin-right: 6px; }
+.puzyr { background: var(--puzyr); border-radius: 4px 10px 10px 10px; padding: 2px 10px; font-size: 16px; }
+.pole { display: grid; grid-template-columns: 150px 1fr; gap: 4px 10px; align-items: end; }
+.pole span:nth-child(odd) { font-weight: 700; }
+.liniya { border-bottom: 1px solid var(--linia); min-height: 22px; }
+.vybor { display: flex; gap: 14px; flex-wrap: wrap; }
+.vybor span { border: 1px solid var(--linia); border-radius: 12px; padding: 0 10px; }
+.samo li { margin-bottom: 8px; }
+.samo .vybor { margin-top: 3px; }
+.razrez { margin: 8px 0; border-top: 2px dashed var(--linia); text-align: center; font-size: 12px; color: var(--linia); line-height: 0; }
+.razrez::before { content: "✂ "; }
+.razrez span { background: #fff; padding: 0 8px; }
+.svetofor { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+.kvadrat { height: 52mm; display: grid; place-items: center; border: 2px dashed var(--linia); font-size: 30px; font-weight: 800; }
+.kvadrat.krasnyj { background: var(--krasnyj); }
+.kvadrat.zheltyj { background: var(--zheltyj); }
+.kvadrat.zelenyj { background: var(--zelenyj); }
+.kvadrat span { background: #fff; border-radius: 10px; padding: 2px 14px; }
+@media print {
+  @page { size: A4 portrait; margin: 8mm; }
+  body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .upravlenie { display: none; }
+  .list { margin: 0; padding: 2mm 4mm; }
+}
