@@ -57,3 +57,5 @@ button:disabled { opacity: .45; cursor: default; }
 .okno[hidden] { display: none; }
 .okno-telo { max-width: 900px; background: #fff; border-radius: 14px; padding: 18px 26px; }
 .okno-telo li { margin-bottom: 10px; }
+.lestnica { font-size: 16px; }
+.razblok { align-self: center; font-size: 16px; padding: 2px 10px; }

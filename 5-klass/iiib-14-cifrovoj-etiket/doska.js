@@ -76,8 +76,25 @@ function itogDejstviya(m, dejstvie) {
   if (dejstvie === 'perepisat') { kuski = [soobshchenie(TEKST.MODERATOR, [m.modrator], '', 'moder'), sistema(podstavit(D.perepisanoSistema, m.kto)), soobshchenie(m.kto, [m.zamena], '')]; }
   if (dejstvie === 'pravilo') { kuski = [sistema(D.zakrepSistema + ': ' + m.pravilo)]; }
   if (dejstvie === 'lichno') { kuski = [sistema(podstavit(D.lichnoSistema, m.kto))]; }
+  if (dejstvie === 'ogranichit') { kuski = [sistema(podstavit(D.ogranichitSistema, m.kto))]; }
+  if (dejstvie === 'zablokirovat') { kuski = [sistema(podstavit(D.zablokirovatSistema, m.kto)), Slova.knopka(D.razblokirovat, function () { razblokirovat(m); }, 'vtor razblok')]; }
   if (dejstvie === 'ok') { kuski = [Slova.sozdat('span', 'znachok ok', '✓ ' + TEKST.DEJSTVIYA.ok)]; }
   return kuski;
+}
+
+// zapretDo: было ли до сообщения n у его автора действие dejstvie (блок, ограничение)
+function zapretDo(n, dejstvie) {
+  var est = false;
+  for (var m = 0; m < n; m += 1) { if (C[m].kto === C[n].kto && otmetka(m).dejstvie === dejstvie) { est = true; } }
+  return est;
+}
+
+// skryto: почему сообщение n не дошло до чата ('' — дошло)
+function skryto(n) {
+  var prichina = '';
+  if (C[n].vid && zapretDo(n, 'ogranichit')) { prichina = podstavit(D.skrytoOgr, C[n].kto); }
+  if (zapretDo(n, 'zablokirovat')) { prichina = podstavit(D.skrytoBlok, C[n].kto); }
+  return prichina;
 }
 
 // knopkaDejstviya: кнопка действия модератора под последним сообщением
@@ -139,6 +156,14 @@ function vybrat(n, klyuch) {
   return zapomnit();
 }
 
+// razblokirovat: снять блокировку автора сообщения m — его сообщения снова в чате
+function razblokirovat(m) {
+  var n = C.indexOf(m);
+  delete otmetka(n).dejstvie;
+  S.zametka = null;
+  return zapomnit();
+}
+
 // dalshe: следующее сообщение на доску
 function dalshe() {
   if (S.pokazano < C.length) { S.pokazano += 1; S.zametka = null; }
@@ -156,13 +181,19 @@ function vpisatPravilo(e) {
 
 // --- верхний слой: показать всё ---
 
+// kuskiSoobshcheniya: сообщение n с отметками; не дошло (блок, ограничение) — только серая строка
+function kuskiSoobshcheniya(n) {
+  var m = C[n], prichina = skryto(n), kuski = [sistema(prichina)];
+  if (!prichina) { kuski = [soobshchenie(m.kto, tekstySoobshcheniya(m), (m.noch ? '🌙 ' : '') + m.vremya, m.noch ? 'noch' : '')].concat(otmetkiSoobshcheniya(n)); }
+  return kuski;
+}
+
 // pokazatLentu: сообщения 0..pokazano-1 с отметками; лента прокручена вниз
 function pokazatLentu() {
   var lenta = Slova.el('d-lenta');
   lenta.textContent = '';
   for (var n = 0; n < S.pokazano; n += 1) {
-    lenta.append(soobshchenie(C[n].kto, tekstySoobshcheniya(C[n]), (C[n].noch ? '🌙 ' : '') + C[n].vremya, C[n].noch ? 'noch' : ''));
-    otmetkiSoobshcheniya(n).forEach(function (k) { lenta.append(k); });
+    kuskiSoobshcheniya(n).forEach(function (k) { lenta.append(k); });
   }
   if (S.pokazano === C.length) { lenta.append(sistema(D.konec)); }
   lenta.scrollTop = lenta.scrollHeight;
@@ -221,6 +252,8 @@ function postroit(s) {
   Slova.el('d-shagi-z').textContent = D.shagi; Slova.el('d-priznaki-z').textContent = D.priznaki; Slova.el('d-chek-z').textContent = D.chekList;
   Slova.el('d-okno-z').textContent = D.klyuch; Slova.el('d-pravilo').placeholder = D.vpisatPodskazka;
   TEKST.SHAGI.forEach(function (t) { Slova.el('d-shagi').append(Slova.sozdat('li', '', t)); });
+  Slova.el('d-lestnica-z').textContent = D.lestnica;
+  TEKST.LESTNICA.forEach(function (t) { Slova.el('d-lestnica').append(Slova.sozdat('li', '', t)); });
   return S;
 }
 

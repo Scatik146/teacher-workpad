@@ -22,7 +22,7 @@ function vybor(varianty) {
 function polyaKarty() {
   var p = Slova.sozdat('div', 'pole'), d = TEKST.DEJSTVIYA;
   p.append(Slova.sozdat('span', '', L.karta.stolbcy[0]), Slova.sozdat('span', 'liniya', ''));
-  p.append(Slova.sozdat('span', '', L.karta.stolbcy[1]), vybor([d.perepisat, d.pravilo, d.lichno]));
+  p.append(Slova.sozdat('span', '', L.karta.stolbcy[1]), vybor([d.perepisat, d.lichno, d.pravilo, d.ogranichit, d.zablokirovat]));
   p.append(Slova.sozdat('span', '', L.karta.stolbcy[2]), Slova.sozdat('span', 'liniya', ''));
   p.append(Slova.sozdat('span', '', ''), Slova.sozdat('span', 'liniya', ''));
   return p;
