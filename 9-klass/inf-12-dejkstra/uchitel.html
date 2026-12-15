@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Алгоритм Дейкстры — лист учителя с ответами</title>
+<link rel="stylesheet" href="../../lib/grafy-seti/grafy-seti.css">
+<style>
+@page{size:A4 portrait;margin:12mm}
+body{font:12pt/1.4 "Segoe UI",Arial,sans-serif;margin:0 auto;max-width:186mm}
+h1{font-size:16pt;margin:0 0 2mm}
+h2{font-size:13pt;margin:4mm 0 1mm}
+h3{font-size:10pt;margin:0 0 1mm;font-weight:normal}
+.otvety{border-collapse:collapse;margin:2mm 0}
+.otvety td,.otvety th{border:1px solid #888;padding:1.5mm 3mm;text-align:center}
+.podpis{font-size:10.5pt;margin:1mm 0}
+.graf{break-inside:avoid}
+.tri{display:grid;grid-template-columns:repeat(3,auto);gap:3mm;justify-content:start;align-items:start}
+.gs-dt{font-size:9pt}
+.gs-dt th,.gs-dt td{width:6.6mm;min-width:6.6mm;height:5mm}
+.gs-krug{min-width:3mm;padding:0 1px;line-height:3.8mm;border-width:1.5px}
+.pechat{position:fixed;top:8px;right:8px}
+@media print{.pechat{display:none}}
+</style>
+</head>
+<body>
+<button class="pechat" type="button" onclick="print()">Печать</button>
+<h1>Алгоритм Дейкстры — ответы (лист учителя)</h1>
+<p class="podpis">Ответы — из dejkstra-primer.json и zadachi3.json черновика (сверены перебором путей); «без X» и «через X» примера — из razbory.md. Таблицы — способ учителя, построены программой: обведено число и вершина в шапке.</p>
+<table class="otvety" id="tablica"></table>
+<div id="grafy"></div>
+<script src="../../lib/grafy-seti/grafy-seti.js"></script>
+<script src="dannye.js"></script>
+<script src="tekst.js"></script>
+<script>
+(function () {
+  'use strict';
+  var D = window.DANNYE_URKA, T = window.TEKST_URKA, G = window.GrafySeti;
+  function el(id) { return document.getElementById(id); }
+  function dobavit(roditel, teg, tekst, klass) { var e = document.createElement(teg); if (klass) e.className = klass; e.textContent = tekst; roditel.appendChild(e); return e; }
+  function vopros(z, k) { return k === 'vse' ? { vid: 'vse' } : { vid: k, x: z.otvety[k][0] }; }
+  function otvet(z, k) { return k === 'vse' ? z.otvety.vse : z.otvety[k][1]; }
+  function imya(z, q) { return q.k === 'vse' ? q.imya : q.k === 'bez' ? 'Без ' + z.otvety.bez[0] : 'Через ' + z.otvety.cherez[0]; }
+  function konec(z, k) { var sh = G.shagiDejkstry(z, vopros(z, k)); return sh[sh.length - 1].sost; }
+  var vse = [['Пример', D.primer]].concat(D.zadachi.map(function (z, i) { return ['Задача ' + (i + 1), z]; }));
+  var t = el('tablica'), sh = dobavit(t, 'tr', '');
+  ['', 'Граф', 'Кратчайший (путь)', 'Без X', 'Через X'].forEach(function (x) { dobavit(sh, 'th', x); });
+  vse.forEach(function (p) {
+    var z = p[1], tr = dobavit(t, 'tr', '');
+    [p[0], z.napravlen ? 'направленный' : 'ненаправленный', z.otvety.vse + ' (' + z.put.split('').join('→') + ')',
+     'без ' + z.otvety.bez[0] + ' — ' + z.otvety.bez[1], 'через ' + z.otvety.cherez[0] + ' — ' + z.otvety.cherez[1]].forEach(function (x) { dobavit(tr, 'td', String(x)); });
+  });
+  vse.forEach(function (p) {
+    var b = dobavit(el('grafy'), 'div', '', 'graf'), tri;
+    dobavit(b, 'h2', p[0]); tri = dobavit(b, 'div', '', 'tri');
+    T.voprosy.forEach(function (q) {
+      var c = dobavit(tri, 'div', ''); dobavit(c, 'h3', imya(p[1], q) + ' — ' + otvet(p[1], q.k));
+      c.insertAdjacentHTML('beforeend', G.tablicaDejkstry(p[1], konec(p[1], q.k)));
+    });
+  });
+})();
+</script>
+</body>
+</html>

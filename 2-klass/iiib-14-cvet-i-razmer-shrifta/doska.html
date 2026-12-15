@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Разморозь ёлку — доска</title>
+<link rel="stylesheet" href="doska.css?v=2026-12-13-7">
+</head>
+<body>
+<main class="doska">
+  <svg class="elka" id="elka" viewBox="0 0 600 700" aria-label="Ёлка">
+    <g class="elka-telo">
+      <rect class="stvol" x="275" y="540" width="50" height="50"/>
+      <polygon class="vetki" points="300,110 175,300 425,300"/>
+      <polygon class="vetki" points="300,190 140,420 460,420"/>
+      <polygon class="vetki" points="300,300 100,540 500,540"/>
+    </g>
+    <polygon class="zvezda" id="zvezda" points="300,52 314,92 356,92 322,116 335,156 300,132 265,156 278,116 244,92 286,92"/>
+    <g id="elementy"></g>
+  </svg>
+  <aside class="bok">
+    <h1 id="d-zagolovok"></h1>
+    <p class="d-podskazka" id="d-podskazka"></p>
+    <p class="d-schet" id="d-schet"></p>
+    <p class="d-vse" id="d-vse" hidden></p>
+    <h2 id="d-refleksiya"></h2>
+    <div class="snezhinki" id="snezhinki"></div>
+  </aside>
+</main>
+<script src="../../lib/menu-ekranov/menu-ekranov.js"></script>
+<script src="../../lib/slova/slova.js"></script>
+<script src="tekst.js?v=2026-12-13-7"></script>
+<script src="doska.js?v=2026-12-13-7"></script>
+</body>
+</html>

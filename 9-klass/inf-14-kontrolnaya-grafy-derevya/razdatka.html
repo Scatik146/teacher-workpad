@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Контрольная «Графы и деревья» — варианты для печати (A4)</title>
+<link rel="stylesheet" href="../../lib/grafy-seti/grafy-seti.css">
+<link rel="stylesheet" href="pechat.css">
+</head>
+<body>
+<button class="pechat" type="button" id="k-pechat" hidden>Печать</button>
+<div class="vhod" id="vhod">
+  <h1>Варианты для печати</h1>
+  <p><label>Кодовое слово: <input id="slovo" type="password" autocomplete="off"></label> <button type="button" id="k-vojti">Открыть</button></p>
+  <p class="net" id="slovo-net"></p>
+</div>
+<main id="stranica"></main>
+<script src="../../lib/slova/slova.js"></script>
+<script src="../../lib/grafy-seti/grafy-seti.js"></script>
+<script src="../../lib/grafy-seti/derevo-vyrazheniya.js"></script>
+<script src="dannye.js"></script>
+<script src="tekst.js"></script>
+<script src="proverka.js"></script>
+<script src="pechat.js"></script>
+<script>Pechat.razdatka();</script>
+</body>
+</html>

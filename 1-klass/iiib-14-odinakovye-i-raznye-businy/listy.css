@@ -1,0 +1,59 @@
+/* Листы ученика: А4 книжная, поле 10 мм; каждая сторона — своя страница. Рисунки — businy.css. */
+@page { size: A4 portrait; margin: 10mm; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #d9e0e0; color: var(--chernila); font: 13pt/1.3 var(--shrift); }
+:root { --predmet: 12.5mm; }
+h1, h2, p { margin: 0; }
+.bar { position: sticky; top: 0; z-index: 5; display: flex; gap: 14px; align-items: center; padding: 8px 16px; background: #14202a; color: #eef3f4; }
+.bar button { font: inherit; background: #7fd0d6; color: #14202a; border: 0; border-radius: 8px; padding: 5px 14px; font-weight: 700; cursor: pointer; }
+.storona { width: 190mm; min-height: 277mm; margin: 12px auto; background: #fff; padding: 6mm; display: flex; flex-direction: column; gap: 4mm; }
+.shapka { display: flex; align-items: center; gap: 6mm; border-bottom: 2px solid var(--akcent); padding-bottom: 2mm; }
+.shapka h1 { flex: 1; font-size: 17pt; color: var(--akcent); }
+.imya { font-size: 12pt; }
+.pechat { width: 26mm; height: 26mm; border: 2px dashed var(--liniya); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--tusk); font-size: 10pt; }
+.zadanie { display: flex; flex-direction: column; gap: 2.5mm; padding-bottom: 3mm; border-bottom: 1px dashed var(--liniya); break-inside: avoid; }
+.shapka-zadaniya { display: flex; align-items: center; gap: 3mm; }
+.shapka-zadaniya h2 { font-size: 13pt; font-weight: 600; }
+.nomer-zadaniya { flex: none; width: 9mm; height: 9mm; border-radius: 50%; background: var(--akcent); color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.predmet { cursor: default; }
+.ryad { gap: 3mm; }
+.okna { display: flex; flex-wrap: wrap; gap: 2mm 8mm; }
+.okno { display: flex; align-items: center; gap: 2mm; }
+.kletka { display: inline-block; width: 10mm; height: 10mm; border: 2px solid var(--chernila); border-radius: 2mm; }
+.znak { font-size: 15pt; font-weight: 700; }
+.slovo { border: 1px solid var(--liniya); border-radius: 4mm; padding: 0.5mm 3mm; }
+.vybor, .nabor { display: flex; align-items: center; gap: 6mm; }
+.vybor .ryad { min-width: 70mm; }
+.znachok { width: 15mm; height: 7.5mm; }
+.ravno { font-size: 16pt; width: 8mm; }
+.pary { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+.para { display: flex; align-items: center; gap: 4mm; border: 1px solid var(--liniya); border-radius: 3mm; padding: 2mm; }
+.meshok { min-width: 0; min-height: 0; border-width: 2px; padding: 1.5mm 3mm 3mm; flex: 1; }
+.meshok .ryad { justify-content: center; }
+.dve-tablicy { display: flex; gap: 6mm; }
+.tablica { border-collapse: collapse; flex: 1; }
+.tablica th, .tablica td { border: 1px solid var(--chernila); padding: 0.3mm 2mm; text-align: center; }
+.tablica th { font-size: 10.5pt; background: var(--akcent-fon); }
+.tablica .pusto { width: 22mm; }
+.vid-tablica { --predmet: 8.5mm; }
+.vid-krugi, .vid-zadacha { display: grid; grid-template-columns: 84mm minmax(0, 1fr); column-gap: 6mm; align-items: center; }
+.vid-krugi > .shapka-zadaniya, .vid-krugi > .ryad, .vid-zadacha > .shapka-zadaniya, .vid-zadacha > .zadacha { grid-column: 1 / -1; }
+.vid-krugi .okna, .vid-zadacha .okna { flex-direction: column; align-items: flex-start; }
+.vid-krugi .okno { flex-wrap: wrap; }
+.mesto-krugov { width: 84mm; }
+.mesto-krugov.malo { width: 80mm; }
+.vid-krugi { --predmet: 11mm; }
+.podpis-kruga { font-size: 11pt; }
+.podpis-kruga .znachok { width: 11mm; height: 5.5mm; }
+.zadacha { font-size: 13pt; }
+.zvezdy { display: flex; flex-direction: column; gap: 2mm; border: 2px dashed var(--obvodka); border-radius: 3mm; padding: 3mm; }
+.zvezdy h2 { font-size: 13pt; color: #8a5a00; }
+.zvezda { display: flex; flex-direction: column; gap: 2mm; }
+.risovat { height: 20mm; border: 1px solid var(--liniya); border-radius: 2mm; }
+@media print {
+  html, body { background: #fff; }
+  .bar { display: none; }
+  .storona { margin: 0; width: auto; min-height: 0; padding: 0; }
+  .storona + .storona { break-before: page; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Алгоритм Дейкстры — раздатка (A4)</title>
+<link rel="stylesheet" href="../../lib/grafy-seti/grafy-seti.css">
+<style>
+@page{size:A4 portrait;margin:12mm}
+body{font:12pt/1.4 "Segoe UI",Arial,sans-serif;color:#000;margin:0 auto;max-width:186mm}
+h1{font-size:17pt;margin:0 0 2mm}
+h2{font-size:14pt;margin:4mm 0 2mm}
+h3{font-size:12pt;margin:0 0 1.5mm}
+p{margin:1mm 0}
+ol{margin:1mm 0;padding-left:6mm}
+.list{page-break-after:always;break-after:page}
+.list:last-child{page-break-after:auto;break-after:auto}
+svg{width:100%;height:auto;display:block}
+.dva{display:grid;grid-template-columns:minmax(0,1.55fr) auto;gap:4mm;align-items:start}
+.tri{display:grid;grid-template-columns:auto auto;gap:4mm 8mm;justify-content:start;align-items:start}
+.podpis{font-size:10.5pt;margin:0 0 1mm}
+.zadacha{border:1px solid #999;border-radius:3mm;padding:2mm 3mm;margin-bottom:4mm;break-inside:avoid}
+.zadacha ol{margin:1.5mm 0 0}
+.zadacha li{margin:1.5mm 0}
+.linija{display:inline-block;min-width:22mm;border-bottom:1px solid #000;margin-left:3mm}
+.gs-dt{font-size:11pt}
+.gs-dt th,.gs-dt td{width:9mm;min-width:9mm;height:6.4mm}
+.gs-matr{font-size:10.5pt}
+.gs-matr th,.gs-matr td{width:6.6mm;min-width:6.6mm;height:6mm}
+.gs-krug{line-height:5mm;border-width:2px}
+.pechat{position:fixed;top:8px;right:8px}
+@media print{.pechat{display:none}}
+</style>
+</head>
+<body>
+<button class="pechat" type="button" onclick="print()">Печать</button>
+
+<div class="list">
+  <h1 id="nazvanie"></h1>
+  <p class="podpis" id="podzagolovok"></p>
+  <p>Имя: <span class="linija" style="min-width:70mm"></span> Класс: <span class="linija"></span></p>
+  <h2>Разбор</h2>
+  <div id="razbor"></div>
+  <h2>Пример</h2>
+  <p class="podpis" id="primer-podpis"></p>
+  <div class="dva"><div id="primer-shema"></div><div><p class="podpis" id="matr-podpis"></p><div id="primer-matr"></div></div></div>
+</div>
+
+<div class="list">
+  <h2>Пример: таблица Дейкстры</h2>
+  <p class="podpis">Обведено — зафиксировано: и число, и вершина в шапке таблицы.</p>
+  <div class="tri" id="primer-tablicy"></div>
+</div>
+
+<div class="list">
+  <h2>Инструкция по шагам (ДРАКОН-схема)</h2>
+  <div id="shema"></div>
+</div>
+
+<div class="list" id="list-z12"><h2>Задачи</h2></div>
+<div class="list" id="list-z34"><h2>Задачи (продолжение)</h2></div>
+
+<script src="../../lib/drakonwidget/drakonwidget.js"></script>
+<script src="../../lib/drakon-shema/drakon-shema.js"></script>
+<script src="../../lib/grafy-seti/grafy-seti.js"></script>
+<script src="dannye.js"></script>
+<script src="tekst.js"></script>
+<script>
+(function () {
+  'use strict';
+  var D = window.DANNYE_URKA, T = window.TEKST_URKA, G = window.GrafySeti;
+  function el(id) { return document.getElementById(id); }
+  function dobavit(roditel, teg, tekst, klass) { var e = document.createElement(teg); if (klass) e.className = klass; e.textContent = tekst; roditel.appendChild(e); return e; }
+  function vopros(z, k) { return k === 'vse' ? { vid: 'vse' } : { vid: k, x: z.otvety[k][0] }; }
+  function imya(z, q) { return q.k === 'vse' ? q.imya : q.k === 'bez' ? 'Без ' + z.otvety.bez[0] : 'Через ' + z.otvety.cherez[0]; }
+  function konec(z, q) { var sh = G.shagiDejkstry(z, vopros(z, q.k)); return sh[sh.length - 1].sost; }
+  function razbor() {
+    var r = el('razbor'), ol = dobavit(r, 'ol', '');
+    T.obyasnenie.slice(0, 1).forEach(function (a) { r.insertBefore(dobavit(r, 'p', a), ol); });
+    T.sposob.forEach(function (a) { dobavit(ol, 'li', a); });
+    [T.bez, T.cherez].forEach(function (p) { var a = dobavit(r, 'p', ''); dobavit(a, 'b', p[0] + ' '); a.appendChild(document.createTextNode(p[1])); });
+  }
+  function primerTablicy() {
+    T.voprosy.forEach(function (q) {
+      var b = dobavit(el('primer-tablicy'), 'div', ''); dobavit(b, 'h3', imya(D.primer, q) + ' — ответ ' + (q.k === 'vse' ? D.primer.otvety.vse : D.primer.otvety[q.k][1]));
+      b.insertAdjacentHTML('beforeend', G.tablicaDejkstry(D.primer, konec(D.primer, q)));
+    });
+  }
+  function zadacha(roditel, z, n) {
+    var b = dobavit(roditel, 'div', '', 'zadacha'), d = dobavit(b, 'div', '', 'dva');
+    dobavit(b, 'h3', 'Задача ' + n + '. ' + T.vid[z.vid]); b.insertBefore(b.lastChild, d);
+    d.insertAdjacentHTML('beforeend', '<div>' + (z.vid === 'tablica' ? G.matricaVesov(z) : G.svgDejkstry(z)) + '</div><div>' + G.tablicaDejkstry(z, G.pustoeDejkstry(9)) + '</div>');
+    var ol = dobavit(b, 'ol', '');
+    T.voprosy.forEach(function (q) { var li = dobavit(ol, 'li', q.tekst(z)); dobavit(li, 'span', '', 'linija'); });
+  }
+  el('nazvanie').textContent = T.nazvanie; el('podzagolovok').textContent = T.podzagolovok;
+  razbor();
+  el('primer-podpis').textContent = T.obyasnenie[1] + ' ' + T.primer;
+  el('primer-shema').innerHTML = G.svgDejkstry(D.primer);
+  el('matr-podpis').textContent = T.matrica; el('primer-matr').innerHTML = G.matricaVesov(D.primer);
+  primerTablicy();
+  DrakonShema.pokazat(el('shema'), T.shema);
+  D.zadachi.forEach(function (z, i) { zadacha(el(i < 2 ? 'list-z12' : 'list-z34'), z, i + 1); });
+})();
+</script>
+</body>
+</html>

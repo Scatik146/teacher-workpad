@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>{{zagolovok_razdatki}}</title>
+<link rel="stylesheet" href="{{lib}}/prog-urok/stil.css?v={{v}}">
+</head>
+<body>
+<main class="list">
+  <div class="ne-pechatat ryad">
+    <button type="button" id="k-pechat">Печать</button>
+    <label><input type="checkbox" id="g-usloviya" checked> условия и тесты</label>
+    <label><input type="checkbox" id="g-razbory" checked> разборы</label>
+    <span class="tusk">Что не отмечено — не печатается. Ответов здесь нет: они в листе учителя.</span>
+  </div>
+  <section id="usloviya">
+    <h1>{{shapka_razdatki}}</h1>
+{{vvedenie_razdatki}}
+    <div id="spisok-uslovij"></div>
+  </section>
+  <section id="razbory" class="stranica">
+    <h1>Разборы задач</h1>
+    <div id="spisok-razborov"></div>
+  </section>
+</main>
+<script src="{{lib}}/slova/slova.js"></script>
+<script src="tekst.js?v={{v}}"></script>
+{{svoi}}<script src="{{lib}}/prog-urok/razdatka.js?v={{v}}"></script>
+</body>
+</html>

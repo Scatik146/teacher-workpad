@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Чат модератора — доска</title>
+<link rel="stylesheet" href="doska.css?v=2026-12-15-4">
+</head>
+<body>
+<main class="doska">
+  <section class="chat" aria-label="Чат">
+    <header class="chat-shapka"><span class="avatarka">5Ю</span><h1 id="d-nazvanie"></h1></header>
+    <p class="zakrep" id="d-zakrep" hidden></p>
+    <div class="lenta" id="d-lenta" aria-live="polite"></div>
+    <footer class="chat-niz">
+      <button type="button" class="glav" id="d-dalshe"></button>
+      <span class="schet" id="d-schet"></span>
+      <button type="button" class="vtor" id="d-klyuch"></button>
+    </footer>
+  </section>
+  <aside class="bok">
+    <h2 id="d-shagi-z"></h2>
+    <ol class="shagi" id="d-shagi"></ol>
+    <h2 id="d-lestnica-z"></h2>
+    <ol class="shagi lestnica" id="d-lestnica"></ol>
+    <h2 id="d-priznaki-z"></h2>
+    <ul class="priznaki" id="d-priznaki"></ul>
+    <h2 id="d-chek-z"></h2>
+    <ol class="chek" id="d-chek"></ol>
+    <form class="vpisat" id="d-forma"><input id="d-pravilo" autocomplete="off"><button type="submit" class="vtor" id="d-vpisat"></button></form>
+  </aside>
+</main>
+<div class="okno" id="d-okno" hidden>
+  <div class="okno-telo">
+    <h2 id="d-okno-z"></h2>
+    <ol id="d-okno-spisok"></ol>
+    <button type="button" class="glav" id="d-zakryt"></button>
+  </div>
+</div>
+<script src="../../lib/menu-ekranov/menu-ekranov.js"></script>
+<script src="../../lib/slova/slova.js"></script>
+<script src="tekst.js?v=2026-12-15-4"></script>
+<script src="doska.js?v=2026-12-15-4"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Пути в сети — графы, 9 класс</title>
+<link rel="stylesheet" href="../../lib/grafy-seti/grafy-seti.css">
+<link rel="stylesheet" href="urok.css">
+</head>
+<body>
+<header class="shapka"><h1 id="zagolovok">Пути в сети</h1><span id="nomer"></span></header>
+
+<section class="ekran" id="start">
+  <div class="centr">
+    <h2>Пути в сети</h2>
+    <p id="podzagolovok"></p>
+    <p><button type="button" class="glav" id="k-nachat">Начать</button>
+       <button type="button" id="k-zanovo">Новая смена / начать заново</button></p>
+  </div>
+</section>
+
+<section class="ekran" id="obyasnenie" hidden>
+  <div class="dva">
+    <div class="tekst" id="t-obyasnenie"></div>
+    <div class="ris" id="r-obyasnenie"></div>
+  </div>
+</section>
+
+<section class="ekran" id="primer" hidden>
+  <p id="t-primer"></p>
+  <div class="vkladki" id="v-primer"></div>
+  <div class="gs-trtekst" id="primer-tekst"></div>
+  <div class="knopki-shagov" id="primer-knopki"></div>
+  <div id="primer-set"></div>
+</section>
+
+<section class="ekran" id="drakon" hidden>
+  <h2>Инструкция по шагам</h2>
+  <div id="drakon-shema"></div>
+</section>
+
+<section class="ekran" id="z1" hidden></section>
+<section class="ekran" id="z2" hidden></section>
+<section class="ekran" id="z3" hidden></section>
+<section class="ekran" id="z4" hidden></section>
+
+<section class="ekran" id="itog" hidden>
+  <div class="centr">
+    <h2>Итог</h2>
+    <p id="itog-tekst"></p>
+    <table id="itog-tablica"></table>
+    <p><a href="razdatka.html" target="_blank">Раздатка для печати</a></p>
+  </div>
+</section>
+
+<nav class="niz"><button type="button" id="k-nazad">◀ Назад</button><button type="button" class="glav" id="k-dalshe">Дальше ▶</button></nav>
+
+<script src="../../lib/menu-ekranov/menu-ekranov.js"></script>
+<script src="../../lib/slova/slova.js"></script>
+<script src="../../lib/drakonwidget/drakonwidget.js"></script>
+<script src="../../lib/drakon-shema/drakon-shema.js"></script>
+<script src="../../lib/grafy-seti/grafy-seti.js"></script>
+<script src="dannye.js"></script>
+<script src="tekst.js"></script>
+<script src="urok.js"></script>
+</body>
+</html>

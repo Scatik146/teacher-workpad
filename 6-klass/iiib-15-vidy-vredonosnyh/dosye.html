@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>Досье «Спасите компьютер» — ИИИБ, 6 класс, урок 15 (А4, 2 стороны)</title>
+<style>
+:root { --chernila: #17242b; --tusk: #52646d; --liniya: #8fa3a6; --akcent: #0f6e78; --fon: #e6f1f1; --shrift: "Segoe UI", Roboto, Arial, sans-serif; }
+@page { size: A4 portrait; margin: 11mm; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #d9e0e0; color: var(--chernila); font: 11.5pt/1.32 var(--shrift); }
+.bar { position: sticky; top: 0; z-index: 5; display: flex; gap: 14px; align-items: center; padding: 8px 16px; background: #14202a; color: #eef3f4; }
+.bar button { font: inherit; background: #7fd0d6; color: #14202a; border: 0; border-radius: 8px; padding: 5px 14px; font-weight: 700; cursor: pointer; }
+.list { width: 188mm; margin: 12px auto; background: #fff; padding: 8mm; display: flex; flex-direction: column; gap: 4mm; }
+.shapka { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid var(--akcent); padding-bottom: 2mm; }
+h1 { font-size: 16pt; margin: 0; color: var(--akcent); }
+h2 { font-size: 13pt; margin: 0 0 1.5mm; color: var(--akcent); }
+p, ol, ul { margin: 0; }
+.tusk { color: var(--tusk); }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid var(--liniya); padding: 1.6mm 2mm; text-align: left; vertical-align: middle; }
+th { background: var(--fon); font-size: 10.5pt; }
+#dosye td { height: 18mm; }
+#dosye th:nth-child(2), #dosye th:nth-child(3) { width: 22mm; }
+#dosye th:nth-child(5) { width: 52mm; }
+#dosye td:first-child { font-weight: 700; }
+.bukva { font-weight: 800; color: var(--akcent); font-size: 14pt; text-align: center; width: 10mm; }
+.lenta { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2mm; }
+.veha { border: 1px solid var(--liniya); border-radius: 2mm; padding: 2mm; display: grid; gap: 1mm; }
+.veha b { color: var(--akcent); }
+.veha .zachem { border-bottom: 1px solid var(--chernila); height: 8mm; }
+#cheklist { list-style: none; padding: 0; display: grid; gap: 1.4mm; }
+#cheklist li::before { content: "☐ "; font-size: 13pt; }
+#podskazki { padding-left: 6mm; }
+.podskazki { border-top: 2px dashed var(--liniya); padding-top: 2mm; }
+.vybor { white-space: nowrap; width: 22mm; text-align: center; }
+.novaya { break-before: page; }
+@media print {
+  html, body { background: #fff; }
+  .bar { display: none; }
+  .list { margin: 0; width: auto; padding: 0; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+<div class="bar"><button id="pechat" type="button">Печать (А4)</button><span>Один лист на пару, с двух сторон</span></div>
+<main>
+<section class="list">
+  <div class="shapka"><h1>Досье «Спасите компьютер»</h1><span class="tusk">Сыщики: ______________________________</span></div>
+  <div>
+    <h2>1. Карточки признаков</h2>
+    <table id="karty"></table>
+  </div>
+  <div>
+    <h2>2. Досье: найдите букву и улику</h2>
+    <table id="dosye"><tr><th>Вид</th><th>Буква признака</th><th>№ улики на доске</th><th>Алиса ответила так же? Да / нет, что не так</th><th>Кому это выгодно</th></tr></table>
+  </div>
+  <div>
+    <h2>3. Зачем их создавали</h2>
+    <p class="tusk">Впишите: деньги, наука, опыт, ошибка, шутка.</p>
+    <div class="lenta" id="lenta"></div>
+  </div>
+</section>
+<section class="list novaya">
+  <div>
+    <h2>4. Найди выдумку</h2>
+    <p class="tusk">Каждый решает сам: первый сыщик обводит в столбце 1, второй — в столбце 2. П — правда, В — выдумка.</p>
+    <table id="vydumki"><tr><th></th><th>Утверждение</th><th>1</th><th>2</th></tr></table>
+  </div>
+  <div>
+    <h2>5. Щит для дома: отметьте, что уже есть</h2>
+    <ul id="cheklist"></ul>
+  </div>
+  <div>
+    <h2>6. Для быстрых</h2>
+    <div id="zvezda"></div>
+    <p>Улика № 6: ____________________________________________________________________</p>
+    <p>&nbsp;</p>
+    <p>______________________________________________________________________________</p>
+  </div>
+  <div class="podskazki">
+    <h2>Подсказки к досье</h2>
+    <p class="tusk">Застряли — читайте по одной, сверху вниз.</p>
+    <ol id="podskazki"></ol>
+  </div>
+</section>
+</main>
+<script src="tekst.js?v=202612100100"></script>
+<script src="../../lib/slova/slova.js"></script>
+<script src="dosye.js?v=202612100100"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+/* Доска: ёлка с 24 замёрзшими элементами. Цвета и размеры — переменными. */
+@font-face { font-family: "Nunito"; src: url("../../lib/fonts/nunito/Nunito-VariableFont_wght.ttf"); font-weight: 200 1000; font-display: swap; }
+:root {
+  --fon: #0f2a44;
+  --tekst: #ffffff;
+  --led: #cfe3f3;
+  --led-kraj: #ffffff;
+  --elka: #2e7d32;
+  --elka-led: #8fb3a8;
+  --stvol: #6d4c41;
+  --zvezda: #ffd54f;
+  --shrift: "Nunito", "Segoe UI", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fon); color: var(--tekst); font: 26px/1.3 var(--shrift); overflow: hidden; }
+button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+.doska { display: flex; height: 100vh; align-items: center; justify-content: center; gap: 30px; padding: 10px 24px; }
+.elka { height: 96vh; max-width: 62vw; }
+.bok { width: 34vw; }
+h1 { font-size: 46px; margin: 0 0 10px; }
+h2 { font-size: 30px; margin: 24px 0 10px; }
+.d-podskazka { font-size: 24px; opacity: .9; }
+.d-schet { font-size: 40px; font-weight: 800; }
+.d-vse { font-size: 40px; font-weight: 800; color: var(--zvezda); animation: siyat 1.2s ease-in-out 3; }
+
+.vetki { fill: var(--elka-led); stroke: var(--led-kraj); stroke-width: 3; transition: fill 1s; }
+.elka.zhivaya .vetki { fill: var(--elka); }
+.stvol { fill: var(--stvol); }
+.zvezda { fill: #9aa7b4; transition: fill 1s; }
+.elka.zhivaya .zvezda { fill: var(--zvezda); filter: drop-shadow(0 0 12px var(--zvezda)); }
+
+.element { cursor: pointer; }
+.element .zona { fill: transparent; }
+.element .telo { fill: var(--led); stroke: var(--led-kraj); stroke-width: 3; transition: fill .8s; }
+.element .blik { fill: #ffffff; opacity: .8; }
+.element.teplyj { cursor: default; }
+.element.teplyj .telo { stroke: rgba(255, 255, 255, .5); }
+.element.teplyj.ogonek .telo { filter: drop-shadow(0 0 8px #fff59d); }
+.element.ottayal { animation: ottayal 1s ease-out; transform-box: fill-box; transform-origin: center; }
+@keyframes ottayal { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
+@keyframes siyat { 50% { opacity: .5; } }
+
+.snezhinki { display: flex; flex-direction: column; gap: 10px; }
+.snezhinka { display: flex; align-items: center; gap: 14px; background: rgba(255, 255, 255, .1); border: 2px solid rgba(255, 255, 255, .4); border-radius: 16px; color: var(--tekst); padding: 8px 16px; text-align: left; font-size: 24px; }
+.snezhinka-znak { font-size: 40px; line-height: 1; }
+.snezhinka-schet { margin-left: auto; font-weight: 800; font-size: 30px; }
