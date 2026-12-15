@@ -1,3 +1,3 @@
-# SourceCraft Sites: зеркало сайта (решение учителя 29.11, 15.12). Публикуется корень репозитория.
+# SourceCraft Sites: зеркало сайта (решение учителя 29.11, 15.12). Публикуется ветка sajt — копия корня main со ссылками SourceCraft (Actions sajt.yml, 16.12).
 site:
-  ref: main
+  ref: sajt

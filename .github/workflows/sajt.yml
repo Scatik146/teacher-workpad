@@ -1,0 +1,39 @@
+name: Копия сайта для SourceCraft
+
+# GitHub Pages показывает сайт прямо из main (корень репозитория, сборки нет).
+# Эта сборка только кладёт копию со ссылками SourceCraft в ветку sajt (.sourcecraft/sites.yaml: ref: sajt).
+# Скрипты — общие, из ii-komanda/tools (sajt-sc.mjs, vetka-sajta.sh).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # ветка sajt
+
+concurrency:
+  group: sajt
+  cancel-in-progress: false
+
+jobs:
+  sajt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Сайт — весь репозиторий, как его отдаёт GitHub Pages (без .git и .github)
+        run: |
+          mkdir _site
+          tar --exclude=./.git --exclude=./.github --exclude=./_site -cf - . | tar -xf - -C _site
+      - name: Общие скрипты SourceCraft (ii-komanda)
+        uses: actions/checkout@v4
+        with:
+          repository: Scatik146/ii-komanda
+          path: .ii-komanda
+          sparse-checkout: tools
+      - name: Копия для SourceCraft — ссылки → SourceCraft, замок против утечек
+        run: node .ii-komanda/tools/sajt-sc.mjs _site _site-sc
+      - name: Копия — в ветку sajt (без перезаписи истории)
+        run: bash .ii-komanda/tools/vetka-sajta.sh
