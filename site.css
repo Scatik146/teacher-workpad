@@ -14,6 +14,9 @@ header h1 a{color:inherit;text-decoration:none}
 .toplink:hover{color:var(--amber2);border-color:var(--amber)}
 header h1 svg{width:34px;height:34px;flex:none}
 header p{margin:6px 0 0;color:var(--ink2)}
+.stendy{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;font-size:14px;color:var(--ink2)}
+.stendy a{padding:6px 16px;border-radius:9px;background:var(--amber);color:#2a1d05;font-weight:700;text-decoration:none}
+.stendy a:hover{background:var(--amber2)}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .tools + .tools{margin-top:8px}
 .tools button{padding:6px 14px;border-radius:20px;border:1px solid var(--line);background:var(--panel);color:var(--ink2);font:inherit;font-size:14px;cursor:pointer}
