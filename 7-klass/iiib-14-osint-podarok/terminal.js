@@ -43,7 +43,7 @@ function pustyeGipotezy() {
 function novoeSostoyanie() {
   var s = { ekran: 'vhod', para: '', nachalo: {}, soob: {}, strannoe: 0, smena: false, nahodki: [], profil: '', probel: '' };
   s.e1 = { prochitano: false, soglasie: '', shum: '', glaz: '' };
-  s.znaem = { fio: '', professiya: T.e2.professiya, gorod: '', zametili: '' };
+  s.znaem = { fio: '', professiya: T.e2.professiya, gorod: '', nik: '', zametili: '' };
   s.gipotezy = pustyeGipotezy();
   s.e3 = { otvety: {}, gip: '0', pismo: 'ru', kavychki: true, slovo: [null, null, null], plyus: false, minus: '', sajt: '', zapros: '' };
   s.verdikty = ['', '', ''];
@@ -457,7 +457,7 @@ function imyaDlyaZaprosa(fio, pismo) {
 
 // sobratZapros: запрос из конструктора: имя (в кавычках?), слово (+?), site:, минус-слова в конце
 function sobratZapros() {
-  var k = S.e3, fio = imyaDlyaZaprosa(String(S.znaem.fio || '').trim(), k.pismo || 'ru'), slovo = String(slovoGipotezy(Number(k.gip)) || '').trim();
+  var k = S.e3, fio = imyaDlyaZaprosa(String((k.pismo === 'nik' ? S.znaem.nik : S.znaem.fio) || '').trim(), k.pismo || 'ru'), slovo = String(slovoGipotezy(Number(k.gip)) || '').trim();
   var chasti = [k.kavychki && fio ? '"' + fio + '"' : fio];
   if (slovo) { chasti.push((k.plyus ? '+' : '') + slovo); }
   if (String(k.sajt).trim()) { chasti.push('site:' + String(k.sajt).trim().replace(/^[a-z]+:\/\//i, '').split('/')[0]); }
@@ -493,7 +493,8 @@ function spisokGipotez() {
 function postroitKonstruktor(telo) {
   var k = S.e3, forma = polozhit(telo, sozdat('fieldset', 'forma'));
   polozhit(forma, vybor(T.e3.kGip, spisokGipotez(), k.gip, function (v) { k.gip = v; pokazatEkran('e3'); }));
-  polozhit(forma, vybor(T.e3.kPismo, T.e3.pisma.map((p) => ({ znachenie: p.id, tekst: p.tekst })), k.pismo || 'ru', function (v) { k.pismo = v; }));
+  polozhit(forma, vybor(T.e3.kPismo, T.e3.pisma.map((p) => ({ znachenie: p.id, tekst: p.tekst })), k.pismo || 'ru', function (v) { k.pismo = v; pokazatEkran('e3'); }));
+  if (k.pismo === 'nik') { polozhit(forma, pole(T.e3.kNik, S.znaem.nik, function (v) { S.znaem.nik = v; })); }
   polozhit(forma, galochka(T.e3.kKavychki, k.kavychki, function (v) { k.kavychki = v; }));
   polozhit(forma, pole(T.e3.kSlovo, slovoGipotezy(Number(k.gip)), function (v) { k.slovo[Number(k.gip)] = v; }));
   polozhit(forma, galochka(T.e3.kPlyus, k.plyus, function (v) { k.plyus = v; }));
