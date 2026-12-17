@@ -495,8 +495,15 @@ function sobratZapros() {
 function kopirovatZapros() {
   var zapros = sobratZapros();
   var bufer = navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(zapros) : Promise.reject();
-  bufer.then(() => skazat(T.e3.skopirovano, 'dannye'), () => skazat(T.e3.neSkopirovano, 'otkaz'));
+  bufer.then(() => skazat(T.e3.skopirovano, 'dannye'), () => skazat(T.e3.neSkopirovano, 'otkaz')).then(pokazatDalshe);
   return zapros;
+}
+
+// pokazatDalshe: докрутить экран до кнопки «Дальше»
+function pokazatDalshe() {
+  var mesto = chast(S.ekran, 'dalshe-mesto');
+  mesto.scrollIntoView({ block: 'end', behavior: 'smooth' });
+  return mesto;
 }
 
 // galochka: флажок с подписью; щелчок пишет в состояние
