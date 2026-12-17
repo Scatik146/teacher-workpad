@@ -1,0 +1,50 @@
+/* «Курс молодого бойца OSINT» — терминал начала 70-х: янтарь на чёрном, шрифт VT220.
+   Образец стиля — 8-klass/iiib-11-shifry-koshka-myshka (зелёный терминал). По-прологовски: селектор → свойства. */
+@font-face { font-family: 'VT220'; src: url('../../lib/fonts/glass-tty-vt220/Glass_TTY_VT220.ttf'); font-display: swap; }
+:root {
+  --fon: #0a0700; --yantar: #ffb000; --yantar2: #a86f00; --tusk: #6b4a00; --lin: #4d3500;
+  --krasn: #ff5a4a; --zel: #7dff8a; --sin: #8ad4ff; --r: 6px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fon); color: var(--yantar); font: 21px/1.35 'VT220', Consolas, 'Courier New', monospace; text-shadow: 0 0 3px rgba(255, 176, 0, .45); }
+.status { position: sticky; top: 0; z-index: 5; display: flex; gap: 22px; flex-wrap: wrap; align-items: center; padding: 6px 16px; background: #140e00; border-bottom: 1px solid var(--lin); font-size: 18px; }
+.status .perebor { color: var(--krasn); }
+.tusk { color: var(--yantar2); }
+.crt { max-width: 1100px; margin: 0 auto; padding: 12px 16px 40px; }
+h1 { font-size: 32px; line-height: 1.2; margin: 6px 0 12px; }
+.stroka { margin: 4px 0; white-space: pre-wrap; }
+.zadanie { color: var(--sin); margin-top: 14px; }
+.dannye { color: var(--zel); }
+.otkaz { color: var(--krasn); }
+.shtamp { display: inline-block; color: var(--krasn); border: 3px double var(--krasn); padding: 2px 12px; transform: rotate(-3deg); letter-spacing: 3px; }
+.smena { color: var(--fon); background: var(--yantar); padding: 2px 8px; }
+.zvezda { color: var(--zel); margin-top: 12px; }
+pre { font: inherit; white-space: pre-wrap; margin: 0 0 10px; }
+.brif { border: 1px solid var(--lin); border-radius: var(--r); padding: 10px 12px; background: #000; min-height: 120px; cursor: pointer; }
+.json { font-size: 16px; color: var(--sin); border: 1px dashed var(--lin); padding: 8px; }
+.pole { display: block; margin: 8px 0; }
+.pole .podpis { display: block; color: var(--yantar2); font-size: 18px; }
+input, select { font: inherit; background: #000; color: var(--yantar); border: 1px solid var(--yantar2); border-radius: 4px; padding: 3px 8px; width: 100%; max-width: 900px; }
+input[type='checkbox'] { width: auto; }
+button { font: inherit; cursor: pointer; border: 1px solid var(--yantar2); background: #1c1300; color: var(--yantar); border-radius: 4px; padding: 4px 12px; margin: 3px 6px 3px 0; }
+button:hover { background: #2a1d00; }
+button:disabled { opacity: .35; cursor: default; }
+button.glav { background: var(--yantar); color: var(--fon); border-color: var(--yantar); text-shadow: none; }
+button.tiho { border-style: dashed; font-size: 17px; }
+button.shag { display: block; text-align: left; width: 100%; }
+button.znak.vybran { background: var(--zel); color: var(--fon); border-color: var(--zel); }
+button.strannoe { margin-left: auto; color: var(--krasn); border-color: var(--krasn); }
+.dalshe { margin-top: 18px; }
+.plan { margin: 6px 0 10px; padding-left: 34px; color: var(--zel); }
+fieldset { border: 1px solid var(--lin); border-radius: var(--r); margin: 10px 0; padding: 6px 12px; }
+legend { color: var(--sin); }
+.operatory { border-collapse: collapse; margin: 6px 0; font-size: 19px; }
+.operatory th, .operatory td { border: 1px solid var(--lin); padding: 3px 8px; text-align: left; vertical-align: top; }
+.operatory th { color: var(--zel); white-space: nowrap; }
+.operatory .primer { color: var(--yantar2); }
+.situaciya, .verdikt { border-left: 3px solid var(--lin); padding-left: 10px; margin: 8px 0; }
+.galochka { margin-right: 16px; }
+.kartochka { margin: 10px 0; }
+.okno { position: fixed; inset: 0; z-index: 10; background: rgba(0, 0, 0, .8); display: flex; align-items: center; justify-content: center; }
+.okno[hidden] { display: none; }
+.okno-ramka { max-width: 640px; border: 3px double var(--krasn); background: #000; padding: 18px 22px; color: var(--krasn); }
