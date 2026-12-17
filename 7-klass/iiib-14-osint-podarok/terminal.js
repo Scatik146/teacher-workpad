@@ -303,6 +303,7 @@ function postroitE1(telo) {
   var stroki = T.e1.brifing.concat(['', 'ПРАВИЛА КУРСА:'], T.e1.pravila.map((p, i) => (i + 1) + '. ' + p));
   var vvod = polozhit(telo, sozdat('div', 'vvod'));
   vvod.hidden = true;
+  polozhit(vvod, stroka(T.e1.nuzhno, 'nedostaet'));
   polozhit(vvod, pole(T.e1.soglasie, S.e1.soglasie, function (v) { S.e1.soglasie = v; }, 'ДА'));
   polozhit(vvod, stroka(T.e1.proba, 'zadanie'));
   polozhit(vvod, pole(T.e1.sprosShum, S.e1.shum, function (v) { S.e1.shum = v; }, '0–10'));
@@ -332,6 +333,7 @@ function pokazatPlan() {
 function shapkaEkrana(telo, id) {
   var t = T[id];
   if (t.shag) { polozhit(telo, stroka(t.shag, 'shag-plana')); }
+  if (t.nuzhno) { polozhit(telo, stroka(t.nuzhno, 'nedostaet')); }
   if (t.obyasnenie) { polozhit(telo, stroka(t.obyasnenie)); }
   if (t.primer) { polozhit(telo, stroka(t.primer, 'primer')); }
   return telo;
