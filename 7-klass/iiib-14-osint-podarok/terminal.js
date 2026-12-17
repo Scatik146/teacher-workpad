@@ -2,8 +2,9 @@
    Код по-фортовски. Общие слова — lib/slova/slova.js; тексты — tekst.js; ДРАКОН-лист — drakon-list-kod.md.
    Экран = section#id: .telo (строится при показе), .otklik (ответы терминала — данные, не оценки), .dalshe-mesto.
    Состояние S: {ekran, para, nachalo {id экрана: время входа, мс}, soob {id: {klass, tekst}}, strannoe — сколько раз,
-     e1 {prochitano, soglasie, shum, glaz}, plan {poryadok [номера шагов], sobrano [номера], prinyat},
-     gipotezy [{g, priznak, instr} × 3], e3 {otvety {номер ситуации: знак}, zapros}, smena — показана ли,
+     e1 {prochitano, soglasie, shum, glaz}, znaem {fio, professiya, gorod, zametili} — зацепки,
+     gipotezy [{u — id увлечения, svoe, priznak — номер} × 3],
+     e3 {otvety {номер ситуации: знак}, gip, kavychki, slovo [× 3, null — из увлечения], plyus, minus, sajt, zapros}, smena — показана ли,
      nahodki [{gip — номер гипотезы, chto, gde, uver 1–3, priznaki [строки], tyozka}],
      verdikty [id вердикта × 3], profil, probel, e6 {prochitano, podarok, dokaz [номер, номер], sohraneno}} */
 (function () {
@@ -32,9 +33,9 @@ function peremeshat(n) {
   return spisok;
 }
 
-// pustyeGipotezy: три пустые гипотезы
+// pustyeGipotezy: три пустые гипотезы: увлечение (id), своё увлечение, признак (номер)
 function pustyeGipotezy() {
-  var g = [0, 1, 2].map(() => ({ g: '', priznak: '', instr: '' }));
+  var g = [0, 1, 2].map(() => ({ u: '', svoe: '', priznak: '' }));
   return g;
 }
 
@@ -42,9 +43,9 @@ function pustyeGipotezy() {
 function novoeSostoyanie() {
   var s = { ekran: 'vhod', para: '', nachalo: {}, soob: {}, strannoe: 0, smena: false, nahodki: [], profil: '', probel: '' };
   s.e1 = { prochitano: false, soglasie: '', shum: '', glaz: '' };
-  s.plan = { poryadok: peremeshat(T.e2.shagi.length), sobrano: [], prinyat: false };
+  s.znaem = { fio: '', professiya: T.e2.professiya, gorod: '', zametili: '' };
   s.gipotezy = pustyeGipotezy();
-  s.e3 = { otvety: {}, zapros: '' };
+  s.e3 = { otvety: {}, gip: '0', kavychki: true, slovo: [null, null, null], plyus: false, minus: '', sajt: '', zapros: '' };
   s.verdikty = ['', '', ''];
   s.e6 = { prochitano: false, podarok: '', dokaz: ['', ''], sohraneno: false };
   return s;
@@ -173,9 +174,15 @@ function soglasieDa() {
   return da;
 }
 
-// gipotezyGotovy: у всех трёх гипотез заполнены три поля
+// gipotezaGotova: выбрано увлечение (своё — написано) и признак
+function gipotezaGotova(g) {
+  var da = !!g.u && g.priznak !== '' && (g.u !== 'svoe' || zapolneno(g.svoe));
+  return da;
+}
+
+// gipotezyGotovy: все три гипотезы готовы
 function gipotezyGotovy() {
-  var da = S.gipotezy.every((g) => zapolneno(g.g) && zapolneno(g.priznak) && zapolneno(g.instr));
+  var da = S.gipotezy.every(gipotezaGotova);
   return da;
 }
 
@@ -208,7 +215,7 @@ function nahodkiGipotezy(g, pusto) {
 var GOTOVO = {
   vhod: () => !!S.para,
   e1: () => soglasieDa() && shumVeren() && zapolneno(S.e1.glaz),
-  e2: () => S.plan.prinyat && gipotezyGotovy(),
+  e2: () => zapolneno(S.znaem.fio) && gipotezyGotovy() && gipotezyRazny(),
   e3: () => situaciiReshenyVse() && estOperator(S.e3.zapros),
   e4: () => S.nahodki.length >= T.e4.min,
   e5: () => S.verdikty.every(Boolean) && zapolneno(S.profil) && zapolneno(S.probel),
@@ -231,16 +238,17 @@ function otklikE1() {
   return stroki;
 }
 
-// otklikE3: запрос без оператора
+// otklikE3: готовая строка запроса; нет оператора — подсказка
 function otklikE3() {
   var stroki = [];
-  if (zapolneno(S.e3.zapros) && !estOperator(S.e3.zapros)) { stroki.push(otvet(T.e3.bezOperatora, 'otkaz')); }
-  if (estOperator(S.e3.zapros)) { stroki.push(otvet(T.e3.zapisan, 'dannye')); }
+  S.e3.zapros = sobratZapros();
+  if (S.e3.zapros) { stroki.push(otvet(podstavit(T.e3.gotovo, { z: S.e3.zapros }), 'zapros')); }
+  if (S.e3.zapros && !estOperator(S.e3.zapros)) { stroki.push(otvet(T.e3.bezOperatora, 'otkaz')); }
   return stroki;
 }
 
 // OTKLIK: ответы терминала, которые зависят от введённого
-var OTKLIK = { e1: otklikE1, e3: otklikE3 };
+var OTKLIK = { e1: otklikE1, e2: otklikE2, e3: otklikE3 };
 
 // obnovit: ответы терминала и кнопка «дальше» открытого экрана
 function obnovit() {
@@ -249,6 +257,7 @@ function obnovit() {
   if (S.soob[id]) { stroki.unshift(S.soob[id]); }
   mesto.textContent = '';
   stroki.forEach(function (s) { polozhit(mesto, stroka(s.tekst, s.klass)); });
+  if (id === 'e3' && estOperator(S.e3.zapros)) { polozhit(mesto, knopkaKopirovat()); }
   if (knopka) { knopka.disabled = !GOTOVO[id](); }
   return id;
 }
@@ -290,76 +299,100 @@ function postroitE1(telo) {
   return telo;
 }
 
-// vzyatShag: на место m — шаг n; тот — встаёт и терминал называет его; рано — объясняет почему, собранное остаётся
-function vzyatShag(n) {
-  var m = S.plan.sobrano.length, verno = n === m;
-  if (verno) { S.plan.sobrano.push(n); }
-  S.plan.prinyat = S.plan.sobrano.length === T.e2.shagi.length;
-  if (verno && !S.plan.prinyat) { skazat(podstavit(T.e2.verno, { m: m + 1, tekst: T.e2.shagi[n].tekst }), 'dannye'); }
-  if (S.plan.prinyat) { skazat(T.e2.plan_prinyat, 'dannye'); }
-  if (!verno) { skazat(podstavit(T.e2.rano, { pochemu: T.e2.shagi[n].rano }), 'otkaz'); }
-  pokazatEkran('e2');
-  return verno;
+// strokiPlana: план строками; шаги экрана id — со стрелкой «вы здесь»
+function strokiPlana(id) {
+  var stroki = [T.plan.zagolovok];
+  T.plan.shagi.forEach((s, i) => stroki.push((s.ekran === id ? T.plan.zdes : '   ') + (i + 1) + '. ' + s.tekst));
+  stroki.push('', T.plan.nol);
+  return stroki;
 }
 
-// spisokPlana: собранные шаги нумерованным списком; план целиком — и правило нуля
-function spisokPlana(roditel) {
-  var spisok = polozhit(roditel, sozdat('ol', 'plan'));
-  S.plan.sobrano.forEach((n) => polozhit(spisok, sozdat('li', '', T.e2.shagi[n].tekst)));
-  if (S.plan.prinyat) { polozhit(roditel, stroka(T.e2.nol, 'zadanie')); }
-  return spisok;
-}
-
-// postroitPlan: вступление, собранное, вопрос места и оставшиеся шаги кнопками
-function postroitPlan(telo) {
-  T.e2.vvod.forEach((s) => polozhit(telo, stroka('> ' + s)));
-  spisokPlana(telo);
-  var m = S.plan.sobrano.length;
-  if (!S.plan.prinyat) { polozhit(telo, stroka(podstavit(T.e2.mesto, { m: m + 1, vopros: T.e2.shagi[m].vopros }), 'zadanie')); }
-  var ostalos = polozhit(telo, sozdat('div', 'shagi'));
-  S.plan.poryadok.filter((n) => S.plan.sobrano.indexOf(n) < 0).forEach((n) => polozhit(ostalos, knopkaShaga(n)));
-  return telo;
-}
-
-// knopkaShaga: кнопка шага плана n
-function knopkaShaga(n) {
-  var b = Slova.knopka(T.e2.shagi[n].tekst, function () { vzyatShag(n); }, 'shag');
-  return b;
-}
-
-// pokazatPlan: план курса в окне — с любого экрана после экрана 2
+// pokazatPlan: план в окне — с любого экрана
 function pokazatPlan() {
-  var stroki = S.plan.prinyat ? T.e2.shagi.map((s, i) => (i + 1) + '. ' + s.tekst).concat(['', T.e2.nol]) : [T.e2.vvod[0]];
+  var stroki = strokiPlana(S.ekran);
   el('okno-tekst').textContent = stroki.join('\n');
   el('okno').hidden = false;
   return stroki;
 }
 
-// postroitGipotezy: три строки «гипотеза → признак → инструмент»
-function postroitGipotezy(telo) {
-  polozhit(telo, stroka(T.e2.zagolovokGip, 'zadanie'));
-  S.gipotezy.forEach((g, i) => ryadGipotezy(telo, g, i));
+// shapkaEkrana: шаг плана, объяснение и пример экрана id (что есть в tekst.js)
+function shapkaEkrana(telo, id) {
+  var t = T[id];
+  if (t.shag) { polozhit(telo, stroka(t.shag, 'shag-plana')); }
+  if (t.obyasnenie) { polozhit(telo, stroka(t.obyasnenie)); }
+  if (t.primer) { polozhit(telo, stroka(t.primer, 'primer')); }
   return telo;
 }
 
-// polePolya: поле гипотезы g по описанию p {id, podpis, primer}
-function polePolya(g, p) {
-  var blok = pole(p.podpis, g[p.id], function (v) { g[p.id] = v; }, p.primer);
-  return blok;
+// uvlechenie: увлечение по id из списка или undefined
+function uvlechenie(id) {
+  var u = T.e2.uvlecheniya.filter((x) => x.id === id)[0];
+  return u;
 }
 
-// ryadGipotezy: гипотеза i — три поля
+// tekstGipotezy: гипотеза i словами: «УВЛЕКАЕТСЯ: …»
+function tekstGipotezy(i) {
+  var g = S.gipotezy[i], u = uvlechenie(g.u), imya = '?';
+  if (u) { imya = u.tekst; }
+  if (g.u === 'svoe') { imya = String(g.svoe).toUpperCase(); }
+  var tekst = podstavit(T.e2.gipTekst, { u: imya });
+  return tekst;
+}
+
+// gipotezyRazny: три выбранных увлечения не повторяются (своё сравнивается по тексту)
+function gipotezyRazny() {
+  var klyuchi = S.gipotezy.map((g) => g.u === 'svoe' ? 'svoe:' + String(g.svoe).trim().toLowerCase() : g.u);
+  var da = klyuchi.every((k, i) => klyuchi.indexOf(k) === i);
+  return da;
+}
+
+// otklikE2: гипотезы повторяются
+function otklikE2() {
+  var stroki = [];
+  if (gipotezyGotovy() && !gipotezyRazny()) { stroki.push(otvet(T.e2.raznye, 'otkaz')); }
+  return stroki;
+}
+
+// postroitZnaem: что пара уже знает об объекте — зацепки
+function postroitZnaem(telo) {
+  polozhit(telo, stroka(T.e2.znaemZag, 'zadanie'));
+  polozhit(telo, stroka(T.e2.znaemPrimer, 'primer'));
+  T.e2.znaem.forEach((p) => polozhit(telo, pole(p.podpis, S.znaem[p.id], function (v) { S.znaem[p.id] = v; }, p.primer)));
+  return telo;
+}
+
+// spisokUvlechenij: варианты увлечений для выпадающего списка
+function spisokUvlechenij() {
+  var v = [{ znachenie: '', tekst: T.e2.vybrat }].concat(T.e2.uvlecheniya.map((u) => ({ znachenie: u.id, tekst: u.tekst })));
+  return v;
+}
+
+// spisokPriznakov: варианты признаков для выпадающего списка
+function spisokPriznakov() {
+  var v = [{ znachenie: '', tekst: T.e2.vybrat }].concat(T.e2.priznaki.map((p, i) => ({ znachenie: String(i), tekst: p })));
+  return v;
+}
+
+// ryadGipotezy: гипотеза i — увлечение (своё — полем), признак
 function ryadGipotezy(telo, g, i) {
   var ryad = polozhit(telo, sozdat('fieldset', 'gipoteza'));
   polozhit(ryad, sozdat('legend', '', 'H' + (i + 1)));
-  T.e2.polya.forEach((p) => polozhit(ryad, polePolya(g, p)));
+  polozhit(ryad, vybor(podstavit(T.e2.gip, { n: i + 1 }), spisokUvlechenij(), g.u, function (v) { g.u = v; pokazatEkran('e2'); }));
+  if (g.u === 'svoe') { polozhit(ryad, pole(T.e2.svoe, g.svoe, function (v) { g.svoe = v; })); }
+  polozhit(ryad, vybor(podstavit(T.e2.priznak, { n: i + 1 }), spisokPriznakov(), g.priznak, function (v) { g.priznak = v; }));
   return ryad;
 }
 
-// postroitE2: план, после его принятия — гипотезы
+// postroitE2: шаги плана 1–3 — зацепки, три гипотезы, признаки
 function postroitE2(telo) {
-  postroitPlan(telo);
-  if (S.plan.prinyat) { postroitGipotezy(telo); }
+  shapkaEkrana(telo, 'e2');
+  polozhit(telo, stroka(T.e2.primerObekt, 'primer'));
+  postroitZnaem(telo);
+  polozhit(telo, stroka(T.e2.gipZag, 'zadanie'));
+  polozhit(telo, stroka(T.e2.gipPrimer, 'primer'));
+  polozhit(telo, stroka(T.e2.priznakZag, 'zadanie'));
+  polozhit(telo, stroka(T.e2.priznakPrimer, 'primer'));
+  S.gipotezy.forEach((g, i) => ryadGipotezy(telo, g, i));
   dalshe('e2', T.e2.dalshe);
   return telo;
 }
@@ -389,16 +422,85 @@ function knopkaZnaka(i, z) {
   return b;
 }
 
-// postroitE3: справка операторов, ситуации, запрос пары
+// slovoGipotezy: слово для запроса по гипотезе i — своё, если пара поменяла, иначе из увлечения
+function slovoGipotezy(i) {
+  var g = S.gipotezy[i], u = uvlechenie(g.u), slovo = '';
+  if (u) { slovo = u.slovo; }
+  if (g.u === 'svoe') { slovo = String(g.svoe).trim().toLowerCase(); }
+  if (S.e3.slovo[i] !== undefined && S.e3.slovo[i] !== null) { slovo = S.e3.slovo[i]; }
+  return slovo;
+}
+
+// minusSlova: «тёзка футболист» → «-тёзка -футболист»
+function minusSlova(stroka) {
+  var slova = String(stroka || '').trim().split(/\s+/).filter(Boolean).map((s) => '-' + s.replace(/^-+/, ''));
+  return slova.join(' ');
+}
+
+// sobratZapros: запрос из конструктора: имя (в кавычках?), слово (+?), site:, минус-слова в конце
+function sobratZapros() {
+  var k = S.e3, fio = String(S.znaem.fio || '').trim(), slovo = String(slovoGipotezy(Number(k.gip)) || '').trim();
+  var chasti = [k.kavychki && fio ? '"' + fio + '"' : fio];
+  if (slovo) { chasti.push((k.plyus ? '+' : '') + slovo); }
+  if (String(k.sajt).trim()) { chasti.push('site:' + String(k.sajt).trim().replace(/^[a-z]+:\/\//i, '').split('/')[0]); }
+  chasti.push(minusSlova(k.minus));
+  var zapros = chasti.filter(Boolean).join(' ');
+  return zapros;
+}
+
+// kopirovatZapros: готовый запрос — в буфер обмена; не вышло — подсказка выделить руками
+function kopirovatZapros() {
+  var zapros = sobratZapros();
+  var bufer = navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(zapros) : Promise.reject();
+  bufer.then(() => skazat(T.e3.skopirovano, 'dannye'), () => skazat(T.e3.neSkopirovano, 'otkaz'));
+  return zapros;
+}
+
+// galochka: флажок с подписью; щелчок пишет в состояние
+function galochka(podpis, znachenie, zapisat) {
+  var metka = sozdat('label', 'galochka'), g = polozhit(metka, sozdat('input'));
+  g.type = 'checkbox'; g.checked = !!znachenie;
+  g.addEventListener('change', function () { zapisat(g.checked); sohranit(); obnovit(); });
+  polozhit(metka, document.createTextNode(' ' + podpis));
+  return metka;
+}
+
+// spisokGipotez: гипотезы пары для выпадающего списка
+function spisokGipotez() {
+  var v = S.gipotezy.map((g, i) => ({ znachenie: String(i), tekst: 'H' + (i + 1) + ': ' + tekstGipotezy(i) }));
+  return v;
+}
+
+// postroitKonstruktor: гипотеза, кавычки, слово, плюс, минус, сайт; строка запроса — в ответах терминала
+function postroitKonstruktor(telo) {
+  var k = S.e3, forma = polozhit(telo, sozdat('fieldset', 'forma'));
+  polozhit(forma, vybor(T.e3.kGip, spisokGipotez(), k.gip, function (v) { k.gip = v; pokazatEkran('e3'); }));
+  polozhit(forma, galochka(T.e3.kKavychki, k.kavychki, function (v) { k.kavychki = v; }));
+  polozhit(forma, pole(T.e3.kSlovo, slovoGipotezy(Number(k.gip)), function (v) { k.slovo[Number(k.gip)] = v; }));
+  polozhit(forma, galochka(T.e3.kPlyus, k.plyus, function (v) { k.plyus = v; }));
+  polozhit(forma, pole(T.e3.kMinus, k.minus, function (v) { k.minus = v; }, 'футболист'));
+  polozhit(forma, pole(T.e3.kSajt, k.sajt, function (v) { k.sajt = v; }, 'school.ru'));
+  return forma;
+}
+
+// postroitE3: шаг плана 4 — справка операторов, тренировка на Луковкине, конструктор запроса
 function postroitE3(telo) {
+  shapkaEkrana(telo, 'e3');
   polozhit(telo, stroka(T.e3.zagolovok, 'zadanie'));
   var tablica = polozhit(telo, sozdat('table', 'operatory'));
   T.e3.operatory.forEach(function (o) { var r = polozhit(tablica, sozdat('tr')); polozhit(r, sozdat('th', '', o.znak)); polozhit(r, sozdat('td', '', o.chto)); polozhit(r, sozdat('td', 'primer', o.primer)); });
   polozhit(telo, stroka(T.e3.zagolovokSit, 'zadanie'));
   T.e3.situacii.forEach(function (s, i) { postroitSituaciyu(telo, s, i); });
-  polozhit(telo, pole(T.e3.zadanie, S.e3.zapros, function (v) { S.e3.zapros = v; }));
+  polozhit(telo, stroka(T.e3.konstruktor, 'zadanie'));
+  postroitKonstruktor(telo);
   dalshe('e3', T.e3.dalshe);
   return telo;
+}
+
+// knopkaKopirovat: кнопка «скопировать запрос» под строкой запроса
+function knopkaKopirovat() {
+  var b = Slova.knopka(T.e3.kopirovat, kopirovatZapros, 'glav');
+  return b;
 }
 
 // chernovik: поля новой записи карточки (живёт до «внести»)
@@ -455,7 +557,7 @@ function galochkiPriznakov(roditel) {
 // formaZapisi: поля новой записи карточки
 function formaZapisi(roditel) {
   var forma = polozhit(roditel, sozdat('fieldset', 'forma'));
-  var gip = S.gipotezy.map((g, i) => ({ znachenie: String(i), tekst: 'H' + (i + 1) + ': ' + g.g }));
+  var gip = spisokGipotez();
   var uver = T.e4.uverennost.map((u, i) => ({ znachenie: String(i + 1), tekst: u }));
   polozhit(forma, vybor(T.e4.polya.gip, gip, chernovik.gip, function (v) { chernovik.gip = v; }));
   polozhit(forma, pole(T.e4.polya.chto, chernovik.chto, function (v) { chernovik.chto = v; }));
@@ -491,6 +593,8 @@ function postroitKartochku(telo) {
 function postroitE4(telo) {
   if (!S.smena) { S.smena = true; sohranit(); }
   polozhit(telo, stroka(T.smena, 'smena'));
+  shapkaEkrana(telo, 'e4');
+  polozhit(telo, Slova.knopka(T.e4.nazad, function () { pokazatEkran('e3'); }, 'tiho'));
   polozhit(telo, stroka(podstavit(T.e4.zagolovok, { n: T.e4.min }), 'zadanie'));
   formaZapisi(telo);
   postroitKartochku(telo);
@@ -510,7 +614,7 @@ function vynestiVerdikt(g, id) {
 // postroitVerdikt: гипотеза, данные по ней, три вердикта
 function postroitVerdikt(telo, g, i) {
   var blok = polozhit(telo, sozdat('div', 'verdikt'));
-  polozhit(blok, stroka('H' + (i + 1) + ': ' + g.g, 'zadanie'));
+  polozhit(blok, stroka('H' + (i + 1) + ': ' + tekstGipotezy(i), 'zadanie'));
   polozhit(blok, stroka(podstavit(T.e5.dannye, { n: nahodkiGipotezy(i, false), p: nahodkiGipotezy(i, true), s: istochniki(i) }), 'dannye'));
   T.e5.verdikty.forEach(function (v) { polozhit(blok, Slova.knopka(v.tekst, function () { vynestiVerdikt(i, v.id); }, S.verdikty[i] === v.id ? 'znak vybran' : 'znak')); });
   return blok;
@@ -518,6 +622,7 @@ function postroitVerdikt(telo, g, i) {
 
 // postroitE5: вердикты по трём гипотезам, профиль и пробел
 function postroitE5(telo) {
+  shapkaEkrana(telo, 'e5');
   polozhit(telo, stroka(T.e5.zagolovok, 'zadanie'));
   S.gipotezy.forEach(function (g, i) { postroitVerdikt(telo, g, i); });
   polozhit(telo, pole(T.e5.profil, S.profil, function (v) { S.profil = v; }, 'ОБЪЕКТ — ЧЕЛОВЕК, КОТОРЫЙ …'));
@@ -535,7 +640,7 @@ function nazvanieVerdikta(id) {
 // strokiDosye: досье пары строками (печать и файл)
 function strokiDosye() {
   var stroki = [podstavit(T.e6.shapka, { para: S.para || '?' }), ''];
-  S.gipotezy.forEach(function (g, i) { stroki.push('H' + (i + 1) + ': ' + g.g + ' — ' + nazvanieVerdikta(S.verdikty[i])); });
+  S.gipotezy.forEach(function (g, i) { stroki.push('H' + (i + 1) + ': ' + tekstGipotezy(i) + ' — ' + nazvanieVerdikta(S.verdikty[i])); });
   stroki.push('');
   S.nahodki.forEach(function (n, i) { stroki.push(strokaNahodki(n, i)); });
   stroki.push('', 'ПРОФИЛЬ: ' + S.profil, 'ПРОБЕЛ: ' + S.probel);
@@ -583,11 +688,14 @@ function formaPodarka(roditel) {
   [0, 1].forEach(function (k) { polozhit(forma, vybor(podstavit(T.e6.dokaz, { n: k + 1 }), varianty, S.e6.dokaz[k], function (v) { S.e6.dokaz[k] = v; })); });
   polozhit(forma, Slova.knopka(T.e6.sohranit, sohranitFajlom, 'glav'));
   if (S.e6.sohraneno) { polozhit(roditel, stroka(T.e6.final, 'zadanie')); polozhit(roditel, stroka(T.e6.zvezda, 'zvezda')); }
+  polozhit(roditel, stroka(T.plan.itog, 'zadanie'));
+  polozhit(roditel, sozdat('pre', 'plan-itog', strokiPlana('').slice(1).join('\n')));
   return forma;
 }
 
 // postroitE6: досье печатается, потом — подарок
 function postroitE6(telo) {
+  shapkaEkrana(telo, 'e6');
   var dosye = polozhit(telo, sozdat('pre', 'brif dosye'));
   var nizh = polozhit(telo, sozdat('div', 'vvod'));
   nizh.hidden = true;
@@ -659,8 +767,8 @@ function novayaSmena() {
 var ZAPOLNIT = {
   vhod: function () { S.para = S.para || '1'; },
   e1: function () { S.e1 = { prochitano: true, soglasie: 'ДА', shum: '2', glaz: 'МНОГО ТЁЗОК' }; },
-  e2: function () { S.plan.sobrano = T.e2.shagi.map((s, i) => i); S.plan.prinyat = true; S.gipotezy = [0, 1, 2].map((i) => ({ g: 'ГИПОТЕЗА ' + (i + 1), priznak: 'ПИШЕТ ОБ ЭТОМ', instr: 'ЗАПРОС + "…"' })); },
-  e3: function () { T.e3.situacii.forEach(function (s, i) { S.e3.otvety[i] = s.verno; }); S.e3.zapros = '"ИМЯ ФАМИЛИЯ" учитель'; },
+  e2: function () { S.znaem.fio = S.znaem.fio || 'ИМЯ ФАМИЛИЯ'; S.gipotezy = [{ u: 'knigi', svoe: '', priznak: '0' }, { u: 'prog', svoe: '', priznak: '4' }, { u: 'igry', svoe: '', priznak: '2' }]; },
+  e3: function () { T.e3.situacii.forEach(function (s, i) { S.e3.otvety[i] = s.verno; }); S.e3.kavychki = true; S.e3.zapros = sobratZapros(); },
   e4: function () { S.smena = true; S.nahodki = [{ gip: 0, chto: 'ПРИМЕР 1', gde: 'https://a.example/1', uver: 2, priznaki: ['ГОРОД'], tyozka: false }, { gip: 0, chto: 'ПРИМЕР 2', gde: 'https://b.example/2', uver: 3, priznaki: ['ПРОФЕССИЯ'], tyozka: false }]; },
   e5: function () { S.verdikty = ['da', 'malo', 'malo']; S.profil = 'ОБЪЕКТ — ЧЕЛОВЕК, КОТОРЫЙ …'; S.probel = 'НЕ ЗНАЕМ …'; }
 };
@@ -668,7 +776,7 @@ var ZAPOLNIT = {
 // knopkiStranicy: «странное», закрыть окно, часы на экран
 function knopkiStranicy() {
   el('st-strannoe').addEventListener('click', otmetitStrannoe);
-  el('st-plan').textContent = T.e2.planKnopka;
+  el('st-plan').textContent = T.plan.knopka;
   el('st-plan').addEventListener('click', pokazatPlan);
   el('okno-zakryt').addEventListener('click', function () { el('okno').hidden = true; });
   setInterval(obnovitStatus, 1000);
@@ -676,7 +784,7 @@ function knopkiStranicy() {
 }
 
 S = Slova.zapustitPrilozhenie({
-  klyuch: T.klyuch, nachalnoe: novoeSostoyanie, goditsya: (s) => !!s.ekran && !!s.plan && s.plan.sobrano.every((n, i) => n === i),
+  klyuch: T.klyuch, nachalnoe: novoeSostoyanie, goditsya: (s) => !!s.ekran && !!s.znaem && !!s.e3 && Array.isArray(s.e3.slovo),
   knopki: knopkiStranicy,
   menu: function () { return { ekrany: T.ekrany, perejti: pokazatEkran, tekushchij: () => Slova.tekushchijEkran(S), gotov: (id) => GOTOVO[id](), zapolnit: ZAPOLNIT }; },
   pokazat: function (s) { S = s; pokazatEkran(s.ekran); }
