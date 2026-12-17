@@ -194,13 +194,13 @@ function estOperator(zapros) {
 // istochniki: разные сайты находок гипотезы g без пометки «тёзка?»
 function istochniki(g) {
   var sajty = [];
-  S.nahodki.forEach(function (n) { if (n.gip === g && !n.tyozka && sajty.indexOf(domen(n.gde)) < 0) { sajty.push(domen(n.gde)); } });
+  S.nahodki.forEach(function (n) { if (n.gip === g && !n.tyozka && !n.pusto && sajty.indexOf(domen(n.gde)) < 0) { sajty.push(domen(n.gde)); } });
   return sajty.length;
 }
 
-// nahodkiGipotezy: сколько находок у гипотезы g
-function nahodkiGipotezy(g) {
-  var n = S.nahodki.filter((h) => h.gip === g).length;
+// nahodkiGipotezy: сколько записей у гипотезы g — находок (pusto = false) или пустых следов (pusto = true)
+function nahodkiGipotezy(g, pusto) {
+  var n = S.nahodki.filter((h) => h.gip === g && !!h.pusto === pusto).length;
   return n;
 }
 
@@ -290,48 +290,49 @@ function postroitE1(telo) {
   return telo;
 }
 
-// proveritPlan: план собран целиком — верен ли порядок; неверен — сброс и место первой ошибки
-function proveritPlan() {
-  var oshibka = S.plan.sobrano.findIndex((n, i) => n !== i);
-  S.plan.prinyat = oshibka < 0;
-  if (oshibka >= 0) { skazat(podstavit(T.e2.nesostoyatelen, { m: oshibka + 1, kogda: S.plan.sobrano[oshibka] > oshibka ? T.e2.pozzhe : T.e2.ranshe }), 'otkaz'); }
-  if (oshibka >= 0) { S.plan.sobrano = []; }
-  if (oshibka < 0) { skazat(T.e2.plan_prinyat, 'dannye'); }
-  return oshibka;
-}
-
-// vzyatShag: щелчок по шагу плана — он встаёт следующим
+// vzyatShag: на место m — шаг n; тот — встаёт и терминал называет его; рано — объясняет почему, собранное остаётся
 function vzyatShag(n) {
-  S.plan.sobrano.push(n);
-  if (S.plan.sobrano.length === T.e2.shagi.length) { proveritPlan(); }
-  sohranit();
+  var m = S.plan.sobrano.length, verno = n === m;
+  if (verno) { S.plan.sobrano.push(n); }
+  S.plan.prinyat = S.plan.sobrano.length === T.e2.shagi.length;
+  if (verno && !S.plan.prinyat) { skazat(podstavit(T.e2.verno, { m: m + 1, tekst: T.e2.shagi[n].tekst }), 'dannye'); }
+  if (S.plan.prinyat) { skazat(T.e2.plan_prinyat, 'dannye'); }
+  if (!verno) { skazat(podstavit(T.e2.rano, { pochemu: T.e2.shagi[n].rano }), 'otkaz'); }
   pokazatEkran('e2');
-  return n;
+  return verno;
 }
 
-// postroitPlan: собранные шаги по порядку и оставшиеся кнопками
+// spisokPlana: собранные шаги нумерованным списком; план целиком — и правило нуля
+function spisokPlana(roditel) {
+  var spisok = polozhit(roditel, sozdat('ol', 'plan'));
+  S.plan.sobrano.forEach((n) => polozhit(spisok, sozdat('li', '', T.e2.shagi[n].tekst)));
+  if (S.plan.prinyat) { polozhit(roditel, stroka(T.e2.nol, 'zadanie')); }
+  return spisok;
+}
+
+// postroitPlan: вступление, собранное, вопрос места и оставшиеся шаги кнопками
 function postroitPlan(telo) {
-  polozhit(telo, stroka(T.e2.zagolovokPlan, 'zadanie'));
-  var sobrano = polozhit(telo, sozdat('ol', 'plan'));
-  S.plan.sobrano.forEach(function (n) { polozhit(sobrano, sozdat('li', '', T.e2.shagi[n])); });
+  T.e2.vvod.forEach((s) => polozhit(telo, stroka('> ' + s)));
+  spisokPlana(telo);
+  var m = S.plan.sobrano.length;
+  if (!S.plan.prinyat) { polozhit(telo, stroka(podstavit(T.e2.mesto, { m: m + 1, vopros: T.e2.shagi[m].vopros }), 'zadanie')); }
   var ostalos = polozhit(telo, sozdat('div', 'shagi'));
-  S.plan.poryadok.filter((n) => S.plan.sobrano.indexOf(n) < 0 && !S.plan.prinyat).forEach((n) => polozhit(ostalos, knopkaShaga(n)));
-  if (S.plan.sobrano.length && !S.plan.prinyat) { polozhit(telo, Slova.knopka(T.e2.sbros, sbrositPlan, 'tiho')); }
+  S.plan.poryadok.filter((n) => S.plan.sobrano.indexOf(n) < 0).forEach((n) => polozhit(ostalos, knopkaShaga(n)));
   return telo;
 }
 
 // knopkaShaga: кнопка шага плана n
 function knopkaShaga(n) {
-  var b = Slova.knopka(T.e2.shagi[n], function () { vzyatShag(n); }, 'shag');
+  var b = Slova.knopka(T.e2.shagi[n].tekst, function () { vzyatShag(n); }, 'shag');
   return b;
 }
 
-// sbrositPlan: собрать план заново
-function sbrositPlan() {
-  S.plan.sobrano = [];
-  sohranit();
-  pokazatEkran('e2');
-  return S.plan;
+// pokazatPlan: план курса в окне — с любого экрана после экрана 2
+function pokazatPlan() {
+  var stroki = S.plan.prinyat ? T.e2.shagi.map((s, i) => (i + 1) + '. ' + s.tekst).concat(['', T.e2.nol]) : [T.e2.vvod[0]];
+  el('okno-tekst').textContent = stroki.join('\n');
+  el('okno').hidden = false;
+  return stroki;
 }
 
 // postroitGipotezy: три строки «гипотеза → признак → инструмент»
@@ -403,22 +404,37 @@ function postroitE3(telo) {
 // chernovik: поля новой записи карточки (живёт до «внести»)
 var chernovik = { gip: '0', chto: '', gde: '', uver: '2', priznaki: [], da: '' };
 
-// proveritZapis: причина отказа или '' — запись годится
-function proveritZapis(z) {
+// proveritZapis: причина отказа или '' — запись годится; pusto — пустой след: нужен только запрос и «ДА»
+function proveritZapis(z, pusto) {
   var prichina = '';
   if (z.da.trim().toUpperCase() !== 'ДА') { prichina = T.e4.nuzhnoDa; }
-  if (!zapolneno(z.gde)) { prichina = T.e4.nuzhnaSsylka; }
-  if (!zapolneno(z.chto)) { prichina = T.e4.nuzhnoChto; }
+  if (!zapolneno(z.gde)) { prichina = pusto ? T.e4.nuzhenZapros : T.e4.nuzhnaSsylka; }
+  if (!pusto && !zapolneno(z.chto)) { prichina = T.e4.nuzhnoChto; }
   return prichina;
 }
 
-// vnestiZapis: черновик → карточка; без признаков — пометка «тёзка?»
-function vnestiZapis() {
-  var prichina = proveritZapis(chernovik);
-  var zapis = { gip: Number(chernovik.gip), chto: chernovik.chto.trim(), gde: chernovik.gde.trim(), uver: Number(chernovik.uver), priznaki: chernovik.priznaki.slice(), tyozka: !chernovik.priznaki.length };
+// otvetNaZapis: что сказать о внесённой записи
+function otvetNaZapis(zapis) {
+  var o = otvet(podstavit(T.e4.vnesena, { n: S.nahodki.length }), 'dannye');
+  if (zapis.tyozka) { o = otvet(T.e4.tyozka, 'otkaz'); }
+  if (zapis.pusto) { o = otvet(podstavit(T.e4.pustoVneseno, { n: S.nahodki.length }), 'zadanie'); }
+  return o;
+}
+
+// zapisIzChernovika: черновик → запись карточки; без признаков — «тёзка?»; pusto — пустой след
+function zapisIzChernovika(pusto) {
+  var z = { gip: Number(chernovik.gip), chto: chernovik.chto.trim(), gde: chernovik.gde.trim(), uver: Number(chernovik.uver), priznaki: chernovik.priznaki.slice(), tyozka: !pusto && !chernovik.priznaki.length, pusto: !!pusto };
+  if (pusto) { z.chto = T.e4.pustoChto; z.uver = 0; z.priznaki = []; }
+  return z;
+}
+
+// vnestiZapis: черновик → карточка (pusto — «ничего не нашли» по запросу из поля «где»)
+function vnestiZapis(pusto) {
+  var prichina = proveritZapis(chernovik, pusto === true);
+  var zapis = zapisIzChernovika(pusto === true);
   if (!prichina) { S.nahodki.push(zapis); chernovik = { gip: chernovik.gip, chto: '', gde: '', uver: '2', priznaki: [], da: '' }; }
   if (prichina) { skazat(prichina, 'otkaz'); }
-  if (!prichina) { skazat(zapis.tyozka ? T.e4.tyozka : podstavit(T.e4.vnesena, { n: S.nahodki.length }), zapis.tyozka ? 'otkaz' : 'dannye'); }
+  if (!prichina) { skazat(otvetNaZapis(zapis).tekst, otvetNaZapis(zapis).klass); }
   pokazatEkran('e4');
   return prichina;
 }
@@ -447,13 +463,16 @@ function formaZapisi(roditel) {
   polozhit(forma, vybor(T.e4.polya.uver, uver, chernovik.uver, function (v) { chernovik.uver = v; }));
   galochkiPriznakov(forma);
   polozhit(forma, pole(T.e4.podtv, chernovik.da, function (v) { chernovik.da = v; }, 'ДА'));
-  polozhit(forma, Slova.knopka(T.e4.dobavit, vnestiZapis, 'glav'));
+  polozhit(forma, Slova.knopka(T.e4.dobavit, function () { vnestiZapis(false); }, 'glav'));
+  polozhit(forma, stroka(T.e4.pustoPodpis, 'tusk'));
+  polozhit(forma, Slova.knopka(T.e4.pusto, function () { vnestiZapis(true); }, 'tiho'));
   return forma;
 }
 
 // strokaNahodki: запись карточки одной строкой
 function strokaNahodki(n, i) {
-  var tekst = '#' + (i + 1) + ' H' + (n.gip + 1) + ' · ' + n.chto + ' · ' + n.gde + ' · ' + n.uver + '/3' + (n.tyozka ? ' · ТЁЗКА?' : ' · ' + n.priznaki.join(', '));
+  var tekst = '#' + (i + 1) + ' H' + (n.gip + 1) + ' · ' + n.chto + ' · ' + n.gde;
+  if (!n.pusto) { tekst += ' · ' + n.uver + '/3' + (n.tyozka ? ' · ТЁЗКА?' : ' · ' + n.priznaki.join(', ')); }
   return tekst;
 }
 
@@ -492,7 +511,7 @@ function vynestiVerdikt(g, id) {
 function postroitVerdikt(telo, g, i) {
   var blok = polozhit(telo, sozdat('div', 'verdikt'));
   polozhit(blok, stroka('H' + (i + 1) + ': ' + g.g, 'zadanie'));
-  polozhit(blok, stroka(podstavit(T.e5.dannye, { n: nahodkiGipotezy(i), s: istochniki(i) }), 'dannye'));
+  polozhit(blok, stroka(podstavit(T.e5.dannye, { n: nahodkiGipotezy(i, false), p: nahodkiGipotezy(i, true), s: istochniki(i) }), 'dannye'));
   T.e5.verdikty.forEach(function (v) { polozhit(blok, Slova.knopka(v.tekst, function () { vynestiVerdikt(i, v.id); }, S.verdikty[i] === v.id ? 'znak vybran' : 'znak')); });
   return blok;
 }
@@ -649,13 +668,15 @@ var ZAPOLNIT = {
 // knopkiStranicy: «странное», закрыть окно, часы на экран
 function knopkiStranicy() {
   el('st-strannoe').addEventListener('click', otmetitStrannoe);
+  el('st-plan').textContent = T.e2.planKnopka;
+  el('st-plan').addEventListener('click', pokazatPlan);
   el('okno-zakryt').addEventListener('click', function () { el('okno').hidden = true; });
   setInterval(obnovitStatus, 1000);
   return S;
 }
 
 S = Slova.zapustitPrilozhenie({
-  klyuch: T.klyuch, nachalnoe: novoeSostoyanie, goditsya: (s) => !!s.ekran && !!s.plan,
+  klyuch: T.klyuch, nachalnoe: novoeSostoyanie, goditsya: (s) => !!s.ekran && !!s.plan && s.plan.sobrano.every((n, i) => n === i),
   knopki: knopkiStranicy,
   menu: function () { return { ekrany: T.ekrany, perejti: pokazatEkran, tekushchij: () => Slova.tekushchijEkran(S), gotov: (id) => GOTOVO[id](), zapolnit: ZAPOLNIT }; },
   pokazat: function (s) { S = s; pokazatEkran(s.ekran); }

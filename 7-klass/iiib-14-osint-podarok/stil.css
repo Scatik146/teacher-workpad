@@ -33,7 +33,8 @@ button.glav { background: var(--yantar); color: var(--fon); border-color: var(--
 button.tiho { border-style: dashed; font-size: 17px; }
 button.shag { display: block; text-align: left; width: 100%; }
 button.znak.vybran { background: var(--zel); color: var(--fon); border-color: var(--zel); }
-button.strannoe { margin-left: auto; color: var(--krasn); border-color: var(--krasn); }
+#st-plan { margin-left: auto; }
+button.strannoe { color: var(--krasn); border-color: var(--krasn); }
 .dalshe { margin-top: 18px; }
 .plan { margin: 6px 0 10px; padding-left: 34px; color: var(--zel); }
 fieldset { border: 1px solid var(--lin); border-radius: var(--r); margin: 10px 0; padding: 6px 12px; }
@@ -47,4 +48,5 @@ legend { color: var(--sin); }
 .kartochka { margin: 10px 0; }
 .okno { position: fixed; inset: 0; z-index: 10; background: rgba(0, 0, 0, .8); display: flex; align-items: center; justify-content: center; }
 .okno[hidden] { display: none; }
-.okno-ramka { max-width: 640px; border: 3px double var(--krasn); background: #000; padding: 18px 22px; color: var(--krasn); }
+.okno-ramka p { white-space: pre-wrap; }
+.okno-ramka { max-width: 760px; border: 3px double var(--krasn); background: #000; padding: 18px 22px; color: var(--krasn); }
