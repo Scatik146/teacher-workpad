@@ -18,6 +18,10 @@ h1 { font-size: 32px; line-height: 1.2; margin: 6px 0 12px; }
 .otkaz { color: var(--krasn); }
 .shtamp { display: inline-block; color: var(--krasn); border: 3px double var(--krasn); padding: 2px 12px; transform: rotate(-3deg); letter-spacing: 3px; }
 .smena { color: var(--fon); background: var(--yantar); padding: 2px 8px; }
+.shag-plana { color: var(--fon); background: var(--sin); display: inline-block; padding: 1px 8px; margin-top: 6px; text-shadow: none; }
+.primer { color: var(--yantar2); font-size: 19px; }
+.zapros { color: var(--zel); font-size: 24px; border: 1px dashed var(--zel); padding: 4px 10px; user-select: all; }
+.plan-itog { color: var(--sin); }
 .zvezda { color: var(--zel); margin-top: 12px; }
 pre { font: inherit; white-space: pre-wrap; margin: 0 0 10px; }
 .brif { border: 1px solid var(--lin); border-radius: var(--r); padding: 10px 12px; background: #000; min-height: 120px; cursor: pointer; }
@@ -49,4 +53,4 @@ legend { color: var(--sin); }
 .okno { position: fixed; inset: 0; z-index: 10; background: rgba(0, 0, 0, .8); display: flex; align-items: center; justify-content: center; }
 .okno[hidden] { display: none; }
 .okno-ramka p { white-space: pre-wrap; }
-.okno-ramka { max-width: 760px; border: 3px double var(--krasn); background: #000; padding: 18px 22px; color: var(--krasn); }
+.okno-ramka { max-width: 820px; border: 3px double var(--yantar); background: #000; padding: 18px 22px; color: var(--yantar); }
