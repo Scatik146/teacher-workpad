@@ -506,6 +506,7 @@ function postroitKonstruktor(telo) {
 // postroitE3: шаг плана 4 — справка операторов, тренировка на Луковкине, конструктор запроса
 function postroitE3(telo) {
   shapkaEkrana(telo, 'e3');
+  polozhit(telo, stroka(T.e3.opasnost, 'otkaz'));
   polozhit(telo, stroka(T.e3.zagolovok, 'zadanie'));
   var tablica = polozhit(telo, sozdat('table', 'operatory'));
   T.e3.operatory.forEach(function (o) { var r = polozhit(tablica, sozdat('tr')); polozhit(r, sozdat('th', '', o.znak)); polozhit(r, sozdat('td', '', o.chto)); polozhit(r, sozdat('td', 'primer', o.primer)); });
@@ -707,7 +708,7 @@ function formaPodarka(roditel) {
   polozhit(forma, pole(T.e6.podarok, S.e6.podarok, function (v) { S.e6.podarok = v; }));
   [0, 1].forEach(function (k) { polozhit(forma, vybor(podstavit(T.e6.dokaz, { n: k + 1 }), varianty, S.e6.dokaz[k], function (v) { S.e6.dokaz[k] = v; })); });
   polozhit(forma, Slova.knopka(T.e6.sohranit, sohranitFajlom, 'glav'));
-  if (S.e6.sohraneno) { polozhit(roditel, stroka(T.e6.final, 'zadanie')); polozhit(roditel, stroka(T.e6.zvezda, 'zvezda')); }
+  if (S.e6.sohraneno) { polozhit(roditel, stroka(T.e6.final, 'zadanie')); polozhit(roditel, sozdat('pre', 'plan-itog', T.e6.kontrosint.join('\n'))); polozhit(roditel, stroka(T.e6.zvezda, 'zvezda')); }
   polozhit(roditel, stroka(T.plan.itog, 'zadanie'));
   polozhit(roditel, sozdat('pre', 'plan-itog', strokiPlana('').slice(1).join('\n')));
   return forma;
