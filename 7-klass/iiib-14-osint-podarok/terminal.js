@@ -45,7 +45,7 @@ function novoeSostoyanie() {
   s.e1 = { prochitano: false, soglasie: '', shum: '', glaz: '' };
   s.znaem = { fio: '', professiya: T.e2.professiya, gorod: '', zametili: '' };
   s.gipotezy = pustyeGipotezy();
-  s.e3 = { otvety: {}, gip: '0', kavychki: true, slovo: [null, null, null], plyus: false, minus: '', sajt: '', zapros: '' };
+  s.e3 = { otvety: {}, gip: '0', pismo: 'ru', kavychki: true, slovo: [null, null, null], plyus: false, minus: '', sajt: '', zapros: '' };
   s.verdikty = ['', '', ''];
   s.e6 = { prochitano: false, podarok: '', dokaz: ['', ''], sohraneno: false };
   return s;
@@ -437,9 +437,27 @@ function minusSlova(stroka) {
   return slova.join(' ');
 }
 
+/* Латиница для имени: буква → буквы; й — по выбору пары (y или i) */
+var LATINICA = { а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ё: 'yo', ж: 'zh', з: 'z', и: 'i', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f', х: 'kh', ц: 'ts', ч: 'ch', ш: 'sh', щ: 'shch', ъ: '', ы: 'y', ь: '', э: 'e', ю: 'yu', я: 'ya' };
+
+// bukvaLatinicej: одна буква латиницей с сохранением заглавной; й — kakJ
+function bukvaLatinicej(b, kakJ) {
+  var malaya = b.toLowerCase(), l = malaya === 'й' ? kakJ : LATINICA[malaya];
+  var bukva = l === undefined ? b : l;
+  if (b !== malaya && bukva) { bukva = bukva[0].toUpperCase() + bukva.slice(1); }
+  return bukva;
+}
+
+// imyaDlyaZaprosa: имя как есть или латиницей (pismo: 'ru', 'y', 'i')
+function imyaDlyaZaprosa(fio, pismo) {
+  var imya = fio;
+  if (pismo === 'y' || pismo === 'i') { imya = fio.split('').map((b) => bukvaLatinicej(b, pismo)).join(''); }
+  return imya;
+}
+
 // sobratZapros: запрос из конструктора: имя (в кавычках?), слово (+?), site:, минус-слова в конце
 function sobratZapros() {
-  var k = S.e3, fio = String(S.znaem.fio || '').trim(), slovo = String(slovoGipotezy(Number(k.gip)) || '').trim();
+  var k = S.e3, fio = imyaDlyaZaprosa(String(S.znaem.fio || '').trim(), k.pismo || 'ru'), slovo = String(slovoGipotezy(Number(k.gip)) || '').trim();
   var chasti = [k.kavychki && fio ? '"' + fio + '"' : fio];
   if (slovo) { chasti.push((k.plyus ? '+' : '') + slovo); }
   if (String(k.sajt).trim()) { chasti.push('site:' + String(k.sajt).trim().replace(/^[a-z]+:\/\//i, '').split('/')[0]); }
@@ -475,6 +493,7 @@ function spisokGipotez() {
 function postroitKonstruktor(telo) {
   var k = S.e3, forma = polozhit(telo, sozdat('fieldset', 'forma'));
   polozhit(forma, vybor(T.e3.kGip, spisokGipotez(), k.gip, function (v) { k.gip = v; pokazatEkran('e3'); }));
+  polozhit(forma, vybor(T.e3.kPismo, T.e3.pisma.map((p) => ({ znachenie: p.id, tekst: p.tekst })), k.pismo || 'ru', function (v) { k.pismo = v; }));
   polozhit(forma, galochka(T.e3.kKavychki, k.kavychki, function (v) { k.kavychki = v; }));
   polozhit(forma, pole(T.e3.kSlovo, slovoGipotezy(Number(k.gip)), function (v) { k.slovo[Number(k.gip)] = v; }));
   polozhit(forma, galochka(T.e3.kPlyus, k.plyus, function (v) { k.plyus = v; }));
