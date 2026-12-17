@@ -186,12 +186,6 @@ function gipotezyGotovy() {
   return da;
 }
 
-// situaciiReshenyVse: все ситуации экрана 3 решены верно
-function situaciiReshenyVse() {
-  var da = T.e3.situacii.every((s, i) => S.e3.otvety[i] === s.verno);
-  return da;
-}
-
 // estOperator: в запросе есть оператор из справки
 function estOperator(zapros) {
   var da = OPERATOR.test(String(zapros || ''));
@@ -217,19 +211,13 @@ function esli(spisok, da, tekst) {
   return spisok;
 }
 
-// reshenoSituacij: сколько ситуаций экрана 3 решено верно
-function reshenoSituacij() {
-  var n = T.e3.situacii.filter((s, i) => S.e3.otvety[i] === s.verno).length;
-  return n;
-}
-
 // NEDOSTAET: чего не хватает на экране, чтобы открылась кнопка «Дальше»
 var N = T.nedostaet;
 var NEDOSTAET = {
   vhod: () => esli([], !!S.para, N.para),
   e1: () => esli(esli(esli([], soglasieDa(), N.soglasie), shumVeren(), N.shum), zapolneno(S.e1.glaz), N.glaz),
   e2: () => esli(esli(esli([], zapolneno(S.znaem.fio), N.fio), gipotezyGotovy(), N.gipotezy), gipotezyRazny(), N.raznye),
-  e3: () => esli(esli([], situaciiReshenyVse(), podstavit(N.situacii, { n: reshenoSituacij() })), estOperator(S.e3.zapros), N.zapros),
+  e3: () => esli([], estOperator(S.e3.zapros), N.zapros),
   e4: () => esli([], S.nahodki.length >= T.e4.min, podstavit(N.zapisi, { min: T.e4.min, n: S.nahodki.length })),
   e5: () => esli(esli([], S.verdikty.every(Boolean), N.verdikty), zapolneno(S.profil) && zapolneno(S.probel), N.profil),
   e6: () => []
@@ -240,7 +228,7 @@ var GOTOVO = {
   vhod: () => !!S.para,
   e1: () => soglasieDa() && shumVeren() && zapolneno(S.e1.glaz),
   e2: () => zapolneno(S.znaem.fio) && gipotezyGotovy() && gipotezyRazny(),
-  e3: () => situaciiReshenyVse() && estOperator(S.e3.zapros),
+  e3: () => estOperator(S.e3.zapros),
   e4: () => S.nahodki.length >= T.e4.min,
   e5: () => S.verdikty.every(Boolean) && zapolneno(S.profil) && zapolneno(S.probel),
   e6: () => S.e6.sohraneno
