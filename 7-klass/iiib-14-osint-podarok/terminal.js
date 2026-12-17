@@ -218,10 +218,22 @@ var NEDOSTAET = {
   e1: () => esli(esli(esli([], soglasieDa(), N.soglasie), shumVeren(), N.shum), zapolneno(S.e1.glaz), N.glaz),
   e2: () => esli(esli(esli([], zapolneno(S.znaem.fio), N.fio), gipotezyGotovy(), N.gipotezy), gipotezyRazny(), N.raznye),
   e3: () => esli([], estOperator(S.e3.zapros), N.zapros),
-  e4: () => esli([], S.nahodki.length >= T.e4.min, podstavit(N.zapisi, { min: T.e4.min, n: S.nahodki.length })),
+  e4: () => [0, 1, 2].filter((g) => !estZapis(g)).map((g) => podstavit(N.zapisi, { g: g + 1, n: zapisejGipotezy(g), min: T.e4.minNaGipotezu })),
   e5: () => esli(esli([], S.verdikty.every(Boolean), N.verdikty), zapolneno(S.profil) && zapolneno(S.probel), N.profil),
   e6: () => []
 };
+
+// zapisejGipotezy: сколько записей у гипотезы g (находки и пустые следы)
+function zapisejGipotezy(g) {
+  var n = S.nahodki.filter((h) => h.gip === g).length;
+  return n;
+}
+
+// estZapis: у гипотезы g записей не меньше нужного
+function estZapis(g) {
+  var da = zapisejGipotezy(g) >= T.e4.minNaGipotezu;
+  return da;
+}
 
 // GOTOVO: можно ли дальше с экрана
 var GOTOVO = {
@@ -229,7 +241,7 @@ var GOTOVO = {
   e1: () => soglasieDa() && shumVeren() && zapolneno(S.e1.glaz),
   e2: () => zapolneno(S.znaem.fio) && gipotezyGotovy() && gipotezyRazny(),
   e3: () => estOperator(S.e3.zapros),
-  e4: () => S.nahodki.length >= T.e4.min,
+  e4: () => [0, 1, 2].every(estZapis),
   e5: () => S.verdikty.every(Boolean) && zapolneno(S.profil) && zapolneno(S.probel),
   e6: () => S.e6.sohraneno
 };
@@ -333,7 +345,7 @@ function pokazatPlan() {
 function shapkaEkrana(telo, id) {
   var t = T[id];
   if (t.shag) { polozhit(telo, stroka(t.shag, 'shag-plana')); }
-  if (t.nuzhno) { polozhit(telo, stroka(t.nuzhno, 'nedostaet')); }
+  if (t.nuzhno) { polozhit(telo, stroka(podstavit(t.nuzhno, { min: T.e4.minNaGipotezu }), 'nedostaet')); }
   if (t.obyasnenie) { polozhit(telo, stroka(t.obyasnenie)); }
   if (t.primer) { polozhit(telo, stroka(t.primer, 'primer')); }
   return telo;
@@ -623,6 +635,8 @@ function strokaNahodki(n, i) {
 
 // postroitKartochku: записи карточки и показ «как видит машина»
 function postroitKartochku(telo) {
+  polozhit(telo, stroka(T.e4.schetZag, 'zadanie'));
+  [0, 1, 2].forEach((g) => polozhit(telo, stroka(podstavit(T.e4.schet, { g: g + 1, n: nahodkiGipotezy(g, false), s: istochniki(g), p: nahodkiGipotezy(g, true) }), 'dannye')));
   var spisok = polozhit(telo, sozdat('div', 'kartochka'));
   S.nahodki.forEach(function (n, i) { polozhit(spisok, stroka(strokaNahodki(n, i), n.tyozka ? 'otkaz' : '')); });
   var json = polozhit(telo, sozdat('pre', 'json'));
@@ -638,7 +652,7 @@ function postroitE4(telo) {
   polozhit(telo, stroka(T.smena, 'smena'));
   shapkaEkrana(telo, 'e4');
   polozhit(telo, Slova.knopka(T.e4.nazad, function () { pokazatEkran('e3'); }, 'tiho'));
-  polozhit(telo, stroka(podstavit(T.e4.zagolovok, { n: T.e4.min }), 'zadanie'));
+  polozhit(telo, stroka(T.e4.zagolovok, 'zadanie'));
   formaZapisi(telo);
   postroitKartochku(telo);
   dalshe('e4', T.e4.dalshe);
@@ -813,7 +827,7 @@ var ZAPOLNIT = {
   e1: function () { S.e1 = { prochitano: true, soglasie: 'ДА', shum: '2', glaz: 'МНОГО ТЁЗОК' }; },
   e2: function () { S.znaem.fio = S.znaem.fio || 'ИМЯ ФАМИЛИЯ'; S.gipotezy = [{ u: 'knigi', svoe: '', priznak: '0' }, { u: 'prog', svoe: '', priznak: '4' }, { u: 'igry', svoe: '', priznak: '2' }]; },
   e3: function () { T.e3.situacii.forEach(function (s, i) { S.e3.otvety[i] = s.verno; }); S.e3.kavychki = true; S.e3.zapros = sobratZapros(); },
-  e4: function () { S.smena = true; S.nahodki = [{ gip: 0, chto: 'ПРИМЕР 1', gde: 'https://a.example/1', uver: 2, priznaki: ['ГОРОД'], tyozka: false }, { gip: 0, chto: 'ПРИМЕР 2', gde: 'https://b.example/2', uver: 3, priznaki: ['ПРОФЕССИЯ'], tyozka: false }]; },
+  e4: function () { S.smena = true; S.nahodki = [0, 1, 2, 0, 1, 2].map((g, i) => ({ gip: g, chto: 'ПРИМЕР ' + (i + 1), gde: 'https://s' + i + '.example/', uver: 2, priznaki: ['ГОРОД'], tyozka: false })); },
   e5: function () { S.verdikty = ['da', 'malo', 'malo']; S.profil = 'ОБЪЕКТ — ЧЕЛОВЕК, КОТОРЫЙ …'; S.probel = 'НЕ ЗНАЕМ …'; }
 };
 
