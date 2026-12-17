@@ -211,6 +211,30 @@ function nahodkiGipotezy(g, pusto) {
   return n;
 }
 
+// esli: строка-условие, если его нет (da — выполнено)
+function esli(spisok, da, tekst) {
+  if (!da) { spisok.push(tekst); }
+  return spisok;
+}
+
+// reshenoSituacij: сколько ситуаций экрана 3 решено верно
+function reshenoSituacij() {
+  var n = T.e3.situacii.filter((s, i) => S.e3.otvety[i] === s.verno).length;
+  return n;
+}
+
+// NEDOSTAET: чего не хватает на экране, чтобы открылась кнопка «Дальше»
+var N = T.nedostaet;
+var NEDOSTAET = {
+  vhod: () => esli([], !!S.para, N.para),
+  e1: () => esli(esli(esli([], soglasieDa(), N.soglasie), shumVeren(), N.shum), zapolneno(S.e1.glaz), N.glaz),
+  e2: () => esli(esli(esli([], zapolneno(S.znaem.fio), N.fio), gipotezyGotovy(), N.gipotezy), gipotezyRazny(), N.raznye),
+  e3: () => esli(esli([], situaciiReshenyVse(), podstavit(N.situacii, { n: reshenoSituacij() })), estOperator(S.e3.zapros), N.zapros),
+  e4: () => esli([], S.nahodki.length >= T.e4.min, podstavit(N.zapisi, { min: T.e4.min, n: S.nahodki.length })),
+  e5: () => esli(esli([], S.verdikty.every(Boolean), N.verdikty), zapolneno(S.profil) && zapolneno(S.probel), N.profil),
+  e6: () => []
+};
+
 // GOTOVO: можно ли дальше с экрана
 var GOTOVO = {
   vhod: () => !!S.para,
@@ -259,6 +283,7 @@ function obnovit() {
   stroki.forEach(function (s) { polozhit(mesto, stroka(s.tekst, s.klass)); });
   if (id === 'e3' && estOperator(S.e3.zapros)) { polozhit(mesto, knopkaKopirovat()); }
   if (knopka) { knopka.disabled = !GOTOVO[id](); }
+  if (knopka && knopka.disabled) { polozhit(mesto, stroka(N.zag + NEDOSTAET[id]().join('; '), 'nedostaet')); }
   return id;
 }
 
@@ -764,6 +789,7 @@ function otmetitStrannoe() {
 
 // pokazatEkran: открыть экран id — построить заново, отметить время входа, сохранить
 function pokazatEkran(id) {
+  var novyj = S.ekran !== id;
   ostanovitPechat();
   if (S.ekran !== id) { S.soob[id] = null; }
   S.ekran = id;
@@ -772,7 +798,7 @@ function pokazatEkran(id) {
   chast(id, 'telo').textContent = '';
   STROIT[id](chast(id, 'telo'));
   obnovit(); obnovitStatus(); sohranit();
-  window.scrollTo(0, 0);
+  if (novyj) { window.scrollTo(0, 0); }
   return id;
 }
 
